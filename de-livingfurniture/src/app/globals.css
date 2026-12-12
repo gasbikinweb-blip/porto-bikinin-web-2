@@ -1,0 +1,272 @@
+@import 'tailwindcss';
+
+/* Mode gelap mengikuti atribut data-theme di <html> (dipasang public/theme-init.js) */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/*
+ * Palet De Living Furniture dari poster Instagram-nya: krem hangat, cokelat walnut tua, dan aksen kuningan.
+ * Teks putih di atas tombol karamel (kontras >= 4.5:1).
+ */
+:root {
+  color-scheme: light;
+  --background: #f5f0e8;
+  --surface: #fbf8f2;
+  --surface-2: #ebe2d4;
+  --foreground: #2a1d14;
+  --muted: #6b5d50;
+  --line: rgb(42 29 20 / 0.13);
+  --accent: #8a5a2b;
+  --accent-ink: #ffffff;
+  --accent-text: #7c4f24;
+  --accent-soft: #efe0cc;
+  --gold: #c9a36a;
+  --ink: #2a1d14;
+  --ink-2: #3a2a1e;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --background: #16100b;
+  --surface: #1f1710;
+  --surface-2: #2a2017;
+  --foreground: #f3ebe0;
+  --muted: #b3a796;
+  --line: rgb(243 235 224 / 0.12);
+  --accent: #d39a5e;
+  --accent-ink: #16100b;
+  --accent-text: #e0ac74;
+  --accent-soft: #2e2216;
+  --gold: #c9a36a;
+  --ink: #0f0a06;
+  --ink-2: #1f1710;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-gold: var(--gold);
+  --color-wa: #1f7a45;
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+}
+
+html {
+  /* Dasar 17px: lebih nyaman dibaca, terutama untuk pengunjung yang lebih senior */
+  font-size: 106.25%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Layar sangat lebar (2K, 4K, layar presentasi/bioskop): semua ukuran rem ikut membesar */
+@media (min-width: 2000px) {
+  html {
+    font-size: 118%;
+  }
+}
+@media (min-width: 2600px) {
+  html {
+    font-size: 140%;
+  }
+}
+@media (min-width: 3400px) {
+  html {
+    font-size: 170%;
+  }
+}
+@media (min-width: 5000px) {
+  html {
+    font-size: 230%;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Tanda "N" logo sebagai mask: warnanya mengikuti currentColor */
+.mark-mask {
+  background: currentColor;
+  mask: url('/brand/mark.png') center / contain no-repeat;
+  -webkit-mask: url('/brand/mark.png') center / contain no-repeat;
+}
+
+.eyebrow {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 90rem;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+}
+
+/* Judul section yang ikut membesar mulus dari HP kecil sampai layar besar */
+.h-section {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: clamp(1.9rem, 1.1rem + 3.4vw, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+details[open] .faq-plus {
+  transform: rotate(45deg);
+}
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.lift {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (hover: hover) {
+  .lift:hover {
+    transform: translateY(-4px);
+  }
+  .zoom-img img {
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .zoom-img:hover img {
+    transform: scale(1.04);
+  }
+}
+
+/* Kolom foto hero yang bergerak terus (vertikal di layar lebar, horizontal di HP) */
+@keyframes scroll-up {
+  to {
+    transform: translateY(-50%);
+  }
+}
+@keyframes scroll-down {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes scroll-left {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-up {
+  animation: scroll-up 60s linear infinite;
+}
+.marquee-down {
+  animation: scroll-down 60s linear infinite;
+}
+.marquee-x {
+  animation: scroll-left 45s linear infinite;
+}
+.marquee-pause:hover .marquee-up,
+.marquee-pause:hover .marquee-down,
+.marquee-pause:hover .marquee-x {
+  animation-play-state: paused;
+}
+
+/* Progress bar story */
+@keyframes story-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes wa-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(31 122 69 / 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 18px rgb(31 122 69 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(31 122 69 / 0);
+  }
+}
+.wa-pulse {
+  animation: wa-pulse 2.4s infinite;
+}
+.animate-in {
+  animation: fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms) backwards;
+}
+.fade-swap {
+  animation: fade-in 0.5s ease;
+}
+
+.reveal-ready .reveal:not(.is-visible) {
+  opacity: 0;
+}
+.reveal.is-visible {
+  animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+.env*
+!.env.example
+npm-debug.log*
+.DS_Store
+.vercel
+.claude/
+
+# Bahan mentah Instagram @de.livingfurniture (130 MB), hasil olahan ada di public/
+/assets rezeki-megah-nusantara/
+informasi.txt
