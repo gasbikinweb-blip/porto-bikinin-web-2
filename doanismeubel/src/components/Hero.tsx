@@ -1,6 +1,5 @@
 // Hero: banner geser per kategori. Latar foto berganti, judul & penjelasan ikut berganti,
-// kartu produk + nomor slide + panah di kanan bawah. Lalu pita foto produk yang terus bergeser.
-import Image from 'next/image';
+// panel "Pilih koleksi" di bawah, kartu produk melayang & nomor slide vertikal di kanan.
 import { categories, products, site } from '@/data/doanis';
 import { HeroSlider, type Slide } from './HeroSlider';
 
@@ -32,22 +31,10 @@ const slides: Slide[] = categories
     return [{ id: c.id, label: c.label, slug: p.slug, name: p.name, src: img.src, thumb: img.thumb, ...copy[c.id]! }];
   });
 
-const covers = products.slice(0, 24).map((p) => ({ slug: p.slug, img: p.media.find((m) => m.type === 'image') })).filter((c) => c.img);
-
 export function Hero() {
   return (
     <section id="beranda" className="relative overflow-hidden bg-ink text-[#f2efe9]">
       <HeroSlider slides={slides} eyebrow={`${site.tagline} · ${site.city}`} />
-      {/* Pita foto produk */}
-      <div aria-hidden="true" className="marquee-pause overflow-hidden border-t border-[#f2efe9]/10 py-4">
-        <div className="marquee-x flex w-max gap-3">
-          {[...covers, ...covers].map((c, i) => (
-            <span key={c.slug + i} className="relative block aspect-square w-24 shrink-0 overflow-hidden rounded-xl sm:w-32 2xl:w-40">
-              <Image src={c.img!.thumb} alt="" fill sizes="160px" className="object-cover" />
-            </span>
-          ))}
-        </div>
-      </div>
     </section>
   );
 }

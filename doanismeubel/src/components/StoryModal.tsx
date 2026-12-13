@@ -2,9 +2,14 @@
 
 // Pop-up detail untuk sorotan (Produksi, Packing, Pengiriman, dll): galeri foto/video di kiri, penjelasan di kanan.
 import { DetailModal } from './DetailModal';
-import { WhatsAppIcon } from './icons';
-import { buildWhatsAppLink } from '@/lib/whatsapp';
-import { siteConfig } from '@/lib/config';
+import { WaComposer, type Topic } from './WaComposer';
+
+const storyTopics: Topic[] = [
+  { id: 'mirip', label: 'Pesan yang mirip', ask: 'Saya ingin pesan model yang mirip, bisa dibantu?' },
+  { id: 'harga', label: 'Tanya harga', ask: 'Boleh info kisaran harganya?' },
+  { id: 'bahan', label: 'Pilihan bahan', ask: 'Pilihan bahan dan warnanya apa saja?' },
+  { id: 'waktu', label: 'Lama pengerjaan', ask: 'Berapa lama waktu pengerjaannya?' },
+];
 import type { HighlightItem } from '@/data/media.generated';
 
 export type StoryData = { slug: string; name: string; title: string; text: string; points: string[]; items: HighlightItem[] };
@@ -41,16 +46,11 @@ export function StoryModal({ story, start, onClose }: { story: StoryData | null;
           <p className="mt-4 text-sm text-muted">
             {images.length - nVideo} foto · {nVideo} video. Tekan panah atau gambar kecil di bawah galeri untuk melihat yang lain.
           </p>
-          <a
-            href={buildWhatsAppLink(`Halo ${siteConfig.name}, saya melihat "${story.title}" di website dan ingin bertanya.`)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-wa px-6 text-base font-semibold text-white transition hover:brightness-110 sm:w-auto"
-          >
-            <WhatsAppIcon className="size-6" />
-            Tanya lewat WhatsApp
-            <span className="sr-only"> (tab baru)</span>
-          </a>
+          <WaComposer
+            intro={`saya melihat "${story.title}" di website.`}
+            topics={storyTopics}
+            fields={['Kota tujuan kirim (opsional)', 'Model / ukuran yang diinginkan (opsional)']}
+          />
         </>
       )}
     </DetailModal>
