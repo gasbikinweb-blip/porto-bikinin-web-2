@@ -10,8 +10,8 @@ export function Logo({ className = 'h-11', light = false, full = false }: { clas
   return (
     <span className={`inline-flex items-center gap-3 ${className}`}>
       <span className={`relative block shrink-0 ${full ? 'w-full' : 'h-full'}`} style={{ aspectRatio: `${w}/${h}` }}>
-        {!light && <Image src={dark} alt={alt} width={w} height={h} className={`${full ? 'h-auto w-full' : 'h-full w-auto'} dark:hidden`} priority />}
-        <Image src={cream} alt={light ? alt : ''} width={w} height={h} className={`${full ? 'h-auto w-full' : 'h-full w-auto'} ${light ? '' : 'hidden dark:block'}`} priority />
+        {!light && <Image src={dark} alt={alt} width={w} height={h} className={`${full ? 'h-auto w-full' : 'h-full w-auto'} dark:hidden`} priority={!full} />}
+        <Image src={cream} alt={light ? alt : ''} width={w} height={h} className={`${full ? 'h-auto w-full' : 'h-full w-auto'} ${light ? '' : 'hidden dark:block'}`} priority={!full} />
       </span>
       {!full && (
         <span className="border-l border-current/20 pl-3 leading-none">

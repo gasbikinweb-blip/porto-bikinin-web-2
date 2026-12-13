@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faVolumeHigh } from '@fortawesome/free-solid-svg-icons';
 import { StoryModal } from './StoryModal';
+import { LazyVideo } from './LazyVideo';
 import { workshop } from '@/data/delf';
 
 export function WorkshopSection() {
@@ -57,7 +58,7 @@ export function WorkshopSection() {
               className="group relative block aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-ink-2 text-left sm:aspect-[16/12] lg:aspect-auto lg:min-h-[34rem]"
             >
               {f.type === 'video' ? (
-                <video key={f.src} src={f.src} poster={f.poster} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" className="absolute inset-0 size-full object-cover" />
+                <LazyVideo key={f.src} src={f.src} poster={f.poster} className="absolute inset-0 size-full object-cover" />
               ) : (
                 <Image src={f.poster} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
               )}
