@@ -9,6 +9,10 @@ import { WorkshopSection } from '@/components/WorkshopSection';
 import { WaComposer } from '@/components/WaComposer';
 import { faqs, products, site, sorotan, steps, usaha, workshop } from '@/data/delf';
 import { WhatsAppIcon } from '@/components/icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faHouseChimney, faMugHot, faHotel, faPenRuler } from '@fortawesome/free-solid-svg-icons';
+
+const usahaIcon = { home: faHouseChimney, cafe: faMugHot, hotel: faHotel, desain: faPenRuler } as const;
 import { siteConfig } from '@/lib/config';
 import { buildWhatsAppLink, generalMessage } from '@/lib/whatsapp';
 
@@ -39,8 +43,8 @@ function Usaha() {
                   </div>
                 )}
                 <div className="flex flex-1 flex-col p-5">
-                  <span aria-hidden="true" className="-mt-11 mb-3 grid size-12 place-items-center rounded-xl bg-surface text-2xl shadow ring-1 ring-line">
-                    {u.icon}
+                  <span aria-hidden="true" className="relative z-10 -mt-11 mb-3 grid size-12 place-items-center rounded-xl bg-surface text-xl text-accent-text shadow ring-1 ring-line">
+                    <FontAwesomeIcon icon={usahaIcon[u.icon]} className="size-5" />
                   </span>
                   <h3 className="font-display text-xl font-medium">{u.title}</h3>
                   <p className="mt-2 text-[0.98rem] leading-relaxed text-muted">{u.text}</p>
@@ -82,6 +86,13 @@ function stepImage(i: number) {
   return [product('set-top-marmer'), product('sofa-tamu'), fromStory('progres'), fromStory('packing'), fromStory('shipping')][i];
 }
 
+const prosesTopics = [
+  { id: 'referensi', label: 'Kirim referensi', ask: 'Saya punya foto/desain referensi furniture yang ingin dibuatkan.' },
+  { id: 'konsultasi', label: 'Konsultasi ukuran & finishing', ask: 'Saya ingin konsultasi ukuran, warna finishing, dan cover busa.' },
+  { id: 'progres', label: 'Tanya progres pesanan', ask: 'Saya ingin menanyakan progres produksi pesanan saya.' },
+  { id: 'kirim', label: 'Tanya pengiriman', ask: 'Saya ingin menanyakan pengiriman dan ongkos kirim ke kota saya.' },
+];
+
 function Proses() {
   return (
     <section id="proses" className="wrap py-20 sm:py-28">
@@ -116,17 +127,19 @@ function Proses() {
           );
         })}
       </ol>
-      <div className="reveal mt-12 flex flex-col items-start gap-4 rounded-[1.5rem] bg-ink p-6 text-[#f3ebe0] sm:flex-row sm:items-center sm:justify-between sm:p-8">
-        <p className="font-display text-[clamp(1.3rem,1.1rem+0.8vw,1.9rem)]">Mulai dari langkah pertama sekarang?</p>
-        <a
-          href={buildWhatsAppLink(generalMessage)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-14 items-center gap-3 rounded-full bg-wa px-7 text-base font-semibold text-white transition hover:brightness-110"
-        >
-          <WhatsAppIcon className="size-6" />
-          Chat WhatsApp<span className="sr-only"> (tab baru)</span>
-        </a>
+      <div className="reveal mt-12 grid grid-cols-1 overflow-hidden rounded-[1.5rem] bg-ink text-[#f3ebe0] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+        <div className="p-6 sm:p-8 xl:p-10">
+          <p className="eyebrow !text-gold">Mulai dari langkah pertama</p>
+          <p className="mt-4 font-display text-[clamp(1.5rem,1.2rem+1vw,2.3rem)] leading-tight [overflow-wrap:anywhere]">Lihat dulu pesan Anda, baru kirim ke WhatsApp.</p>
+          <p className="mt-4 max-w-md leading-relaxed text-[#f3ebe0]/70">
+            Pilih kebutuhan Anda, isi kota dan catatan seperlunya. Pratinjau di samping menunjukkan persis pesan yang akan masuk ke WhatsApp kami.
+          </p>
+        </div>
+        <div className="min-w-0 bg-background p-4 text-foreground sm:p-8 lg:m-3 lg:rounded-[1.4rem]">
+          <div className="-mt-4">
+            <WaComposer intro="saya ingin mulai pesan furniture." topics={prosesTopics} />
+          </div>
+        </div>
       </div>
     </section>
   );

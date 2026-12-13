@@ -195,10 +195,10 @@ export const sorotan = stories
 export const testimoni: HighlightItem[] = [...(highlights.testi?.items ?? []), ...(highlights.payment?.items ?? [])];
 
 export const usaha = [
-  { icon: '🏠', title: 'Rumah & villa', text: 'Set meja makan, sofa, dipan, hingga lemari untuk hunian.' },
-  { icon: '☕', title: 'Cafe & resto', text: 'Kursi dan meja dalam jumlah banyak dengan model seragam.' },
-  { icon: '🏨', title: 'Hotel', text: 'Furniture kamar dan lobi sesuai konsep interior.' },
-  { icon: '✏️', title: 'Desain sendiri', text: 'Kirim foto atau gambar referensi, kami buatkan.' },
+  { icon: 'home', title: 'Rumah & villa', text: 'Set meja makan, sofa, dipan, hingga lemari untuk hunian.' },
+  { icon: 'cafe', title: 'Cafe & resto', text: 'Kursi dan meja dalam jumlah banyak dengan model seragam.' },
+  { icon: 'hotel', title: 'Hotel', text: 'Furniture kamar dan lobi sesuai konsep interior.' },
+  { icon: 'desain', title: 'Desain sendiri', text: 'Kirim foto atau gambar referensi, kami buatkan.' },
 ] as const;
 
 export const steps = [

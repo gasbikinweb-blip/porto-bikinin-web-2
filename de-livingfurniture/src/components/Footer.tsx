@@ -24,23 +24,6 @@ export function Footer() {
             De Living Furniture: custom furniture kayu jati dari Jepara untuk rumah, villa, cafe, resto, dan hotel. Bebas custom desain, ukuran,
             dan warna, konsultasi gratis via WhatsApp.
           </p>
-          <ul className="mt-7 flex flex-wrap gap-3" aria-label="Media sosial">
-            {[
-              { href: buildWhatsAppLink(generalMessage), label: 'WhatsApp', Icon: WhatsAppIcon },
-              { href: site.instagram, label: 'Instagram', Icon: InstagramIcon },
-            ].map(({ href, label, Icon }) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  className="grid size-12 place-items-center rounded-full border border-[#f3ebe0]/20 text-[#f3ebe0]/85 transition hover:border-[#c9a36a] hover:bg-[#c9a36a] hover:text-[#2a1d14]"
-                >
-                  <Icon className="size-5" />
-                  <span className="sr-only">{label}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
 
         <nav aria-label="Menu footer">
