@@ -24,7 +24,7 @@ export function HeroSlider({ slides, eyebrow }: { slides: Slide[]; eyebrow: stri
 
   return (
     <div
-      className="relative isolate flex min-h-[clamp(34rem,88svh,64rem)] flex-col"
+      className="relative isolate flex min-h-[clamp(38rem,100svh,68rem)] flex-col"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -47,7 +47,7 @@ export function HeroSlider({ slides, eyebrow }: { slides: Slide[]; eyebrow: stri
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(26,18,12,.92)_0%,rgba(26,18,12,.72)_45%,rgba(26,18,12,.25)_100%)]" />
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-[rgba(26,18,12,.85)] to-transparent" />
 
-      <div className="wrap flex flex-1 flex-col justify-between gap-10 py-12 sm:py-16 lg:flex-row lg:items-end lg:gap-12 lg:py-20">
+      <div className="wrap flex flex-1 flex-col justify-between gap-10 pt-[calc(4.5rem+3rem)] pb-12 sm:pt-[calc(4.5rem+4rem)] sm:pb-16 lg:flex-row lg:items-end lg:gap-12 lg:pt-[calc(4.5rem+5rem)] lg:pb-20">
         <div key={s.id} className="max-w-2xl lg:self-center" aria-live="polite">
           <p className="animate-in text-xs font-semibold tracking-[0.28em] text-gold uppercase">
             {eyebrow} · {s.label}

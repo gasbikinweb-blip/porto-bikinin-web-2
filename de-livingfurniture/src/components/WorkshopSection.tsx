@@ -4,6 +4,8 @@
 // Klik apa saja = pop-up detail dengan penjelasan.
 import Image from 'next/image';
 import { useState } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faVolumeHigh } from '@fortawesome/free-solid-svg-icons';
 import { StoryModal } from './StoryModal';
 import { workshop } from '@/data/delf';
 
@@ -85,7 +87,7 @@ export function WorkshopSection() {
                       </span>
                     )}
                     {it.audio && (
-                      <span className="absolute top-2 right-2 rounded-full bg-black/60 px-2 py-0.5 text-xs text-white">🔊</span>
+                      <span className="absolute top-2 right-2 rounded-full bg-black/60 px-2 py-1 text-xs text-white"><FontAwesomeIcon icon={faVolumeHigh} className="size-3" /><span className="sr-only">Ada suara</span></span>
                     )}
                   </button>
                 </li>

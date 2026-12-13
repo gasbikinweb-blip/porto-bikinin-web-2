@@ -270,3 +270,11 @@ details summary::-webkit-details-marker {
     transition: none !important;
   }
 }
+
+/* Header transparan di atas banner gelap: teks & garis dibuat terang di tema apa pun */
+header[data-clear] {
+  --foreground: #f3ebe0;
+  --muted: rgb(243 235 224 / 0.78);
+  --line: rgb(243 235 224 / 0.28);
+  color: #f3ebe0;
+}

@@ -1,6 +1,8 @@
 // Tentang kami: siapa De Living Furniture, apa yang dibuat, dan kenapa memilih kami.
 // Isi dari caption & sorotan Instagram @de.livingfurniture; angka dihitung dari isi website (bukan karangan).
 import Image from 'next/image';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faComments, faHandshake, faRulerCombined, faTree } from '@fortawesome/free-solid-svg-icons';
 import { products, site, sorotan, workshop } from '@/data/delf';
 
 const story = (slug: string) => [...workshop, ...sorotan].find((s) => s.slug === slug);
@@ -14,10 +16,10 @@ const photos = [
 ];
 
 const reasons = [
-  { icon: '🪵', title: 'Kayu jati solid', text: 'Bahan utama produk kami, dipadukan rotan alami, jok busa, atau marmer sesuai model.' },
-  { icon: '📐', title: 'Bebas custom', text: 'Desain, ukuran, warna finishing, dan cover busa mengikuti keinginan Anda.' },
-  { icon: '💬', title: 'Konsultasi gratis', text: 'Kirim foto atau gambar referensi, kami bantu hitung dan wujudkan.' },
-  { icon: '🤝', title: 'Transparan', text: 'Progres produksi dibagikan, dikemas rapi, lalu dikirim ke alamat Anda.' },
+  { icon: faTree, title: 'Kayu jati solid', text: 'Bahan utama produk kami, dipadukan rotan alami, jok busa, atau marmer sesuai model.' },
+  { icon: faRulerCombined, title: 'Bebas custom', text: 'Desain, ukuran, warna finishing, dan cover busa mengikuti keinginan Anda.' },
+  { icon: faComments, title: 'Konsultasi gratis', text: 'Kirim foto atau gambar referensi, kami bantu hitung dan wujudkan.' },
+  { icon: faHandshake, title: 'Transparan', text: 'Progres produksi dibagikan, dikemas rapi, lalu dikirim ke alamat Anda.' },
 ];
 
 export function TentangSection() {
@@ -71,8 +73,8 @@ export function TentangSection() {
           <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {reasons.map((r) => (
               <li key={r.title} className="flex min-w-0 gap-3 rounded-2xl border border-line bg-surface p-4 min-[300px]:gap-4">
-                <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-xl bg-accent-soft text-2xl">
-                  {r.icon}
+                <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-xl bg-accent-soft text-xl text-accent-text">
+                  <FontAwesomeIcon icon={r.icon} className="size-5" />
                 </span>
                 <span className="min-w-0">
                   <span className="block font-display text-[1.2rem] leading-tight [overflow-wrap:anywhere]">{r.title}</span>

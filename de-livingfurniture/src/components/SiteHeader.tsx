@@ -1,6 +1,6 @@
 'use client';
 
-// Header satu halaman: link ke section (#anchor), sticky, menu HP berupa panel.
+// Header satu halaman: transparan di atas banner, berlatar setelah di-scroll; menu HP berupa panel.
 import { useEffect, useState } from 'react';
 import { Logo } from './Logo';
 import { ThemeToggle } from './ThemeToggle';
@@ -10,6 +10,16 @@ import { buildWhatsAppLink, generalMessage } from '@/lib/whatsapp';
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
+  const [scrolled, setScrolled] = useState(false);
+
+  // Transparan di atas banner, muncul latar setelah di-scroll
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 24);
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
+  const solid = scrolled || open;
 
   // Navbar aktif: section yang sedang berada di tengah layar
   useEffect(() => {
@@ -35,10 +45,13 @@ export function SiteHeader() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-30 bg-background/85 backdrop-blur-md border-b border-line">
+    <header
+      data-clear={solid ? undefined : ''}
+      className={`fixed inset-x-0 top-0 z-30 border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ${solid ? 'border-line bg-background/85 shadow-sm shadow-black/5 backdrop-blur-md' : 'border-transparent bg-transparent'}`}
+    >
       <div className="wrap flex h-[4.5rem] items-center justify-between gap-2 sm:gap-4">
         <a href="#beranda" className="flex min-h-11 items-center" aria-label="De Living Furniture, ke atas">
-          <Logo className="h-6 min-[300px]:h-7 sm:h-8 [&_.leading-none]:hidden min-[520px]:[&_.leading-none]:block" />
+          <Logo light={!solid} className="h-6 min-[300px]:h-7 sm:h-8 [&_.leading-none]:hidden min-[520px]:[&_.leading-none]:block" />
         </a>
         <nav aria-label="Menu utama" className="hidden xl:block">
           <ul className="flex items-center gap-1">
