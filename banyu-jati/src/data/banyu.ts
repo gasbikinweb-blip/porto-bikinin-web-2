@@ -14,8 +14,9 @@ export const site = {
   igHandle: '@banyujati_furniture_jepara',
   threads: 'https://www.threads.com/@banyujati_furniture_jepara',
   tokopedia: 'https://www.tokopedia.com/banyujati-furniture',
+  shopee: 'https://id.shp.ee/P56Lq8Rh',
   maps: 'https://www.google.com/maps/search/?api=1&query=-6.6858389%2C110.6481550',
-  mapsEmbed: 'https://maps.google.com/maps?q=-6.6858389,110.6481550&z=16&output=embed',
+  mapsEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15850.686081653612!2d110.64616595!3d-6.6875485!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e70e10c04db09c9%3A0xe831c3f7109242bc!2sSurodadi%2C%20Kec.%20Kedung%2C%20Kabupaten%20Jepara%2C%20Jawa%20Tengah!5e0!3m2!1sid!2sid!4v1797260877628!5m2!1sid!2sid',
 } as const;
 
 export const navLinks = [
@@ -152,6 +153,6 @@ export const faqs = [
   { q: 'Bahan apa yang dipakai?', a: 'Kayu jati dengan serat alami, dikombinasikan rotan, anyaman, atau jok kain sesuai model.' },
   { q: 'Melayani pesanan untuk villa, hotel, atau cafe?', a: 'Ya. Selain untuk rumah, kami melayani kebutuhan villa, hotel, cafe, dan resto.' },
   { q: 'Berapa harga dan lama pengerjaan?', a: 'Tergantung model, ukuran, dan jumlah. Kirim model yang Anda inginkan lewat WhatsApp untuk mendapatkan penawaran terbaru.' },
-  { q: 'Bisa beli lewat marketplace?', a: 'Bisa. Sebagian produk tersedia di Tokopedia, Shopee, dan TikTok Shop Banyujati Furniture. Untuk custom, langsung hubungi WhatsApp.' },
+  { q: 'Bisa beli lewat marketplace?', a: 'Bisa. Sebagian produk tersedia di toko Shopee dan Tokopedia Banyujati Furniture (tautannya ada di bagian Kontak). Untuk custom, langsung hubungi WhatsApp.' },
   { q: 'Bisa kirim ke luar kota?', a: 'Bisa. Pengiriman dari Jepara ke berbagai kota; detail ekspedisi dan ongkos kirim dibahas lewat WhatsApp.' },
 ] as const;

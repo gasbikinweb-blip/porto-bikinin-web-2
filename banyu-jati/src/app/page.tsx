@@ -1,3 +1,4 @@
+import { faBagShopping, faStore } from '@fortawesome/free-solid-svg-icons';
 import Image from 'next/image';
 import { Hero } from '@/components/Hero';
 import { JsonLd } from '@/components/JsonLd';
@@ -82,7 +83,7 @@ function stepImage(i: number) {
   const fromStory = (slug: string) => [...workshop, ...sorotan].find((x) => x.slug === slug)?.items.find((it) => it.type === 'image')?.poster
     ?? [...workshop, ...sorotan].find((x) => x.slug === slug)?.items[0]?.poster;
   const product = (slug: string) => products.find((p) => p.slug === slug)?.media.find((m) => m.type === 'image')?.thumb;
-  return [product('set-sofa-jati-rotan'), product('lemari-lengkung-rotan'), fromStory('sorotan') ?? product('chaise-lounge-jati'), fromStory('real-pict'), fromStory('pengiriman')][i];
+  return [product('set-sofa-jati-rotan'), product('lemari-lengkung-rotan'), product('partisi-rak-tv'), fromStory('real-pict'), fromStory('pengiriman')][i];
 }
 
 const prosesTopics = [
@@ -215,10 +216,19 @@ function Kontak() {
             </div>
             <div>
               <dt className="text-xs font-semibold tracking-[0.16em] text-[#f3ebe0]/55 uppercase">Marketplace</dt>
-              <dd className="mt-1">
-                <a href={site.tokopedia} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:text-gold">
-                  Tokopedia<span className="sr-only"> (tab baru)</span>
-                </a>
+              <dd className="mt-2 flex flex-wrap gap-2">
+                {[
+                  { href: site.shopee, label: 'Shopee', icon: faBagShopping, color: 'bg-[#ee4d2d]' },
+                  { href: site.tokopedia, label: 'Tokopedia', icon: faStore, color: 'bg-[#03ac0e]' },
+                ].map((m) => (
+                  <a key={m.label} href={m.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#f3ebe0]/10 py-1.5 pr-4 pl-1.5 text-sm font-semibold ring-1 ring-[#f3ebe0]/15 transition hover:bg-[#f3ebe0]/20">
+                    <span aria-hidden="true" className={`grid size-8 place-items-center rounded-full text-white ${m.color}`}>
+                      <FontAwesomeIcon icon={m.icon} className="size-4" />
+                    </span>
+                    {m.label}
+                    <span className="sr-only"> (tab baru)</span>
+                  </a>
+                ))}
               </dd>
             </div>
             <div className="sm:col-span-2">
@@ -235,7 +245,8 @@ function Kontak() {
             src={site.mapsEmbed}
             title="Peta lokasi Banyujati Furniture di Surodadi, Kedung, Jepara"
             loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
             className="mt-6 aspect-[16/10] w-full rounded-2xl border-0"
           />
         </div>
@@ -266,7 +277,7 @@ export default function Home() {
           address: { '@type': 'PostalAddress', streetAddress: 'Surodadi RT 15 RW 05, Kedung', addressLocality: 'Jepara', addressRegion: 'Jawa Tengah', addressCountry: 'ID' },
           geo: { '@type': 'GeoCoordinates', latitude: -6.6858389, longitude: 110.648155 },
           email: site.email,
-          sameAs: [site.instagram, site.threads, site.tokopedia],
+          sameAs: [site.instagram, site.threads, site.tokopedia, site.shopee],
         }}
       />
       <Hero />
