@@ -32,13 +32,13 @@ const slides: Slide[] = categories
   });
 
 // Slide khusus kayu jati (ditaruh ke-2): permintaan pemilik agar produk jati lebih menonjol
-const jati = products.find((x) => x.slug === 'sofa-tamu-ukir-jati');
+const jati = products.find((x) => x.slug === 'jati-set-makan-6');
 const jatiImg = jati?.media.find((m) => m.type === 'image');
 if (jati && jatiImg) {
   slides.splice(1, 0, {
     id: 'jati', label: 'Kayu jati', slug: jati.slug, name: jati.name, src: jatiImg.src, thumb: jatiImg.thumb,
-    title: ['Kayu jati asli Jepara,', 'ukir & natural.'],
-    text: 'Sofa ukir, gebyok, lemari, ranjang kanopi, sampai meja trembesi utuh. Dikerjakan pengrajin Jepara sesuai ukuran Anda.',
+    title: ['Kayu jati asli Jepara,', 'model sekarang.'],
+    text: 'Kursi, meja makan, kursi bar, sampai set living room jati model modern. Dikerjakan pengrajin Jepara sesuai ukuran Anda.',
   });
 }
 

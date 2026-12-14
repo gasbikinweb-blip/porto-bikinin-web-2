@@ -1,0 +1,25 @@
+# Foto referensi jati modern (Unsplash License, bebas dipakai komersial). Mentah: assets doanismeubel/unsplash/
+import os
+from PIL import Image
+SRC='assets doanismeubel/unsplash'
+G={'ref-kursi-jok':['1705320678447-78c5fe2615a7','1774294067819-91abcd349372','1699588772787-1eed3b726e0a'],
+'ref-kursi-minimalis':['1748975026839-e68da17878b3','1658071372366-8a658d8a9835','1708950328524-e79b140ce570'],
+'ref-set-makan-6':['1758977404039-6e834be8eca8','1758977403826-01e2c8a3f68f','1758977403562-1a5fcc5af6b3'],
+'ref-set-makan-bufet':['1758977404038-8aa1845d6635','1758977403395-5ae10579231f'],
+'ref-meja-makan':['1585128903994-9788298932a6','1690603933976-253760032686','1516650556972-e9904734f467'],
+'ref-meja-bundar':['1605239435870-67df4c54a0b3','1487015307662-6ce6210680f1'],
+'ref-kursi-bar':['1761471857679-ffe51b471af0','1771365155377-d58bdc1e09b2','1761471857678-bd03dbecea04','1634798245965-03669c757183'],
+'ref-armchair':['1617364852223-75f57e78dc96','1767507006161-659de38d0627','1759722667490-e5fd31b8dbd5'],
+'ref-living':['1633505899118-4ca6bd143043','1687075196943-8e5bf699c760','1560448204-603b3fc33ddc']}
+out=["// Dibuat oleh scripts/doanis-assets/build_ref.py. Foto REFERENSI dari Unsplash (bukan foto produksi Doanis).","import type { Media } from './media.generated';","","export const refPosts: Record<string, { date: string; link: string; media: Media[] }> = {"]
+for k,ps in G.items():
+  d=f'public/produk/{k}'; os.makedirs(d,exist_ok=True); m=[]
+  for i,p in enumerate(ps,1):
+    im=Image.open(f'{SRC}/{p}.jpg').convert('RGB')
+    a=im.copy(); a.thumbnail((1080,1350)); a.save(f'{d}/{i:02d}.webp',quality=80)
+    t=im.copy(); t.thumbnail((480,600)); t.save(f'{d}/{i:02d}-thumb.webp',quality=72)
+    m.append(f"{{ type: 'image', src: '/produk/{k}/{i:02d}.webp', thumb: '/produk/{k}/{i:02d}-thumb.webp' }}")
+  out.append(f"  '{k}': {{ date: '2026-12-14', link: 'https://unsplash.com/s/photos/wooden-furniture', media: [{', '.join(m)}] }},")
+out.append("};")
+open('src/data/ref.generated.ts','w',encoding='utf-8').write("\n".join(out)+"\n")
+print('ok',len(G))

@@ -50,11 +50,17 @@ function ProdukModal({ p, onClose }: { p: ProductFull | null; onClose: () => voi
               </div>
             ))}
           </dl>
-          <a href={p.link} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent-text hover:underline">
-            Lihat di Instagram <span aria-hidden="true">↗</span>
-            <span className="sr-only"> (tab baru)</span>
-          </a>
-          <WaComposer intro={`saya tertarik dengan "${p.name}".`} topics={topics} link={produkUrl(p.slug)} copyLabel="Salin link produk" />
+          {p.ref ? (
+            <p className="mt-4 rounded-xl bg-surface-2 px-4 py-3 text-sm leading-relaxed text-muted">
+              Foto referensi model (Unsplash), bukan foto hasil produksi kami. Model seperti ini bisa kami buatkan dari kayu jati sesuai ukuran dan finishing pilihan Anda.
+            </p>
+          ) : (
+            <a href={p.link} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent-text hover:underline">
+              Lihat di Instagram <span aria-hidden="true">↗</span>
+              <span className="sr-only"> (tab baru)</span>
+            </a>
+          )}
+          <WaComposer intro={p.ref ? `saya ingin dibuatkan model seperti "${p.name}".` : `saya tertarik dengan "${p.name}".`} topics={topics} link={produkUrl(p.slug)} copyLabel="Salin link produk" />
         </>
       )}
     </DetailModal>
@@ -159,6 +165,7 @@ export function ProdukSection() {
                 )}
                 <span className="absolute top-3 left-3 flex flex-wrap gap-1.5 text-[11px] font-medium text-white">
                   <span className="rounded-full bg-black/55 px-2.5 py-1 backdrop-blur">{p.media.length - nVideo} foto</span>
+                  {p.ref && <span className="rounded-full bg-black/55 px-2.5 py-1 backdrop-blur">Foto referensi</span>}
                   {nVideo > 0 && <span className="rounded-full bg-black/55 px-2.5 py-1 backdrop-blur">▶ {nVideo} video</span>}
                 </span>
               </div>
