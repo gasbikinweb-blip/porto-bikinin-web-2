@@ -196,6 +196,20 @@ details summary::-webkit-details-marker {
 }
 .marquee-x {
   animation: scroll-left 45s linear infinite;
+  will-change: transform;
+}
+/* Animasi berhenti saat di luar layar (kelas dipasang oleh HeroSlider/IntersectionObserver) atau bila pengguna minta gerak minimal */
+.is-offscreen .marquee-x,
+.is-offscreen .marquee-up,
+.is-offscreen .marquee-down {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-x,
+  .marquee-up,
+  .marquee-down {
+    animation: none;
+  }
 }
 .marquee-pause:hover .marquee-up,
 .marquee-pause:hover .marquee-down,

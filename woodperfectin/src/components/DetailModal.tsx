@@ -83,7 +83,7 @@ export function DetailModal({
                 ) : (
                   <Image key={img.src} src={img.src} alt={img.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className={`fade-swap ${portrait ? 'object-contain' : 'object-cover'}`} />
                 )}
-                <span className="absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1 text-xs text-white backdrop-blur">
+                <span className="absolute bottom-3 left-3 rounded-full bg-black/70 px-3 py-1 text-xs text-white">
                   {img.badge ? `${img.badge} · ` : ''}
                   {idx + 1}/{n}
                 </span>

@@ -134,8 +134,8 @@ export function ProdukSection() {
                   <Image src={second.thumb} alt="" fill sizes="(min-width: 1536px) 22vw, (min-width: 1024px) 30vw, 48vw" className="object-cover opacity-0 transition duration-700 group-hover:opacity-100" />
                 )}
                 <span className="absolute top-3 left-3 flex flex-wrap gap-1.5 text-[11px] font-medium text-white">
-                  <span className="rounded-full bg-black/55 px-2.5 py-1 backdrop-blur">{p.media.length - nVideo} foto</span>
-                  {nVideo > 0 && <span className="rounded-full bg-black/55 px-2.5 py-1 backdrop-blur">▶ {nVideo} video</span>}
+                  <span className="rounded-full bg-black/70 px-2.5 py-1">{p.media.length - nVideo} foto</span>
+                  {nVideo > 0 && <span className="rounded-full bg-black/70 px-2.5 py-1">▶ {nVideo} video</span>}
                 </span>
               </div>
               <div className="mt-3.5 flex items-start justify-between gap-3">

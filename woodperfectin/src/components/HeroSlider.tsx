@@ -1,6 +1,6 @@
 'use client';
 import Image from 'next/image';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { buildWhatsAppLink, generalMessage } from '@/lib/whatsapp';
 
 export type Slide = { id: string; label: string; slug: string; name: string; src: string; thumb: string; title: [string, string]; text: string };
@@ -24,17 +24,29 @@ export function HeroSlider({ slides, eyebrow }: { slides: Slide[]; eyebrow: stri
   }, [n]);
   const anim = moved ? 'animate-in ' : '';
 
+  // Slide berhenti berganti saat hero tidak terlihat (hemat CPU/GPU ketika pengunjung sudah menggulir ke bawah)
+  const box = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(true);
   useEffect(() => {
-    if (paused || n < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const el = box.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setVisible(!!e?.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (paused || !visible || n < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const t = setTimeout(() => go(i + 1), 6500);
     return () => clearTimeout(t);
-  }, [i, paused, n, go]);
+  }, [i, paused, visible, n, go]);
 
   const s = slides[i]!;
   const next = slides[(i + 1) % n]!;
 
   return (
     <div
+      ref={box}
       className="relative isolate flex min-h-[100svh] sm:min-h-[clamp(38rem,100svh,68rem)] flex-col"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}

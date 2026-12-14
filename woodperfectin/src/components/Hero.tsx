@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { categories, products, site } from '@/data/wood';
 import { HeroSlider, type Slide } from './HeroSlider';
+import { PauseOffscreen } from './PauseOffscreen';
 
 // Foto banner dipilih manual: yang paling terang & paling menjual per kategori
 const pick: Record<string, { slug: string; img: string }> = {
@@ -41,7 +42,7 @@ export function Hero() {
     <section id="beranda" className="relative overflow-hidden bg-ink text-[#f1efe8]">
       <HeroSlider slides={slides} eyebrow={site.tagline} />
       {/* Pita foto produk */}
-      <div aria-hidden="true" className="marquee-pause overflow-hidden border-t border-[#f1efe8]/10 py-4">
+      <PauseOffscreen className="marquee-pause overflow-hidden border-t border-[#f1efe8]/10 py-4">
         <div className="marquee-x flex w-max gap-3">
           {[...covers, ...covers].map((c, i) => (
             <span key={c.slug + i} className="relative block aspect-square w-24 shrink-0 overflow-hidden rounded-xl sm:w-32 2xl:w-40">
@@ -49,7 +50,7 @@ export function Hero() {
             </span>
           ))}
         </div>
-      </div>
+      </PauseOffscreen>
     </section>
   );
 }

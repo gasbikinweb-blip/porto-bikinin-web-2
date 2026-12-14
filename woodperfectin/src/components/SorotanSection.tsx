@@ -35,7 +35,7 @@ export function SorotanSection() {
                 >
                   <span className="relative block aspect-[4/3] overflow-hidden bg-surface-2">
                     <Image src={cover.poster} alt="" fill sizes="(min-width: 1536px) 22vw, (min-width: 1024px) 30vw, (min-width: 480px) 46vw, 92vw" className="object-cover transition duration-700 group-hover:scale-105" />
-                    <span className="absolute top-3 left-3 rounded-full bg-black/60 px-3 py-1 text-sm text-white backdrop-blur">
+                    <span className="absolute top-3 left-3 rounded-full bg-black/70 px-3 py-1 text-sm text-white">
                       {s.items.length - nVid} foto{nVid ? ` · ${nVid} video` : ''}
                     </span>
                   </span>
