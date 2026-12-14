@@ -4,6 +4,93 @@ export type Media = { type: "image" | "video"; src: string; thumb: string; audio
 export type HighlightItem = { type: "image" | "video"; src: string; poster: string; audio?: boolean };
 
 export const posts: Record<string, { date: string; link: string; media: Media[] }> = {
+  "DdBJyONEylK": {
+    "date": "2026-09-08",
+    "link": "https://www.instagram.com/p/DdBJyONEylK/",
+    "media": [
+      {
+        "type": "image",
+        "src": "/produk/DdBJyONEylK/01.webp",
+        "thumb": "/produk/DdBJyONEylK/01-thumb.webp"
+      },
+      {
+        "type": "image",
+        "src": "/produk/DdBJyONEylK/02.webp",
+        "thumb": "/produk/DdBJyONEylK/02-thumb.webp"
+      },
+      {
+        "type": "image",
+        "src": "/produk/DdBJyONEylK/03.webp",
+        "thumb": "/produk/DdBJyONEylK/03-thumb.webp"
+      }
+    ]
+  },
+  "DdEIDxVSmSP": {
+    "date": "2026-09-09",
+    "link": "https://www.instagram.com/p/DdEIDxVSmSP/",
+    "media": [
+      {
+        "type": "image",
+        "src": "/produk/DdEIDxVSmSP/01.webp",
+        "thumb": "/produk/DdEIDxVSmSP/01-thumb.webp"
+      }
+    ]
+  },
+  "DdEIIkXyVcX": {
+    "date": "2026-09-09",
+    "link": "https://www.instagram.com/p/DdEIIkXyVcX/",
+    "media": [
+      {
+        "type": "image",
+        "src": "/produk/DdEIIkXyVcX/01.webp",
+        "thumb": "/produk/DdEIIkXyVcX/01-thumb.webp"
+      }
+    ]
+  },
+  "DdEIKWWyP72": {
+    "date": "2026-09-09",
+    "link": "https://www.instagram.com/p/DdEIKWWyP72/",
+    "media": [
+      {
+        "type": "image",
+        "src": "/produk/DdEIKWWyP72/01.webp",
+        "thumb": "/produk/DdEIKWWyP72/01-thumb.webp"
+      }
+    ]
+  },
+  "Dd0GbZDzTwR": {
+    "date": "2026-09-28",
+    "link": "https://www.instagram.com/p/Dd0GbZDzTwR/",
+    "media": [
+      {
+        "type": "image",
+        "src": "/produk/Dd0GbZDzTwR/01.webp",
+        "thumb": "/produk/Dd0GbZDzTwR/01-thumb.webp"
+      }
+    ]
+  },
+  "Dere22ehfJ_": {
+    "date": "2026-10-19",
+    "link": "https://www.instagram.com/p/Dere22ehfJ_/",
+    "media": [
+      {
+        "type": "image",
+        "src": "/produk/Dere22ehfJ_/01.webp",
+        "thumb": "/produk/Dere22ehfJ_/01-thumb.webp"
+      }
+    ]
+  },
+  "DerexZghcpo": {
+    "date": "2026-10-19",
+    "link": "https://www.instagram.com/p/DerexZghcpo/",
+    "media": [
+      {
+        "type": "image",
+        "src": "/produk/DerexZghcpo/01.webp",
+        "thumb": "/produk/DerexZghcpo/01-thumb.webp"
+      }
+    ]
+  },
   "DerfD99H_5q": {
     "date": "2026-10-19",
     "link": "https://www.instagram.com/p/DerfD99H_5q/",

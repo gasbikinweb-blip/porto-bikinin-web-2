@@ -2,8 +2,8 @@
 
 Website statis untuk **Mahkota Jaya Furniture**, workshop furniture custom di Jl. Bawu – Batealit RT 31/06, Jepara:
 stainless steel gold & silver, top marmer import, dan kayu jati.
-Konten dari Instagram [@mahkotajayafurnitures](https://www.instagram.com/mahkotajayafurnitures/): 108 post (Okt – Des 2026)
-menjadi 16 produk, ditambah 14 sorotan. Satu halaman; semua pemesanan lewat WhatsApp (0823-2723-7369).
+Konten dari Instagram [@mahkotajayafurnitures](https://www.instagram.com/mahkotajayafurnitures/): 115 post (Sep – Des 2026)
+menjadi 17 produk, ditambah 14 sorotan. Satu halaman; semua pemesanan lewat WhatsApp (0823-2723-7369).
 
 ## Stack
 
