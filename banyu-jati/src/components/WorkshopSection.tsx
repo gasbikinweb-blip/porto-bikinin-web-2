@@ -72,29 +72,60 @@ export function WorkshopSection() {
             </button>
           )}
 
-          <ul className="grid grid-cols-2 gap-3 self-start sm:grid-cols-3 lg:grid-cols-3">
-            {cur.items.map((it, i) =>
-              i === fIdx ? null : (
-                <li key={it.src}>
-                  <button
-                    type="button"
-                    onClick={() => setOpen({ slug: cur.slug, i })}
-                    className="group relative block aspect-[3/4] w-full overflow-hidden rounded-2xl bg-ink-2 ring-1 ring-[#f3ebe0]/10"
-                  >
-                    <Image src={it.poster} alt={`${cur.name} ${i + 1}`} fill sizes="(min-width: 1024px) 14vw, (min-width: 640px) 30vw, 45vw" className="object-cover transition duration-700 group-hover:scale-105" />
-                    {it.type === 'video' && (
-                      <span aria-hidden="true" className="absolute top-2 left-2 grid size-9 place-items-center rounded-full bg-gold text-xs text-[#2a1d14] shadow">
-                        ▶
-                      </span>
-                    )}
-                    {it.audio && (
-                      <span className="absolute top-2 right-2 rounded-full bg-black/60 px-2 py-1 text-xs text-white"><FontAwesomeIcon icon={faVolumeHigh} className="size-3" /><span className="sr-only">Ada suara</span></span>
-                    )}
-                  </button>
-                </li>
-              ),
-            )}
-          </ul>
+          <div className="flex min-w-0 flex-col gap-4">
+            {/* Penjelasan tab aktif, supaya sisi kanan tidak kosong saat isinya sedikit */}
+            <div className="rounded-[1.5rem] bg-[#f3ebe0]/[0.06] p-5 ring-1 ring-[#f3ebe0]/10 sm:p-7">
+              <p className="text-xs font-semibold tracking-[0.24em] text-gold uppercase">{cur.name}</p>
+              <p className="mt-3 font-display text-[clamp(1.4rem,1.1rem+1vw,2rem)] leading-tight">{cur.title}</p>
+              <p className="mt-3 leading-relaxed text-[#f3ebe0]/75">{cur.text}</p>
+              <ul className="mt-5 grid gap-2.5">
+                {cur.points.map((p) => (
+                  <li key={p} className="flex gap-3">
+                    <span aria-hidden="true" className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-gold text-xs text-[#2a1d14]">
+                      ✓
+                    </span>
+                    {p}
+                  </li>
+                ))}
+              </ul>
+              <dl className="mt-6 grid grid-cols-2 gap-3 border-t border-[#f3ebe0]/10 pt-5 text-sm">
+                <div>
+                  <dt className="text-[#f3ebe0]/55">Foto</dt>
+                  <dd className="font-display text-2xl text-gold">{cur.items.filter((it) => it.type === 'image').length}</dd>
+                </div>
+                <div>
+                  <dt className="text-[#f3ebe0]/55">Video</dt>
+                  <dd className="font-display text-2xl text-gold">{cur.items.filter((it) => it.type === 'video').length}</dd>
+                </div>
+              </dl>
+              <a href="#kontak" className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#f3ebe0] px-5 font-semibold text-[#2a1d14] transition hover:bg-white">
+                Tanya lewat WhatsApp →
+              </a>
+            </div>
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-3">
+              {cur.items.map((it, i) =>
+                i === fIdx ? null : (
+                  <li key={it.src}>
+                    <button
+                      type="button"
+                      onClick={() => setOpen({ slug: cur.slug, i })}
+                      className="group relative block aspect-[3/4] w-full overflow-hidden rounded-2xl bg-ink-2 ring-1 ring-[#f3ebe0]/10"
+                    >
+                      <Image src={it.poster} alt={`${cur.name} ${i + 1}`} fill sizes="(min-width: 1024px) 14vw, (min-width: 640px) 30vw, 45vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                      {it.type === 'video' && (
+                        <span aria-hidden="true" className="absolute top-2 left-2 grid size-9 place-items-center rounded-full bg-gold text-xs text-[#2a1d14] shadow">
+                          ▶
+                        </span>
+                      )}
+                      {it.audio && (
+                        <span className="absolute top-2 right-2 rounded-full bg-black/60 px-2 py-1 text-xs text-white"><FontAwesomeIcon icon={faVolumeHigh} className="size-3" /><span className="sr-only">Ada suara</span></span>
+                      )}
+                    </button>
+                  </li>
+                ),
+              )}
+            </ul>
+          </div>
         </div>
       </div>
       <StoryModal story={open ? (workshop.find((w) => w.slug === open.slug) ?? null) : null} start={open?.i ?? 0} onClose={() => setOpen(null)} />

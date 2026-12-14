@@ -112,7 +112,7 @@ export function HeroSlider({ slides, eyebrow }: { slides: Slide[]; eyebrow: stri
 
           {n > 1 && (
             <div className="flex items-center justify-between gap-3 pr-[4.25rem] sm:pr-[4.75rem]">
-              <div className="flex gap-0 sm:gap-1.5" role="tablist" aria-label="Pilih slide">
+              <div className="flex gap-0 max-[359px]:hidden sm:gap-1.5" role="tablist" aria-label="Pilih slide">
                 {slides.map((x, k) => (
                   <button key={x.id} type="button" role="tab" aria-selected={k === i} aria-label={x.label} onClick={() => go(k)} className="grid min-h-10 min-w-7 place-items-center sm:min-w-10">
                     <span className={`block h-1.5 rounded-full transition-all ${k === i ? 'w-6 bg-gold' : 'w-1.5 bg-[#f3ebe0]/40'}`} />

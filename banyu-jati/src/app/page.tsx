@@ -1,4 +1,4 @@
-import { faBagShopping, faStore } from '@fortawesome/free-solid-svg-icons';
+import { faArrowRight, faBagShopping, faLeaf, faStore } from '@fortawesome/free-solid-svg-icons';
 import Image from 'next/image';
 import { Hero } from '@/components/Hero';
 import { JsonLd } from '@/components/JsonLd';
@@ -18,41 +18,65 @@ import { buildWhatsAppLink, generalMessage } from '@/lib/whatsapp';
 
 // Untuk siapa: rumah, cafe/resto, hotel, desain sendiri (dari caption "Bikin Ruangan & Tempat Usaha Impian")
 function Usaha() {
-  const pick = ['set-meja-makan-200', 'kursi-cafe-rotan', 'dipan-jok', 'pintu-ukiran']
-    .map((s) => products.find((p) => p.slug === s)?.media.find((m) => m.type === 'image'));
+  // Kolase 3 foto di kiri (dua atas, satu lebar di bawah), teks + 4 ikon keperluan di kanan
+  const pick: [string, string][] = [
+    ['set-sofa-jati-rotan', '/produk/DfjJAojEfQb/01'],
+    ['kursi-berjemur-jati', '/produk/DffSnBcE-cN/02'],
+    ['set-meja-makan-6-kursi', '/produk/De1_T04kz7F/01'],
+  ];
+  const imgs = pick.map(([slug, src]) => {
+    const media = products.find((p) => p.slug === slug)?.media.filter((m) => m.type === 'image') ?? [];
+    return media.find((m) => m.src.startsWith(src)) ?? media[0];
+  });
   return (
-    <section aria-labelledby="usaha-judul" className="bg-surface-2/70">
-      <div className="wrap py-20 sm:py-28">
-        <div className="reveal grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-end">
-          <div>
-            <p className="eyebrow">Untuk hunian & usaha</p>
-            <h2 id="usaha-judul" className="h-section mt-4">
-              Satu pengrajin untuk rumah, villa, cafe, resto, hingga hotel
-            </h2>
+    <section aria-labelledby="usaha-judul" className="overflow-hidden bg-surface-2/70">
+      <div className="wrap grid grid-cols-1 items-center gap-12 py-20 sm:py-28 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] xl:gap-20">
+        <div className="reveal relative">
+          <span aria-hidden="true" className="absolute -bottom-6 -left-6 size-40 rounded-full bg-accent-soft blur-2xl sm:size-56" />
+          <FontAwesomeIcon icon={faLeaf} aria-hidden="true" className="absolute -bottom-3 left-1 z-10 size-10 -rotate-12 text-accent-text/70 sm:size-12" />
+          <div className="relative grid grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-3 sm:gap-4">
+            {imgs[0] && (
+              <div className="relative aspect-[4/3.4] -rotate-2 overflow-hidden rounded-[2rem] rounded-tr-[0.9rem] shadow-xl shadow-black/10 ring-4 ring-background">
+                <Image src={imgs[0].thumb} alt="Set sofa jati rotan untuk ruang tamu" fill sizes="(min-width: 1024px) 26vw, 52vw" className="object-cover" />
+              </div>
+            )}
+            {imgs[1] && (
+              <div className="relative mt-8 aspect-[4/3.6] rotate-2 overflow-hidden rounded-[2rem] rounded-bl-[0.9rem] shadow-xl shadow-black/10 ring-4 ring-background">
+                <Image src={imgs[1].thumb} alt="Kursi berjemur jati untuk villa dan hotel" fill sizes="(min-width: 1024px) 22vw, 44vw" className="object-cover" />
+              </div>
+            )}
+            {imgs[2] && (
+              <div className="relative col-span-2 -mt-2 ml-6 aspect-[16/8] overflow-hidden rounded-[2.25rem] rounded-tl-[0.9rem] shadow-xl shadow-black/10 ring-4 ring-background sm:ml-10">
+                <Image src={imgs[2].src} alt="Set meja makan jati 6 kursi" fill sizes="(min-width: 1024px) 46vw, 92vw" className="object-cover" />
+              </div>
+            )}
           </div>
-          <p className="text-[1.05rem] leading-relaxed text-muted">Pesan satuan untuk rumah atau dalam jumlah banyak untuk usaha, desain dan ukurannya mengikuti kebutuhan Anda.</p>
         </div>
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-          {usaha.map((u, i) => {
-            const img = pick[i];
-            return (
-              <li key={u.title} className="reveal group relative flex flex-col overflow-hidden rounded-[1.25rem] bg-surface ring-1 ring-line">
-                {img && (
-                  <div className="relative aspect-[4/3] overflow-hidden">
-                    <Image src={img.thumb} alt="" fill sizes="(min-width: 1280px) 22vw, (min-width: 640px) 45vw, 92vw" className="object-cover transition duration-700 group-hover:scale-105" />
-                  </div>
-                )}
-                <div className="flex flex-1 flex-col p-5">
-                  <span aria-hidden="true" className="relative z-10 -mt-11 mb-3 grid size-12 place-items-center rounded-xl bg-surface text-xl text-accent-text shadow ring-1 ring-line">
-                    <FontAwesomeIcon icon={usahaIcon[u.icon]} className="size-5" />
-                  </span>
-                  <h3 className="font-display text-xl font-medium">{u.title}</h3>
-                  <p className="mt-2 text-[0.98rem] leading-relaxed text-muted">{u.text}</p>
-                </div>
+
+        <div className="reveal min-w-0">
+          <p className="eyebrow">Untuk hunian & usaha</p>
+          <h2 id="usaha-judul" className="h-section mt-4">
+            Satu pengrajin untuk <em className="text-accent-text">rumah hingga hotel</em>.
+          </h2>
+          <p className="mt-6 text-[1.08rem] leading-relaxed text-muted">
+            Pesan satuan untuk rumah, atau dalam jumlah banyak untuk villa, hotel, cafe, dan resto. Desain dan ukurannya mengikuti kebutuhan Anda,
+            dikerjakan langsung oleh pengrajin di Jepara.
+          </p>
+          <ul className="mt-9 grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-4">
+            {usaha.map((u) => (
+              <li key={u.title} className="flex min-w-0 flex-col items-center text-center">
+                <span aria-hidden="true" className="grid size-14 place-items-center rounded-2xl bg-surface text-accent-text shadow-sm ring-1 ring-line">
+                  <FontAwesomeIcon icon={usahaIcon[u.icon]} className="size-5" />
+                </span>
+                <span className="mt-3 font-semibold leading-tight">{u.title}</span>
+                <span className="mt-1 text-[0.85rem] leading-snug text-muted">{u.text}</span>
               </li>
-            );
-          })}
-        </ul>
+            ))}
+          </ul>
+          <a href="#koleksi" className="mt-9 inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-6 font-semibold text-[#f3ebe0] transition hover:opacity-90 dark:bg-accent dark:text-accent-ink">
+            Lihat koleksi <FontAwesomeIcon icon={faArrowRight} className="size-3.5" />
+          </a>
+        </div>
       </div>
     </section>
   );
@@ -80,10 +104,8 @@ function Kutipan() {
 
 // Foto tiap langkah diambil dari aset nyata (produk, progres, packing, pengiriman)
 function stepImage(i: number) {
-  const fromStory = (slug: string) => [...workshop, ...sorotan].find((x) => x.slug === slug)?.items.find((it) => it.type === 'image')?.poster
-    ?? [...workshop, ...sorotan].find((x) => x.slug === slug)?.items[0]?.poster;
-  const product = (slug: string) => products.find((p) => p.slug === slug)?.media.find((m) => m.type === 'image')?.thumb;
-  return [product('set-sofa-jati-rotan'), product('lemari-lengkung-rotan'), product('partisi-rak-tv'), fromStory('real-pict'), fromStory('pengiriman')][i];
+  // Dipilih manual dari foto Instagram: referensi, konsultasi, pengerjaan di workshop, dibungkus plastik, dimuat ke pikap
+  return ['/produk/DfjJAojEfQb/01-thumb.webp', '/produk/DeuDKE9k9l-/01-thumb.webp', '/produk/CeMBjUhJpbG/01-thumb.webp', '/produk/DezXr7jk7CG/03-thumb.webp', '/produk/DakmIe3CvWf/01.webp'][i];
 }
 
 const prosesTopics = [
