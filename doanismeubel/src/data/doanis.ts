@@ -1,7 +1,10 @@
 // Konten website Doanis Meubel. Sumber: foto, video & sorotan Instagram @doanismeubel (Jan – Des 2026).
 // Caption Instagram-nya seragam ("Solusi terbaik untuk produk Anda… custom furniture"), jadi nama & keterangan produk
 // ditulis dari isi foto. Tidak ada harga, angka, atau testimoni karangan. TODO: minta pemilik mengecek nama produk.
-import { highlights, posts, type HighlightItem, type Media } from './media.generated';
+import { highlights, posts as igPosts, type HighlightItem, type Media } from './media.generated';
+import { extraPosts } from './extra';
+
+const posts = { ...igPosts, ...extraPosts };
 
 export const site = {
   name: 'Doanis Meubel',
@@ -11,7 +14,8 @@ export const site = {
   email: 'doanismeubel123@gmail.com',
   instagram: 'https://www.instagram.com/doanismeubel/',
   igHandle: '@doanismeubel',
-  maps: 'https://www.google.com/maps/search/?api=1&query=Jepara%2C%20Jawa%20Tengah',
+  maps: 'https://maps.google.com/?cid=4982423927970539205',
+  mapsEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3963.1328319275212!2d110.727036!3d-6.6304194999999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e71219589cae0f5%3A0x4525202a1b1726c5!2sDOANIS%20FURNITURE!5e0!3m2!1sid!2sid!4v1797213483244!5m2!1sid!2sid',
 } as const;
 
 export const navLinks = [
@@ -49,6 +53,9 @@ export type Product = {
 };
 
 const list: Product[] = [
+  {"slug": "sofa-ukir-kulit", "name": "Set Sofa Tamu Ukir Kulit", "category": "sofa", "text": "Set sofa tamu klasik dari kayu jati berukir dengan jok kulit sintetis cokelat dan kancing tufted, lengkap dengan meja tamu ukir.", "specs": [{"label": "Material", "value": "Kayu jati ukir & kulit sintetis"}, {"label": "Warna", "value": "Bisa request"}], "codes": ["baru-1"]},
+  {"slug": "sofa-jati-retro", "name": "Sofa Jati Retro & Meja Kacang", "category": "sofa", "text": "Sofa dua dudukan berangka kayu jati dengan bantal jok putih, dipadukan sepasang meja tamu jati model kacang.", "specs": [{"label": "Material", "value": "Kayu jati & jok kain"}, {"label": "Finishing", "value": "Natural (bisa request)"}], "codes": ["baru-2"]},
+  {"slug": "ranjang-headboard-velvet", "name": "Ranjang Headboard Velvet Gold", "category": "kamar", "text": "Dipan berjok velvet abu dengan headboard tinggi bermotif garis dan list stainless gold di kedua sisi.", "specs": [{"label": "Material", "value": "Rangka kayu, velvet, stainless gold"}, {"label": "Ukuran", "value": "Bisa custom"}], "codes": ["baru-3"]},
   {"slug": "kursi-makan-tufted", "name": "Kursi Makan Tufted Putih", "category": "kursi", "text": "Kursi makan sandaran tinggi dengan jahitan kancing (tufted) dan kaki kayu hitam, cocok untuk ruang makan rumah maupun resto.", "specs": [{"label": "Material", "value": "Rangka kayu & jok"}, {"label": "Warna", "value": "Bisa request"}], "codes": ["DTMH65WEiuZ", "DTSiO3MEnoK", "DcWII_EIOO2", "DcWIWqumsYm", "DcWIdI5ofkO"]},
   {"slug": "kursi-santai-rotan", "name": "Kursi Santai Sandaran Rotan", "category": "kursi", "text": "Kursi santai berlengan dengan sisi anyaman rotan dan bantal jok tebal.", "specs": [{"label": "Material", "value": "Kayu, rotan & jok kain"}, {"label": "Warna jok", "value": "Bisa request"}], "codes": ["DTY6-d5kouF", "DTY61xnki1l", "DTY8KaFEseY"]},
   {"slug": "meja-konsul-jati", "name": "Meja Konsul Kayu Jati", "category": "konsul", "text": "Meja konsul kayu dengan ujung atas melengkung bergaya klasik, untuk foyer atau ruang tamu.", "specs": [{"label": "Material", "value": "Kayu"}, {"label": "Finishing", "value": "Natural (bisa request)"}], "codes": ["DTcK1jUkq9m", "DTcK6oQEvzy", "DTcws8AkuP1"]},
@@ -127,7 +134,7 @@ if (rest.length) {
 export type ProductFull = Product & { media: (Media & { link: string })[]; link: string; date: string };
 
 // Produk dengan foto terbaik tampil paling awal di koleksi; sisanya mengikuti urutan Instagram
-const featured = ['sofa-pisang', 'ruang-makan-mewah', 'lounge-chair-stainless', 'meja-tamu-marmer-gold', 'konsul-kupu-gold', 'sofa-lengkung-boucle', 'set-makan-oval-walnut', 'kursi-bar-kulit', 'sofa-3-seater-putih', 'kamar-tidur', 'meja-tamu-awan-gold', 'credenza-putih-gold'];
+const featured = ['sofa-pisang', 'sofa-jati-retro', 'ruang-makan-mewah', 'lounge-chair-stainless', 'meja-tamu-marmer-gold', 'konsul-kupu-gold', 'sofa-lengkung-boucle', 'set-makan-oval-walnut', 'kursi-bar-kulit', 'sofa-3-seater-putih', 'kamar-tidur', 'ranjang-headboard-velvet', 'sofa-ukir-kulit', 'meja-tamu-awan-gold', 'credenza-putih-gold'];
 list.sort((x, y) => {
   const a = featured.indexOf(x.slug), b = featured.indexOf(y.slug);
   return (a < 0 ? 99 : a) - (b < 0 ? 99 : b);

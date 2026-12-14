@@ -224,6 +224,16 @@ function Kontak() {
               </dd>
             </div>
           </dl>
+          <div className="mt-8 overflow-hidden rounded-2xl ring-1 ring-[#f2efe9]/15">
+            <iframe
+              src={site.mapsEmbed}
+              title="Lokasi workshop Doanis Meubel di Google Maps"
+              className="block aspect-[4/3] w-full border-0 sm:aspect-[16/10]"
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </div>
         </div>
         <div className="reveal min-w-0 bg-background p-4 text-foreground sm:p-8 lg:m-3 lg:rounded-[1.4rem] xl:p-10">
           <p className="font-display text-2xl">Tulis pesan Anda</p>
