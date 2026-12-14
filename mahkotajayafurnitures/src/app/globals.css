@@ -1,0 +1,294 @@
+@import 'tailwindcss';
+
+/* Mode gelap mengikuti atribut data-theme di <html> (dipasang public/theme-init.js) */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/*
+ * Palet Mahkota Jaya Furniture dari logonya: espresso gelap, emas mahkota, dan gading.
+ * Teks putih di atas tombol emas tua (kontras >= 4.5:1).
+ */
+:root {
+  color-scheme: light;
+  --background: #f7f2e9;
+  --surface: #fffcf6;
+  --surface-2: #efe6d6;
+  --foreground: #1d1610;
+  --muted: #6a5c4c;
+  --line: rgb(29 22 16 / 0.13);
+  --accent: #8a5f22;
+  --accent-ink: #ffffff;
+  --accent-text: #7f561d;
+  --accent-soft: #f0e2c6;
+  --gold: #d4a95c;
+  --ink: #15110d;
+  --ink-2: #221b14;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --background: #0f0c09;
+  --surface: #18130e;
+  --surface-2: #221b14;
+  --foreground: #f6f0e4;
+  --muted: #b5a892;
+  --line: rgb(246 240 228 / 0.12);
+  --accent: #d4a95c;
+  --accent-ink: #15110d;
+  --accent-text: #e2bb75;
+  --accent-soft: #2a2116;
+  --gold: #d4a95c;
+  --ink: #0a0806;
+  --ink-2: #18130e;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-gold: var(--gold);
+  --color-wa: #1f7a45;
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+}
+
+html {
+  /* Dasar 17px: lebih nyaman dibaca, terutama untuk pengunjung yang lebih senior */
+  font-size: 106.25%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Layar sangat lebar (2K, 4K, layar presentasi/bioskop): semua ukuran rem ikut membesar */
+@media (min-width: 2000px) {
+  html {
+    font-size: 118%;
+  }
+}
+@media (min-width: 2600px) {
+  html {
+    font-size: 140%;
+  }
+}
+@media (min-width: 3400px) {
+  html {
+    font-size: 170%;
+  }
+}
+@media (min-width: 5000px) {
+  html {
+    font-size: 230%;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Tanda "N" logo sebagai mask: warnanya mengikuti currentColor */
+.mark-mask {
+  background: currentColor;
+  mask: url('/icon.png') center / contain no-repeat;
+  -webkit-mask: url('/icon.png') center / contain no-repeat;
+}
+
+.eyebrow {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 90rem;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+}
+
+/* Judul section yang ikut membesar mulus dari HP kecil sampai layar besar */
+.h-section {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: clamp(1.9rem, 1.1rem + 3.4vw, 4.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+details[open] .faq-plus {
+  transform: rotate(45deg);
+}
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.lift {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (hover: hover) {
+  .lift:hover {
+    transform: translateY(-4px);
+  }
+  .zoom-img img {
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .zoom-img:hover img {
+    transform: scale(1.04);
+  }
+}
+
+/* Kolom foto hero yang bergerak terus (vertikal di layar lebar, horizontal di HP) */
+@keyframes scroll-up {
+  to {
+    transform: translateY(-50%);
+  }
+}
+@keyframes scroll-down {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes scroll-left {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-up {
+  animation: scroll-up 60s linear infinite;
+}
+.marquee-down {
+  animation: scroll-down 60s linear infinite;
+}
+.marquee-x {
+  animation: scroll-left 45s linear infinite;
+  will-change: transform;
+}
+/* Animasi berhenti saat di luar layar (kelas dipasang oleh HeroSlider/IntersectionObserver) atau bila pengguna minta gerak minimal */
+.is-offscreen .marquee-x,
+.is-offscreen .marquee-up,
+.is-offscreen .marquee-down {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-x,
+  .marquee-up,
+  .marquee-down {
+    animation: none;
+  }
+}
+.marquee-pause:hover .marquee-up,
+.marquee-pause:hover .marquee-down,
+.marquee-pause:hover .marquee-x {
+  animation-play-state: paused;
+}
+
+/* Progress bar story */
+@keyframes story-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes wa-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(31 122 69 / 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 18px rgb(31 122 69 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(31 122 69 / 0);
+  }
+}
+.wa-pulse {
+  animation: wa-pulse 2.4s infinite;
+}
+.animate-in {
+  animation: fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms) backwards;
+}
+.fade-swap {
+  animation: fade-in 0.5s ease;
+}
+
+.reveal-ready .reveal:not(.is-visible) {
+  opacity: 0;
+}
+.reveal.is-visible {
+  animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Header transparan di atas banner gelap: teks & garis dibuat terang di tema apa pun */
+header[data-clear] {
+  --foreground: #f3ebe0;
+  --muted: rgb(243 235 224 / 0.78);
+  --line: rgb(243 235 224 / 0.28);
+  color: #f3ebe0;
+}

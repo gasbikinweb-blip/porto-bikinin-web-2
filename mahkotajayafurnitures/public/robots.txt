@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://porto-mahkotajaya.vercel.app/sitemap.xml

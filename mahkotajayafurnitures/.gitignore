@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+.env*
+!.env.example
+npm-debug.log*
+.DS_Store
+.vercel
+.claude/
+
+# Bahan mentah Instagram @mahkotajayafurnitures (hasil olahan ada di public/) & template lama
+/assets mahkotajayafurnitures/
+/_template-lama/
+informasi.txt
