@@ -60,14 +60,14 @@ export function TentangSection() {
 
         <ul className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 xl:grid-cols-4">
           {rooms.map((r) => (
-            <li key={r.title} className="reveal group flex flex-col overflow-hidden rounded-[1.5rem] bg-surface ring-1 ring-line">
-              <div className="relative aspect-[4/3] overflow-hidden bg-surface-2 xl:aspect-[4/4.6]">
-                {r.img && <Image src={r.img.thumb} alt="" fill sizes="(min-width: 1280px) 17vw, (min-width: 480px) 45vw, 92vw" className="object-cover transition duration-700 group-hover:scale-105" />}
-              </div>
-              <div className="flex flex-1 flex-col p-4 sm:p-5">
-                <h3 className="font-display text-xl leading-tight font-medium">{r.title}</h3>
-                <p className="mt-2 text-[0.93rem] leading-relaxed text-muted">{r.text}</p>
-                <a href="#koleksi" className="mt-auto inline-flex min-h-10 items-center gap-1.5 pt-3 text-sm font-semibold text-accent-text hover:underline">
+            <li key={r.title} className="reveal group relative isolate flex min-h-[19rem] flex-col justify-end overflow-hidden rounded-[1.5rem] bg-ink text-[#f1efe8] ring-1 ring-line min-[480px]:min-h-[22rem]">
+              {/* Foto memenuhi seluruh kartu, teks di atas gradasi gelap: kartu setinggi apa pun tetap penuh */}
+              {r.img && <Image src={r.img.thumb} alt="" fill sizes="(min-width: 1280px) 17vw, (min-width: 480px) 45vw, 92vw" className="-z-20 object-cover transition duration-700 group-hover:scale-105" />}
+              <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0c140f] via-[#0c140f]/55 to-transparent" />
+              <div className="p-4 sm:p-5">
+                <h3 className="font-display text-[1.35rem] leading-tight font-medium">{r.title}</h3>
+                <p className="mt-2 text-[0.93rem] leading-relaxed text-[#f1efe8]/80">{r.text}</p>
+                <a href="#koleksi" className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#f1efe8]/12 px-4 text-sm font-semibold ring-1 ring-[#f1efe8]/25 transition after:absolute after:inset-0 after:content-[''] hover:bg-[#c8a373] hover:text-[#17231c]">
                   Lihat <FontAwesomeIcon icon={faArrowRight} className="size-3" />
                   <span className="sr-only"> proyek {r.title.toLowerCase()}</span>
                 </a>
