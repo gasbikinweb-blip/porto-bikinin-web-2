@@ -31,6 +31,17 @@ const slides: Slide[] = categories
     return [{ id: c.id, label: c.label, slug: p.slug, name: p.name, src: img.src, thumb: img.thumb, ...copy[c.id]! }];
   });
 
+// Slide khusus kayu jati (ditaruh ke-2): permintaan pemilik agar produk jati lebih menonjol
+const jati = products.find((x) => x.slug === 'sofa-tamu-ukir-jati');
+const jatiImg = jati?.media.find((m) => m.type === 'image');
+if (jati && jatiImg) {
+  slides.splice(1, 0, {
+    id: 'jati', label: 'Kayu jati', slug: jati.slug, name: jati.name, src: jatiImg.src, thumb: jatiImg.thumb,
+    title: ['Kayu jati asli Jepara,', 'ukir & natural.'],
+    text: 'Sofa ukir, gebyok, lemari, ranjang kanopi, sampai meja trembesi utuh. Dikerjakan pengrajin Jepara sesuai ukuran Anda.',
+  });
+}
+
 export function Hero() {
   return (
     <section id="beranda" className="relative overflow-hidden bg-ink text-[#f2efe9]">

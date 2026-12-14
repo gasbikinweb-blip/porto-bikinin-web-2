@@ -133,18 +133,18 @@ export function HeroSlider({ slides, eyebrow }: { slides: Slide[]; eyebrow: stri
         <div className="mt-6 flex items-end justify-between gap-4 pr-[4.25rem] sm:mt-10 md:pr-0">
           <div className="flex min-w-0 items-center gap-3 rounded-2xl border border-[#f2efe9]/15 bg-[#141311]/50 p-2 backdrop-blur-xl sm:gap-4 sm:p-2.5">
             <p className="hidden shrink-0 pl-2 text-sm leading-tight font-medium sm:block">Pilih<br />koleksi</p>
-            <button type="button" onClick={() => go(i - 1)} aria-label="Sebelumnya" className="grid size-10 shrink-0 place-items-center rounded-full text-[#f2efe9]/80 transition hover:text-gold min-[360px]:hidden">
+            <button type="button" onClick={() => go(i - 1)} aria-label="Sebelumnya" className="grid size-10 shrink-0 place-items-center rounded-full text-[#f2efe9]/80 transition hover:text-gold min-[375px]:hidden">
               <FontAwesomeIcon icon={faChevronLeft} className="size-3.5" aria-hidden="true" />
             </button>
-            <div className="flex min-w-0 gap-1.5 sm:gap-2" role="tablist" aria-label="Pilih koleksi">
+            <div className="flex min-w-0 gap-1 min-[400px]:gap-1.5 sm:gap-2" role="tablist" aria-label="Pilih koleksi">
               {slides.map((x, k) => (
                 <button key={x.id} type="button" role="tab" aria-selected={k === i} aria-label={x.label} title={x.label} onClick={() => go(k)}
-                  className={`relative size-10 shrink-0 overflow-hidden rounded-xl min-[440px]:size-11 transition sm:size-14 2xl:size-16 ${k === i ? 'ring-2 ring-gold ring-offset-2 ring-offset-[#141311]' : 'opacity-60 hover:opacity-100'} ${k === i ? '' : 'max-[359px]:hidden'}`}>
+                  className={`relative size-9 shrink-0 overflow-hidden rounded-xl min-[400px]:size-10 min-[440px]:size-11 transition sm:size-14 2xl:size-16 ${k === i ? 'ring-2 ring-gold ring-offset-2 ring-offset-[#141311]' : 'opacity-60 hover:opacity-100'} ${k === i ? '' : 'max-[375px]:hidden'}`}>
                   <Image src={x.thumb} alt="" fill sizes="64px" className="object-cover" />
                 </button>
               ))}
             </div>
-            <button type="button" onClick={() => go(i + 1)} aria-label="Berikutnya" className="grid size-10 shrink-0 min-[360px]:max-[439px]:hidden place-items-center rounded-full bg-[#f2efe9] text-[#1d1c1a] transition hover:bg-white sm:size-11">
+            <button type="button" onClick={() => go(i + 1)} aria-label="Berikutnya" className="grid size-10 shrink-0 min-[375px]:max-[439px]:hidden place-items-center rounded-full bg-[#f2efe9] text-[#1d1c1a] transition hover:bg-white sm:size-11">
               <FontAwesomeIcon icon={faChevronRight} className="size-3.5" aria-hidden="true" />
             </button>
           </div>

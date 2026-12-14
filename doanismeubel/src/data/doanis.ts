@@ -167,7 +167,7 @@ list.sort((x, y) => {
   return (a < 0 ? 99 : a) - (b < 0 ? 99 : b);
 });
 
-export const products: ProductFull[] = list.map((p) => {
+const mapped: ProductFull[] = list.map((p) => {
   const ps = p.codes.map((c) => posts[c]).filter((x): x is NonNullable<typeof x> => !!x);
   const all = ps.flatMap((x) => x.media.map((m) => ({ ...m, link: x.link })));
   const media = [...all.filter((m) => m.type === 'image'), ...all.filter((m) => m.type === 'video')];
@@ -175,6 +175,9 @@ export const products: ProductFull[] = list.map((p) => {
   const material: Material = kayuRe.test([p.name, p.text, ...p.specs.map((x) => x.value)].join(' ')) ? 'kayu' : 'modern';
   return { ...p, media, link: ps[0]?.link ?? site.instagram, date, material };
 });
+
+// Permintaan pemilik: produk kayu jati & ukir tampil paling depan, baru produk stainless/modern
+export const products: ProductFull[] = [...mapped.filter((p) => p.material === 'kayu'), ...mapped.filter((p) => p.material !== 'kayu')];
 
 // Penjelasan tiap sorotan Instagram. Kalimat umum yang menggambarkan isi foto/video, tanpa angka, nama,
 // atau klaim yang tidak bisa dibuktikan. TODO: minta pemilik mengecek.

@@ -11,7 +11,8 @@ import { produkUrl } from '@/lib/whatsapp';
 
 const catLabel = Object.fromEntries(categories.map((c) => [c.id, c.label])) as Record<Category, string>;
 // Tampil 10 produk dulu, sisanya lewat tombol "Muat lebih banyak" (10 per klik) supaya halaman tidak terlalu panjang
-const PAGE = 10;
+// Semua produk kayu jati langsung tampil (permintaan pemilik), sisanya lewat "Muat lebih banyak"
+const PAGE = Math.max(10, products.filter((p) => p.material === 'kayu' && p.media.length).length);
 // Produk yang hanya berisi video memakai poster video sebagai sampul
 const shownProducts = products.filter((p) => p.media.length);
 
