@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { useCallback, useEffect, useState } from 'react';
 import { DetailModal } from './DetailModal';
 import { WaComposer } from './WaComposer';
-import { categories, products, type Category, type ProductFull } from '@/data/doanis';
+import { categories, materials, products, type Category, type Material, type ProductFull } from '@/data/doanis';
 import { produkUrl } from '@/lib/whatsapp';
 
 const catLabel = Object.fromEntries(categories.map((c) => [c.id, c.label])) as Record<Category, string>;
@@ -62,9 +62,11 @@ function ProdukModal({ p, onClose }: { p: ProductFull | null; onClose: () => voi
 
 export function ProdukSection() {
   const [cat, setCat] = useState<Category | 'semua'>('semua');
+  const [mat, setMat] = useState<Material | 'semua'>('semua');
+  const byMat = mat === 'semua' ? shownProducts : shownProducts.filter((p) => p.material === mat);
   const [openSlug, setOpenSlug] = useState<string | null>(null);
   const [shown, setShown] = useState(PAGE);
-  const list = cat === 'semua' ? shownProducts : shownProducts.filter((p) => p.category === cat);
+  const list = cat === 'semua' ? byMat : byMat.filter((p) => p.category === cat);
   const visible = list.slice(0, shown);
   const sisa = list.length - visible.length;
   const current = products.find((p) => p.slug === openSlug) ?? null;
@@ -96,10 +98,31 @@ export function ProdukSection() {
         <p className="leading-relaxed text-muted">Klik produk untuk melihat semua foto, video, dan spesifikasinya, lalu tanyakan langsung lewat WhatsApp.</p>
       </div>
 
-      <div className="no-scrollbar -mx-[clamp(1rem,4vw,3rem)] mt-10 overflow-x-auto px-[clamp(1rem,4vw,3rem)]">
+      <div className="mt-10 flex flex-wrap items-center gap-2" role="group" aria-label="Filter bahan">
+        <span className="mr-1 text-xs font-semibold tracking-[0.16em] text-muted uppercase">Bahan</span>
+        {materials.map((m) => (
+          <button
+            key={m.id}
+            type="button"
+            aria-pressed={mat === m.id}
+            onClick={() => {
+              setMat(m.id);
+              setCat('semua');
+              setShown(PAGE);
+            }}
+            className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-line bg-surface px-3.5 text-sm font-medium transition hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-accent-text"
+          >
+            {m.label}
+            <span className="text-xs opacity-60 tabular-nums">{m.id === 'semua' ? shownProducts.length : shownProducts.filter((p) => p.material === m.id).length}</span>
+          </button>
+        ))}
+      </div>
+
+      <div className="no-scrollbar -mx-[clamp(1rem,4vw,3rem)] mt-4 overflow-x-auto px-[clamp(1rem,4vw,3rem)]">
         <div className="flex w-max gap-2" role="group" aria-label="Filter kategori">
           {usedCats.map((c) => {
-            const n = shownProducts.filter((p) => c.id === 'semua' || p.category === c.id).length;
+            const n = byMat.filter((p) => c.id === 'semua' || p.category === c.id).length;
+            if (!n) return null;
             return (
               <button
                 key={c.id}

@@ -3,14 +3,16 @@
 // ditulis dari isi foto. Tidak ada harga, angka, atau testimoni karangan. TODO: minta pemilik mengecek nama produk.
 import { highlights, posts as igPosts, type HighlightItem, type Media } from './media.generated';
 import { extraPosts } from './extra';
+import { jatiPosts } from './jati.generated';
 
-const posts = { ...igPosts, ...extraPosts };
+const posts = { ...igPosts, ...extraPosts, ...jatiPosts };
 
 export const site = {
   name: 'Doanis Meubel',
   short: 'Doanis',
   tagline: 'Interior & custom furniture',
   city: 'Jepara, Jawa Tengah',
+  address: 'Jl. Raya Tahunan - Batealit, Ds. Mbawu RT 41 RW 08, Kec. Batealit, Kab. Jepara, Jawa Tengah 59461',
   email: 'doanismeubel123@gmail.com',
   instagram: 'https://www.instagram.com/doanismeubel/',
   igHandle: '@doanismeubel',
@@ -56,6 +58,22 @@ const list: Product[] = [
   {"slug": "sofa-ukir-kulit", "name": "Set Sofa Tamu Ukir Kulit", "category": "sofa", "text": "Set sofa tamu klasik dari kayu jati berukir dengan jok kulit sintetis cokelat dan kancing tufted, lengkap dengan meja tamu ukir.", "specs": [{"label": "Material", "value": "Kayu jati ukir & kulit sintetis"}, {"label": "Warna", "value": "Bisa request"}], "codes": ["baru-1"]},
   {"slug": "sofa-jati-retro", "name": "Sofa Jati Retro & Meja Kacang", "category": "sofa", "text": "Sofa dua dudukan berangka kayu jati dengan bantal jok putih, dipadukan sepasang meja tamu jati model kacang.", "specs": [{"label": "Material", "value": "Kayu jati & jok kain"}, {"label": "Finishing", "value": "Natural (bisa request)"}], "codes": ["baru-2"]},
   {"slug": "ranjang-headboard-velvet", "name": "Ranjang Headboard Velvet Gold", "category": "kamar", "text": "Dipan berjok velvet abu dengan headboard tinggi bermotif garis dan list stainless gold di kedua sisi.", "specs": [{"label": "Material", "value": "Rangka kayu, velvet, stainless gold"}, {"label": "Ukuran", "value": "Bisa custom"}], "codes": ["baru-3"]},
+  {"slug": "sofa-jati-minimalis", "name": "Sofa Jati Minimalis & Meja Bundar", "category": "sofa", "text": "Sofa rangka kayu jati dengan bantal jok krem, lengkap meja tamu jati bundar bertingkat.", "specs": [{"label": "Material", "value": "Kayu jati & jok kain"}, {"label": "Finishing", "value": "Natural / sesuai request"}], "codes": ["Cy7uZZPBuqa", "Cy7uU5nh3Ar"]},
+  {"slug": "sofa-tamu-ukir-jati", "name": "Sofa Tamu Ukir Jati Klasik", "category": "sofa", "text": "Set sofa tamu bergaya klasik dengan rangka jati berukir, jok putih, dan meja tamu ukir.", "specs": [{"label": "Material", "value": "Kayu jati ukir & jok"}, {"label": "Finishing", "value": "Natural / sesuai request"}], "codes": ["CxenU_-h6uU", "CxenBkzBlhZ", "Cxemvz7BqDe"]},
+  {"slug": "daybed-jati-krawang", "name": "Daybed Jati Ukir Krawang", "category": "sofa", "text": "Daybed (bale) kayu jati dengan ukiran krawang tembus dan jok beludru biru.", "specs": [{"label": "Material", "value": "Kayu jati ukir & jok"}, {"label": "Finishing", "value": "Natural / sesuai request"}], "codes": ["CxXifgohwPy", "CxXiWInBtDG", "CxXiNqFhEUs"]},
+  {"slug": "kursi-makan-jati-rotan", "name": "Kursi Makan Jati Sandaran Rotan", "category": "kursi", "text": "Kursi makan kayu jati dengan sandaran anyaman rotan dan dudukan berjok.", "specs": [{"label": "Material", "value": "Kayu jati, rotan & jok"}, {"label": "Finishing", "value": "Natural / sesuai request"}], "codes": ["CxFeYgPB_u2", "CxFeSdxBQa2", "CxFeMYoBNdi"]},
+  {"slug": "lemari-pakaian-jati", "name": "Lemari Pakaian Jati", "category": "lainnya", "text": "Lemari pakaian kayu jati solid dengan pintu panel dan laci bawah.", "specs": [{"label": "Material", "value": "Kayu jati solid"}, {"label": "Finishing", "value": "Natural / sesuai request"}], "codes": ["CdstftWr5Q5", "Cdsta58Lcbp", "CdstU-YLfg9"]},
+  {"slug": "meja-kerja-jati", "name": "Meja Kerja Jati dengan Laci", "category": "meja", "text": "Meja kerja kayu jati warna gelap dengan susunan laci di satu sisi.", "specs": [{"label": "Material", "value": "Kayu jati solid"}, {"label": "Finishing", "value": "Natural / sesuai request"}], "codes": ["CdJx-msBtj1", "CdJx5CUhqSc", "CdJxzUAhwL4"]},
+  {"slug": "meja-bundar-kursi-jati", "name": "Meja Bundar & Kursi Jati", "category": "makan", "text": "Meja bundar kayu jati berkaki silang dengan kursi berlengan, cocok untuk teras atau ruang makan kecil.", "specs": [{"label": "Material", "value": "Kayu jati solid"}, {"label": "Finishing", "value": "Natural / sesuai request"}], "codes": ["CaBEN56hJ4f", "CaBEFXlhr9p", "CaBD-UJhROh"]},
+  {"slug": "pintu-gebyok-jati", "name": "Pintu Gebyok Ukir Jati", "category": "lainnya", "text": "Pintu gebyok khas Jepara dari kayu jati dengan ukiran penuh, untuk pintu utama atau penyekat ruang.", "specs": [{"label": "Material", "value": "Kayu jati ukir"}, {"label": "Finishing", "value": "Natural / sesuai request"}], "codes": ["CYlef58ry5J", "CYlea97rAbO", "CYleRdtrzna"]},
+  {"slug": "kursi-santai-jati-rotan", "name": "Kursi Santai Jati Rotan", "category": "kursi", "text": "Kursi santai rendah berangka kayu jati dengan sandaran dan dudukan anyaman rotan.", "specs": [{"label": "Material", "value": "Kayu jati & rotan"}, {"label": "Finishing", "value": "Natural / sesuai request"}], "codes": ["CYRnGqwhkwD", "CYRnB1LB56C", "CYRm-dKByIV"]},
+  {"slug": "kursi-goyang-jati", "name": "Kursi Goyang Jati Berjok", "category": "kursi", "text": "Kursi goyang kayu jati dengan jok tufted dan sandaran kaki.", "specs": [{"label": "Material", "value": "Kayu jati & jok"}, {"label": "Finishing", "value": "Natural / sesuai request"}], "codes": ["CWyst4Ehhz0", "CWyskn3hKfr", "CWysY5zBwWL"]},
+  {"slug": "set-makan-top-jati", "name": "Set Makan Top Jati & Kursi Ukir", "category": "makan", "text": "Meja makan dengan top kayu jati tebal, kursi ukir berjok, dan bangku panjang.", "specs": [{"label": "Material", "value": "Kayu jati & jok"}, {"label": "Finishing", "value": "Natural / sesuai request"}], "codes": ["CUpqIAFhu16", "CUpqEAYh4uv", "CUpp_v1BaqI"]},
+  {"slug": "ranjang-tingkat-jati", "name": "Ranjang Tingkat Jati", "category": "kamar", "text": "Ranjang susun kayu jati dengan tangga laci penyimpanan di samping.", "specs": [{"label": "Material", "value": "Kayu jati solid"}, {"label": "Finishing", "value": "Natural / sesuai request"}], "codes": ["CLGw9P_rScj", "CLGw6nPrSd2", "CLGw1Q3LG2P"]},
+  {"slug": "meja-makan-trembesi", "name": "Meja Makan Kayu Trembesi Utuh", "category": "makan", "text": "Meja makan dari papan kayu trembesi utuh (slab) dengan kaki besi hitam dan bangku panjang.", "specs": [{"label": "Material", "value": "Kayu trembesi & besi"}, {"label": "Finishing", "value": "Natural / sesuai request"}], "codes": ["CCCgfdNgLSI", "CCCgeDyg_gD", "CCCgcJPgbcN"]},
+  {"slug": "lemari-laci-jati", "name": "Lemari Laci & Rak Sepatu Jati", "category": "lainnya", "text": "Lemari laci bertingkat dan rak sepatu dari kayu jati dengan finishing natural.", "specs": [{"label": "Material", "value": "Kayu jati solid"}, {"label": "Finishing", "value": "Natural / sesuai request"}], "codes": ["B7n9tPYA-_s", "B7n9p4DAzia", "B7n9nyqgTWJ"]},
+  {"slug": "ranjang-kanopi-jati", "name": "Ranjang Kanopi Ukir Jati", "category": "kamar", "text": "Ranjang kanopi (tiang empat) dari kayu jati dengan ukiran pada headboard dan tiang bubut.", "specs": [{"label": "Material", "value": "Kayu jati ukir"}, {"label": "Finishing", "value": "Natural / sesuai request"}], "codes": ["B33XUzJgPPG", "B33XSntAjDq", "B33XOi6AImw"]},
+  {"slug": "kursi-goyang-kulit-jati", "name": "Kursi Goyang Jati Jok Kulit", "category": "kursi", "text": "Kursi goyang kayu jati berukir dengan jok kulit sintetis cokelat tufted.", "specs": [{"label": "Material", "value": "Kayu jati ukir & kulit sintetis"}, {"label": "Finishing", "value": "Natural / sesuai request"}], "codes": ["Bxf0GyugwGc", "Bxf0AzlgOZU", "Bxfz4o5Al9A"]},
   {"slug": "kursi-makan-tufted", "name": "Kursi Makan Tufted Putih", "category": "kursi", "text": "Kursi makan sandaran tinggi dengan jahitan kancing (tufted) dan kaki kayu hitam, cocok untuk ruang makan rumah maupun resto.", "specs": [{"label": "Material", "value": "Rangka kayu & jok"}, {"label": "Warna", "value": "Bisa request"}], "codes": ["DTMH65WEiuZ", "DTSiO3MEnoK", "DcWII_EIOO2", "DcWIWqumsYm", "DcWIdI5ofkO"]},
   {"slug": "kursi-santai-rotan", "name": "Kursi Santai Sandaran Rotan", "category": "kursi", "text": "Kursi santai berlengan dengan sisi anyaman rotan dan bantal jok tebal.", "specs": [{"label": "Material", "value": "Kayu, rotan & jok kain"}, {"label": "Warna jok", "value": "Bisa request"}], "codes": ["DTY6-d5kouF", "DTY61xnki1l", "DTY8KaFEseY"]},
   {"slug": "meja-konsul-jati", "name": "Meja Konsul Kayu Jati", "category": "konsul", "text": "Meja konsul kayu dengan ujung atas melengkung bergaya klasik, untuk foyer atau ruang tamu.", "specs": [{"label": "Material", "value": "Kayu"}, {"label": "Finishing", "value": "Natural (bisa request)"}], "codes": ["DTcK1jUkq9m", "DTcK6oQEvzy", "DTcws8AkuP1"]},
@@ -131,10 +149,19 @@ if (rest.length) {
   list.push({ slug: 'koleksi-lainnya', name: 'Koleksi Lainnya', category: 'lainnya', text: 'Karya lain Doanis Meubel.', specs: [{ label: 'Custom', value: 'Desain, ukuran, warna' }], codes: rest });
 }
 
-export type ProductFull = Product & { media: (Media & { link: string })[]; link: string; date: string };
+export type Material = 'kayu' | 'modern';
+export type ProductFull = Product & { media: (Media & { link: string })[]; link: string; date: string; material: Material };
+
+// Bahan utama dibaca dari nama, keterangan & spesifikasi: jati, trembesi, rotan, ukir = kayu; sisanya stainless/modern
+const kayuRe = /jati|trembesi|rotan|ukir|kayu solid/i;
+export const materials: { id: Material | 'semua'; label: string }[] = [
+  { id: 'semua', label: 'Semua bahan' },
+  { id: 'kayu', label: 'Kayu jati & ukir' },
+  { id: 'modern', label: 'Stainless & modern' },
+];
 
 // Produk dengan foto terbaik tampil paling awal di koleksi; sisanya mengikuti urutan Instagram
-const featured = ['sofa-pisang', 'sofa-jati-retro', 'ruang-makan-mewah', 'lounge-chair-stainless', 'meja-tamu-marmer-gold', 'konsul-kupu-gold', 'sofa-lengkung-boucle', 'set-makan-oval-walnut', 'kursi-bar-kulit', 'sofa-3-seater-putih', 'kamar-tidur', 'ranjang-headboard-velvet', 'sofa-ukir-kulit', 'meja-tamu-awan-gold', 'credenza-putih-gold'];
+const featured = ['sofa-pisang', 'sofa-jati-retro', 'sofa-tamu-ukir-jati', 'ruang-makan-mewah', 'lounge-chair-stainless', 'meja-tamu-marmer-gold', 'konsul-kupu-gold', 'sofa-lengkung-boucle', 'set-makan-oval-walnut', 'kursi-bar-kulit', 'sofa-3-seater-putih', 'kamar-tidur', 'ranjang-kanopi-jati', 'ranjang-headboard-velvet', 'meja-makan-trembesi', 'sofa-ukir-kulit', 'meja-tamu-awan-gold', 'credenza-putih-gold'];
 list.sort((x, y) => {
   const a = featured.indexOf(x.slug), b = featured.indexOf(y.slug);
   return (a < 0 ? 99 : a) - (b < 0 ? 99 : b);
@@ -145,7 +172,8 @@ export const products: ProductFull[] = list.map((p) => {
   const all = ps.flatMap((x) => x.media.map((m) => ({ ...m, link: x.link })));
   const media = [...all.filter((m) => m.type === 'image'), ...all.filter((m) => m.type === 'video')];
   const date = ps.map((x) => x.date).sort().at(-1) ?? '';
-  return { ...p, media, link: ps[0]?.link ?? site.instagram, date };
+  const material: Material = kayuRe.test([p.name, p.text, ...p.specs.map((x) => x.value)].join(' ')) ? 'kayu' : 'modern';
+  return { ...p, media, link: ps[0]?.link ?? site.instagram, date, material };
 });
 
 // Penjelasan tiap sorotan Instagram. Kalimat umum yang menggambarkan isi foto/video, tanpa angka, nama,

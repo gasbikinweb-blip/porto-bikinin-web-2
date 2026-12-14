@@ -214,11 +214,11 @@ function Kontak() {
                 </a>
               </dd>
             </div>
-            <div>
+            <div className="sm:col-span-2">
               <dt className="text-xs font-semibold tracking-[0.16em] text-[#f2efe9]/55 uppercase">Lokasi</dt>
               <dd className="mt-1">
                 <a href={site.maps} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center leading-snug hover:text-gold">
-                  {site.city}
+                  {site.address}
                   <span className="sr-only"> (Google Maps, tab baru)</span>
                 </a>
               </dd>
@@ -259,7 +259,7 @@ export default function Home() {
           url: siteConfig.url,
           telephone: `+${siteConfig.waNumber}`,
           image: new URL('/og.jpg', siteConfig.url).href,
-          address: { '@type': 'PostalAddress', addressLocality: 'Jepara', addressRegion: 'Jawa Tengah', addressCountry: 'ID' },
+          address: { '@type': 'PostalAddress', streetAddress: 'Jl. Raya Tahunan - Batealit, Ds. Mbawu RT 41 RW 08, Kec. Batealit', postalCode: '59461', addressLocality: 'Jepara', addressRegion: 'Jawa Tengah', addressCountry: 'ID' },
           email: site.email,
           sameAs: [site.instagram],
         }}
