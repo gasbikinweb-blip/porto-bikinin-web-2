@@ -2,6 +2,8 @@
 
 // Katalog: filter kategori + grid produk. Klik = modal galeri (foto & video dari Instagram) + spesifikasi
 // + tanya WA dengan pratinjau. Modal juga terbuka dari link #produk-<slug>.
+import { faArrowUpRightFromSquare } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Image from 'next/image';
 import { useCallback, useEffect, useState } from 'react';
 import { DetailModal } from './DetailModal';
@@ -56,7 +58,7 @@ function ProdukModal({ p, onClose }: { p: ProductFull | null; onClose: () => voi
             </p>
           ) : (
             <a href={p.link} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent-text hover:underline">
-              Lihat di Instagram <span aria-hidden="true">↗</span>
+              Lihat di Instagram <FontAwesomeIcon icon={faArrowUpRightFromSquare} aria-hidden="true" className="size-3" />
               <span className="sr-only"> (tab baru)</span>
             </a>
           )}
@@ -181,7 +183,7 @@ export function ProdukSection() {
                   </p>
                 </div>
                 <span aria-hidden="true" className="mt-1 grid size-9 shrink-0 place-items-center rounded-full border border-line transition group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink">
-                  ↗
+                  <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="size-3.5" />
                 </span>
               </div>
             </li>
