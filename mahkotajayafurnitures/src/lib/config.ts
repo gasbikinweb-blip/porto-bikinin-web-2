@@ -21,7 +21,7 @@ export const siteConfig = {
   description:
     'Mahkota Jaya Furniture, Jepara: furniture custom stainless steel gold & silver, top marmer import, dan kayu jati. Meja makan, kursi, sofa, set kamar, meja konsol, bufet. Pesan via WhatsApp.',
   // TODO: ganti dengan domain asli
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://porto-mahkotajaya.vercel.app',
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://porto-mahkotajayafurnitures.vercel.app',
   waNumber,
   waDisplay: '0823-2723-7369',
 } as const;

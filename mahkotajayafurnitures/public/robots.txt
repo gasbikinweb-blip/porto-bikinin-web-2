@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://porto-mahkotajaya.vercel.app/sitemap.xml
+Sitemap: https://porto-mahkotajayafurnitures.vercel.app/sitemap.xml
