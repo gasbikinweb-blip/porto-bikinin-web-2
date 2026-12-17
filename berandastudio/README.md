@@ -27,3 +27,8 @@ npm run assets     # olah ulang foto & video dari "berandastudio/berandastudio" 
 - Data proyek, layanan, proses, sorotan, FAQ: `src/data/beranda.ts`. Poster kutipan/grafis dan sorotan "Introduce" tidak dipakai sebagai karya.
 - Logo resmi tanda "B" dari pemilik (`scripts/beranda-assets/logo-b.jpg`), latarnya dihapus jadi `public/brand/mark-*.png`.
 - Penjelasan sorotan bersifat umum (TODO: minta pemilik mengecek). Tidak ada harga, angka, atau testimoni karangan.
+
+## Pratinjau link proyek di WhatsApp
+Link proyek yang dikirim dari pop-up memakai halaman share `/p/<slug>/` (berisi `og:image` foto proyek) supaya di WhatsApp
+tampil sebagai kartu bergambar, lalu otomatis membuka pop-up proyek di beranda. Gambar share dibuat oleh
+`python scripts/beranda-assets/og-proyek.py` ke `public/og/proyek/` (jalankan ulang bila daftar proyek berubah).

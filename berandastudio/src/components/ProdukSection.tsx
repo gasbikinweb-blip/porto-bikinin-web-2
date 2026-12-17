@@ -11,18 +11,35 @@ import { produkUrl } from '@/lib/whatsapp';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowUpRightFromSquare, faArrowRight } from '@fortawesome/free-solid-svg-icons';
 
-const catLabel = Object.fromEntries(categories.map((c) => [c.id, c.label])) as Record<Category, string>;
+const catLabel = Object.fromEntries(categories.map((c) => [c.id, c.label])) as Record<
+  Category,
+  string
+>;
 // Tampil 8 proyek dulu, sisanya lewat tombol "Muat lebih banyak" supaya halaman tidak terlalu panjang
 const PAGE = 8;
 // Produk yang hanya berisi video memakai poster video sebagai sampul
 const shownProducts = products.filter((p) => p.media.length);
 
-const usedCats = categories.filter((c) => c.id === 'semua' || products.some((p) => p.category === c.id));
+const usedCats = categories.filter(
+  (c) => c.id === 'semua' || products.some((p) => p.category === c.id),
+);
 
 const topics = [
-  { id: 'mirip', label: 'Ingin desain serupa', ask: 'Saya ingin rumah dengan konsep serupa. Bagaimana langkah awalnya?' },
-  { id: 'biaya', label: 'Perkiraan biaya', ask: 'Boleh info perkiraan biaya desain atau pembangunan untuk konsep seperti ini?' },
-  { id: 'interior', label: 'Interior saja', ask: 'Saya ingin desain interior dengan nuansa seperti ini.' },
+  {
+    id: 'mirip',
+    label: 'Ingin desain serupa',
+    ask: 'Saya ingin rumah dengan konsep serupa. Bagaimana langkah awalnya?',
+  },
+  {
+    id: 'biaya',
+    label: 'Perkiraan biaya',
+    ask: 'Boleh info perkiraan biaya desain atau pembangunan untuk konsep seperti ini?',
+  },
+  {
+    id: 'interior',
+    label: 'Interior saja',
+    ask: 'Saya ingin desain interior dengan nuansa seperti ini.',
+  },
   { id: 'survey', label: 'Jadwal survey', ask: 'Saya ingin menjadwalkan survey lokasi.' },
 ] as const;
 
@@ -38,8 +55,13 @@ function ProdukModal({ p, onClose }: { p: ProductFull | null; onClose: () => voi
     <DetailModal open={!!p} onClose={onClose} images={images} labelledBy="modal-produk" portrait>
       {p && (
         <>
-          <span className="rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent-text">{catLabel[p.category]}</span>
-          <h3 id="modal-produk" className="mt-4 font-display text-[clamp(1.6rem,1.2rem+1.4vw,2.5rem)] leading-tight font-medium tracking-tight text-balance">
+          <span className="rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent-text">
+            {catLabel[p.category]}
+          </span>
+          <h3
+            id="modal-produk"
+            className="mt-4 font-display text-[clamp(1.6rem,1.2rem+1.4vw,2.5rem)] leading-tight font-medium tracking-tight text-balance"
+          >
             {p.name}
           </h3>
           <p className="mt-4 leading-relaxed text-muted">{p.text}</p>
@@ -51,11 +73,29 @@ function ProdukModal({ p, onClose }: { p: ProductFull | null; onClose: () => voi
               </div>
             ))}
           </dl>
-          <a href={p.link} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent-text hover:underline">
-            Lihat di Instagram <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="size-3.5" />
+          <a
+            href={p.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent-text hover:underline"
+          >
+            Lihat di Instagram{' '}
+            <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="size-3.5" />
             <span className="sr-only"> (tab baru)</span>
           </a>
-          <WaComposer intro={`saya melihat proyek "${p.name}" di website.`} topics={topics} link={produkUrl(p.slug)} copyLabel="Salin link proyek" fields={['Lokasi lahan (opsional)', 'Luas / kebutuhan ruang (opsional)']} fieldKeys={['Lokasi', 'Kebutuhan']} />
+          <WaComposer
+            intro={`saya melihat proyek "${p.name}" di website.`}
+            topics={topics}
+            link={produkUrl(p.slug)}
+            preview={{
+              image: `/og/proyek/${p.slug}.jpg`,
+              title: `${p.name} | Beranda Studio`,
+              description: p.text,
+            }}
+            copyLabel="Salin link proyek"
+            fields={['Lokasi lahan (opsional)', 'Luas / kebutuhan ruang (opsional)']}
+            fieldKeys={['Lokasi', 'Kebutuhan']}
+          />
         </>
       )}
     </DetailModal>
@@ -83,7 +123,8 @@ export function ProdukSection() {
 
   const close = useCallback(() => {
     setOpenSlug(null);
-    if (location.hash.startsWith('#proyek-')) history.replaceState(null, '', location.pathname + location.search);
+    if (location.hash.startsWith('#proyek-'))
+      history.replaceState(null, '', location.pathname + location.search);
   }, []);
 
   return (
@@ -95,7 +136,10 @@ export function ProdukSection() {
             Setiap rumah punya <em className="text-accent-text">ceritanya sendiri</em>
           </h2>
         </div>
-        <p className="leading-relaxed text-muted">Tekan proyek untuk melihat semua foto fasad dan interiornya, beserta konsep di balik desainnya.</p>
+        <p className="leading-relaxed text-muted">
+          Tekan proyek untuk melihat semua foto fasad dan interiornya, beserta konsep di balik
+          desainnya.
+        </p>
       </div>
 
       <div className="no-scrollbar -mx-[clamp(1rem,4vw,3rem)] mt-10 overflow-x-auto px-[clamp(1rem,4vw,3rem)]">
@@ -121,7 +165,10 @@ export function ProdukSection() {
         </div>
       </div>
 
-      <ul className="mt-8 grid grid-cols-1 gap-x-4 gap-y-9 min-[400px]:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4" aria-live="polite">
+      <ul
+        className="mt-8 grid grid-cols-1 gap-x-4 gap-y-9 min-[400px]:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4"
+        aria-live="polite"
+      >
         {visible.map((p) => {
           const cover = p.media.find((m) => m.type === 'image') ?? p.media[0];
           const second = p.media.filter((m) => m.type === 'image')[1];
@@ -130,20 +177,42 @@ export function ProdukSection() {
           return (
             <li key={p.slug} className="group relative">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[1.25rem] bg-surface-2">
-                <Image src={cover.thumb} alt="" fill sizes="(min-width: 1536px) 22vw, (min-width: 1024px) 30vw, (min-width: 400px) 48vw, 92vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                <Image
+                  src={cover.thumb}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1536px) 22vw, (min-width: 1024px) 30vw, (min-width: 400px) 48vw, 92vw"
+                  className="object-cover transition duration-700 group-hover:scale-105"
+                />
                 {/* Foto kedua muncul saat hover */}
                 {second && (
-                  <Image src={second.thumb} alt="" fill sizes="(min-width: 1536px) 22vw, (min-width: 1024px) 30vw, 48vw" className="object-cover opacity-0 transition duration-700 group-hover:opacity-100" />
+                  <Image
+                    src={second.thumb}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1536px) 22vw, (min-width: 1024px) 30vw, 48vw"
+                    className="object-cover opacity-0 transition duration-700 group-hover:opacity-100"
+                  />
                 )}
                 <span className="absolute top-3 left-3 flex flex-wrap gap-1.5 text-[11px] font-medium text-white">
-                  <span className="rounded-full bg-black/55 px-2.5 py-1 backdrop-blur">{p.media.length - nVideo} foto</span>
-                  {nVideo > 0 && <span className="rounded-full bg-black/55 px-2.5 py-1 backdrop-blur">{nVideo} video</span>}
+                  <span className="rounded-full bg-black/55 px-2.5 py-1 backdrop-blur">
+                    {p.media.length - nVideo} foto
+                  </span>
+                  {nVideo > 0 && (
+                    <span className="rounded-full bg-black/55 px-2.5 py-1 backdrop-blur">
+                      {nVideo} video
+                    </span>
+                  )}
                 </span>
               </div>
               <div className="mt-3.5 flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <h3 className="font-display text-[1.2rem] leading-snug font-medium">
-                    <button type="button" onClick={() => setOpenSlug(p.slug)} className="text-left after:absolute after:inset-0 after:content-['']">
+                    <button
+                      type="button"
+                      onClick={() => setOpenSlug(p.slug)}
+                      className="text-left after:absolute after:inset-0 after:content-['']"
+                    >
                       {p.name}
                     </button>
                   </h3>
@@ -151,7 +220,10 @@ export function ProdukSection() {
                     {catLabel[p.category]} · {p.specs.find((s) => s.label === 'Karakter')?.value}
                   </p>
                 </div>
-                <span aria-hidden="true" className="mt-1 grid size-9 shrink-0 place-items-center rounded-full border border-line transition group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink">
+                <span
+                  aria-hidden="true"
+                  className="mt-1 grid size-9 shrink-0 place-items-center rounded-full border border-line transition group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink"
+                >
                   <FontAwesomeIcon icon={faArrowRight} className="size-3.5 -rotate-45" />
                 </span>
               </div>
@@ -164,7 +236,10 @@ export function ProdukSection() {
           Menampilkan {visible.length} dari {list.length} proyek
         </p>
         <div aria-hidden="true" className="h-1 w-48 overflow-hidden rounded-full bg-surface-2">
-          <div className="h-full rounded-full bg-accent transition-all duration-500" style={{ width: `${(visible.length / Math.max(list.length, 1)) * 100}%` }} />
+          <div
+            className="h-full rounded-full bg-accent transition-all duration-500"
+            style={{ width: `${(visible.length / Math.max(list.length, 1)) * 100}%` }}
+          />
         </div>
         {sisa > 0 ? (
           <button
@@ -176,7 +251,11 @@ export function ProdukSection() {
           </button>
         ) : (
           list.length > PAGE && (
-            <a href="#proyek" onClick={() => setShown(PAGE)} className="mt-2 inline-flex min-h-12 items-center rounded-full border border-line px-6 text-sm font-semibold transition hover:border-foreground">
+            <a
+              href="#proyek"
+              onClick={() => setShown(PAGE)}
+              className="mt-2 inline-flex min-h-12 items-center rounded-full border border-line px-6 text-sm font-semibold transition hover:border-foreground"
+            >
               Tampilkan lebih sedikit ↑
             </a>
           )

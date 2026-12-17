@@ -3,6 +3,8 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   // Hasil build berupa file statis di folder /out
   output: 'export',
+  // /p/<slug>/ jadi folder dengan index.html (link share rapi di semua hosting)
+  trailingSlash: true,
   // Optimasi gambar butuh server, jadi dimatikan untuk static export
   images: { unoptimized: true },
   poweredByHeader: false,

@@ -7,6 +7,8 @@ import { siteConfig } from '@/lib/config';
 import { buildWhatsAppLink, hasWa, kontak } from '@/lib/whatsapp';
 
 export type Topic = { id: string; label: string; ask: string };
+/** Kartu pratinjau link seperti yang muncul di chat WhatsApp (foto, judul, ringkasan, domain) */
+export type LinkPreview = { image: string; title: string; description: string };
 
 // Tujuan pesan: nomor WA admin, atau DM Instagram selama nomor WA belum ada (pemilih muncul bila ada lebih dari satu)
 const numbers = [{ id: siteConfig.waNumber ?? 'ig', display: kontak.display, label: kontak.label }];
@@ -21,6 +23,7 @@ export function WaComposer({
   copyLabel = 'Salin link',
   fields = ['Lokasi / kota (opsional)', 'Catatan (opsional)'],
   fieldKeys = ['Lokasi', 'Catatan'],
+  preview,
 }: {
   /** Kalimat pembuka setelah "Halo <nama>," */
   intro: string;
@@ -30,6 +33,8 @@ export function WaComposer({
   copyLabel?: string;
   fields?: readonly [string, string];
   fieldKeys?: readonly [string, string];
+  /** Tampilkan kartu pratinjau link di atas pesan (butuh `link`) */
+  preview?: LinkPreview;
 }) {
   const [topic, setTopic] = useState(topics[0]?.id ?? '');
   const [a, setA] = useState('');
@@ -74,44 +79,66 @@ export function WaComposer({
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <label className="min-w-0">
             <span className="sr-only">{fields[0]}</span>
-            <input value={a} onChange={(e) => setA(e.target.value)} placeholder={fields[0]} maxLength={80} className={field} />
+            <input
+              value={a}
+              onChange={(e) => setA(e.target.value)}
+              placeholder={fields[0]}
+              maxLength={80}
+              className={field}
+            />
           </label>
           <label className="min-w-0">
             <span className="sr-only">{fields[1]}</span>
-            <input value={b} onChange={(e) => setB(e.target.value)} placeholder={fields[1]} maxLength={120} className={field} />
+            <input
+              value={b}
+              onChange={(e) => setB(e.target.value)}
+              placeholder={fields[1]}
+              maxLength={120}
+              className={field}
+            />
           </label>
         </div>
 
         {numbers.length > 1 && (
-        <>
-        <p className="eyebrow mt-5">Kirim ke {kontak.name}</p>
-        <div className="mt-3 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2" role="radiogroup" aria-label="Pilih nomor WhatsApp tujuan">
-          {numbers.map((n) => (
-            <button
-              key={n.id}
-              type="button"
-              role="radio"
-              aria-checked={to === n.id}
-              onClick={() => setTo(n.id)}
-              className="flex min-h-14 items-center gap-3 rounded-xl border border-line bg-surface px-3.5 text-left transition hover:border-accent aria-checked:border-accent aria-checked:ring-1 aria-checked:ring-accent"
+          <>
+            <p className="eyebrow mt-5">Kirim ke {kontak.name}</p>
+            <div
+              className="mt-3 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2"
+              role="radiogroup"
+              aria-label="Pilih nomor WhatsApp tujuan"
             >
-              <span aria-hidden="true" className={`grid size-5 shrink-0 place-items-center rounded-full border-2 ${to === n.id ? 'border-accent' : 'border-line'}`}>
-                {to === n.id && <span className="size-2.5 rounded-full bg-accent" />}
-              </span>
-              <span className="min-w-0 leading-tight">
-                <span className="block text-xs text-muted">{n.label}</span>
-                <span className="block text-sm font-semibold tabular-nums">{n.display}</span>
-              </span>
-            </button>
-          ))}
-        </div>
-        </>
+              {numbers.map((n) => (
+                <button
+                  key={n.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={to === n.id}
+                  onClick={() => setTo(n.id)}
+                  className="flex min-h-14 items-center gap-3 rounded-xl border border-line bg-surface px-3.5 text-left transition hover:border-accent aria-checked:border-accent aria-checked:ring-1 aria-checked:ring-accent"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`grid size-5 shrink-0 place-items-center rounded-full border-2 ${to === n.id ? 'border-accent' : 'border-line'}`}
+                  >
+                    {to === n.id && <span className="size-2.5 rounded-full bg-accent" />}
+                  </span>
+                  <span className="min-w-0 leading-tight">
+                    <span className="block text-xs text-muted">{n.label}</span>
+                    <span className="block text-sm font-semibold tabular-nums">{n.display}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          </>
         )}
 
         {/* Pratinjau pesan (warna tetap ala WhatsApp di mode terang & gelap) */}
         <div className="mt-4 overflow-hidden rounded-xl ring-1 ring-line">
           <div className="flex items-center gap-3 bg-[#075e54] px-4 py-2.5 text-white">
-            <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-white/20 text-xs font-semibold">
+            <span
+              aria-hidden="true"
+              className="grid size-8 shrink-0 place-items-center rounded-full bg-white/20 text-xs font-semibold"
+            >
               BS
             </span>
             <p className="min-w-0 truncate text-xs">
@@ -123,12 +150,45 @@ export function WaComposer({
             </p>
           </div>
           <div className="bg-[#efeae2] p-3 sm:p-4" aria-live="polite">
-            <p className="ml-auto w-fit max-w-full rounded-lg rounded-tr-none bg-[#d9fdd3] px-3 py-2 text-[13px] leading-relaxed [overflow-wrap:anywhere] whitespace-pre-line text-[#111b21] shadow-sm sm:max-w-[92%]">
-              {msg}
+            <div
+              className={`ml-auto max-w-full rounded-lg rounded-tr-none bg-[#d9fdd3] text-[13px] leading-relaxed text-[#111b21] shadow-sm sm:max-w-[92%] ${preview && link ? 'w-full p-1 sm:w-[22rem]' : 'w-fit px-3 py-2'}`}
+            >
+              {preview && link && (
+                <div className="overflow-hidden rounded-md bg-[#c8ecc1]/70">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- gambar share statis, ukurannya sudah pas */}
+                  <img
+                    src={preview.image}
+                    alt=""
+                    width={1200}
+                    height={630}
+                    loading="lazy"
+                    className="aspect-[1200/630] w-full bg-black/10 object-cover"
+                  />
+                  <div className="px-3 py-2">
+                    <p className="line-clamp-1 font-semibold">{preview.title}</p>
+                    <p className="mt-0.5 line-clamp-2 text-xs leading-snug text-[#3b4a54]">
+                      {preview.description}
+                    </p>
+                    <p className="mt-1 truncate text-[11px] text-[#667781]">{new URL(link).host}</p>
+                  </div>
+                </div>
+              )}
+              <p
+                className={`[overflow-wrap:anywhere] whitespace-pre-line ${preview && link ? 'px-2 pt-1.5 pb-1' : ''}`}
+              >
+                {msg.split(link ?? '\u0000').map((part, i, arr) => (
+                  <span key={i}>
+                    {part}
+                    {link && i < arr.length - 1 && (
+                      <span className="text-[#027eb5] underline">{link}</span>
+                    )}
+                  </span>
+                ))}
+              </p>
               <span aria-hidden="true" className="mt-1 block text-right text-[10px] text-[#53bdeb]">
                 ✓✓
               </span>
-            </p>
+            </div>
           </div>
         </div>
       </div>

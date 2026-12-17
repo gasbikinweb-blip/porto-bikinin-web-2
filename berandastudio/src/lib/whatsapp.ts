@@ -18,4 +18,4 @@ export function buildWhatsAppLink(message: string, number: string | null = siteC
 export const generalMessage = `Halo ${siteConfig.name}, saya ingin konsultasi desain rumah. Boleh dibantu?`;
 
 /** Link langsung ke modal proyek di halaman utama */
-export const produkUrl = (slug: string) => new URL(`/#proyek-${slug}`, siteConfig.url).href;
+export const produkUrl = (slug: string) => new URL(`/p/${slug}/`, siteConfig.url).href;
