@@ -1,5 +1,9 @@
 import { InstagramIcon, PinIcon, WhatsAppIcon } from './icons';
 import { hasWa } from '@/lib/whatsapp';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
+
+const MailIcon = ({ className }: { className?: string }) => <FontAwesomeIcon icon={faEnvelope} className={className} />;
 import { Logo } from './Logo';
 import { categories, navLinks, products, site } from '@/data/beranda';
 import { siteConfig } from '@/lib/config';
@@ -13,6 +17,7 @@ export function Footer() {
   const contacts = [
     ...(hasWa ? [{ href: buildWhatsAppLink(generalMessage), label: siteConfig.waDisplay!, Icon: WhatsAppIcon, ext: true }] : []),
     { href: site.instagram, label: site.igHandle, Icon: InstagramIcon, ext: true },
+    { href: `mailto:${siteConfig.email}`, label: siteConfig.email, Icon: MailIcon, ext: false },
     { href: site.maps, label: site.city, Icon: PinIcon, ext: true },
   ];
 
@@ -74,7 +79,7 @@ export function Footer() {
                   className="group flex min-h-9 items-start gap-3 py-1.5 text-[0.95rem] leading-snug text-[#f1ede6]/80 transition-colors hover:text-[#e08a5e]"
                 >
                   <Icon className="mt-0.5 size-[18px] shrink-0 text-[#e08a5e]" />
-                  <span className="min-w-0 break-words">{label}</span>
+                  <span className="min-w-0 [overflow-wrap:anywhere]">{label}</span>
                 </a>
               </li>
             ))}

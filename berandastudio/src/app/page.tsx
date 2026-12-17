@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCompassDrafting, faCouch, faHelmetSafety, faStore } from '@fortawesome/free-solid-svg-icons';
+import { faCompassDrafting, faCouch, faEnvelope, faHelmetSafety, faStore } from '@fortawesome/free-solid-svg-icons';
 import { Hero } from '@/components/Hero';
 import { JsonLd } from '@/components/JsonLd';
 import { ProdukSection } from '@/components/ProdukSection';
@@ -175,7 +175,7 @@ function Kontak() {
             Siap merancang <em className="text-[#e9a37c]">ruang Anda</em> bersama kami?
           </h2>
           <p className="mt-5 max-w-md leading-relaxed text-[#f1ede6]/75">Ceritakan lokasi lahan, kebutuhan ruang, dan suasana yang Anda inginkan. Kami bantu dari desain hingga pembangunan.</p>
-          <dl className="mt-auto grid gap-6 pt-10 sm:grid-cols-2">
+          <dl className="mt-auto grid gap-6 pt-10 min-[1400px]:grid-cols-2">
             {hasWa && (
               <div>
                 <dt className="text-xs font-semibold tracking-[0.16em] text-[#f1ede6]/55 uppercase">WhatsApp</dt>
@@ -198,7 +198,16 @@ function Kontak() {
                 </a>
               </dd>
             </div>
-            <div className="sm:col-span-2">
+            <div className="min-[1400px]:col-span-2">
+              <dt className="text-xs font-semibold tracking-[0.16em] text-[#f1ede6]/55 uppercase">Email</dt>
+              <dd className="mt-1">
+                <a href={`mailto:${siteConfig.email}`} className="inline-flex min-h-11 items-center gap-2 break-all font-semibold underline underline-offset-4 hover:text-gold">
+                  <FontAwesomeIcon icon={faEnvelope} className="size-4 shrink-0" />
+                  {siteConfig.email}
+                </a>
+              </dd>
+            </div>
+            <div className="min-[1400px]:col-span-2">
               <dt className="text-xs font-semibold tracking-[0.16em] text-[#f1ede6]/55 uppercase">Area layanan</dt>
               <dd className="mt-1">
                 <a href={site.maps} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center leading-snug hover:text-gold">
@@ -232,6 +241,7 @@ export default function Home() {
           description: siteConfig.description,
           url: siteConfig.url,
           ...(siteConfig.waNumber ? { telephone: `+${siteConfig.waNumber}` } : {}),
+          email: siteConfig.email,
           image: new URL('/og.jpg', siteConfig.url).href,
           areaServed: ['Tasikmalaya', 'Ciamis', 'Bandung'],
           address: { '@type': 'PostalAddress', addressLocality: 'Tasikmalaya', addressRegion: 'Jawa Barat', addressCountry: 'ID' },

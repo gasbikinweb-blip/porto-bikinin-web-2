@@ -20,8 +20,8 @@ npm run assets     # olah ulang foto & video dari "berandastudio/berandastudio" 
 
 ## Catatan konten
 
-- **Nomor WhatsApp belum ada** di caption/sorotan. Selama `DEFAULT_WA_NUMBER` di `src/lib/config.ts` (atau `NEXT_PUBLIC_WA_NUMBER`) kosong,
-  semua tombol kontak membuka DM Instagram dan pesan dari form disalin otomatis. Isi nomornya dan semua tombol berubah ke WhatsApp.
+- WhatsApp 0823 1746 8303 dan email berandarsitek@gmail.com dari profil WhatsApp Business pemilik. Bila `DEFAULT_WA_NUMBER` di
+  `src/lib/config.ts` dikosongkan, semua tombol kontak otomatis membuka DM Instagram (pesan dari form disalin dulu).
 - Lokasi diambil dari hashtag yang paling sering dipakai (#arsitektasikmalaya, #arsitekciamis, #arsitekbandung); alamat lengkap belum ada.
 - Bahan mentah Instagram tidak di-commit (lihat `.gitignore`); hasil kompresi ada di `public/proyek` dan `public/sorotan`.
 - Data proyek, layanan, proses, sorotan, FAQ: `src/data/beranda.ts`. Poster kutipan/grafis dan sorotan "Introduce" tidak dipakai sebagai karya.

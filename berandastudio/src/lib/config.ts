@@ -1,8 +1,8 @@
 // Konfigurasi situs. Semua nilai NEXT_PUBLIC_* BERSIFAT PUBLIK (ikut ke browser), bukan secret.
 
-// TODO: nomor WhatsApp Beranda Studio belum ada di caption/sorotan Instagram. Isi di sini (atau NEXT_PUBLIC_WA_NUMBER)
-// begitu diketahui. Selama kosong, semua tombol kontak membuka DM Instagram @berandastudio.
-const DEFAULT_WA_NUMBER = '';
+// Nomor dari profil WhatsApp Business Beranda Studio: +62 823-1746-8303.
+// Bila dikosongkan, semua tombol kontak otomatis membuka DM Instagram @berandastudio.
+const DEFAULT_WA_NUMBER = '6282317468303';
 
 /** Bersihkan nomor WA ke format internasional tanpa "+" dan spasi. Awalan "0" diubah menjadi "62". */
 export function normalizeWaNumber(raw: string): string | null {
@@ -30,4 +30,5 @@ export const siteConfig = {
   waDisplay: waNumber ? display(waNumber) : null,
   instagram: 'https://www.instagram.com/berandastudio/',
   igHandle: '@berandastudio',
+  email: 'berandarsitek@gmail.com',
 } as const;
