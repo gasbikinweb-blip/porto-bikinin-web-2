@@ -2,7 +2,15 @@
 // Video latar yang baru diunduh & diputar saat terlihat di layar (hemat kuota, halaman lebih cepat).
 import { useEffect, useRef } from 'react';
 
-export function LazyVideo({ src, poster, className }: { src: string; poster?: string; className?: string }) {
+export function LazyVideo({
+  src,
+  poster,
+  className,
+}: {
+  src: string;
+  poster?: string;
+  className?: string;
+}) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const v = ref.current;
@@ -20,5 +28,16 @@ export function LazyVideo({ src, poster, className }: { src: string; poster?: st
     io.observe(v);
     return () => io.disconnect();
   }, [src]);
-  return <video ref={ref} poster={poster} muted loop playsInline preload="none" aria-hidden="true" className={className} />;
+  return (
+    <video
+      ref={ref}
+      poster={poster}
+      muted
+      loop
+      playsInline
+      preload="none"
+      aria-hidden="true"
+      className={className}
+    />
+  );
 }

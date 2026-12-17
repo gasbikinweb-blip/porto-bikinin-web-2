@@ -50,8 +50,15 @@ export function SiteHeader() {
       className={`fixed inset-x-0 top-0 z-30 border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ${solid ? 'border-line bg-background/85 shadow-sm shadow-black/5 backdrop-blur-md' : 'border-transparent bg-transparent'}`}
     >
       <div className="wrap flex h-[4.5rem] items-center justify-between gap-2 sm:gap-4">
-        <a href="#beranda" className="flex min-h-11 items-center" aria-label="Beranda Studio, ke atas">
-          <Logo light={!solid} className="h-7 sm:h-8 [&_.leading-none]:hidden min-[330px]:[&_.leading-none]:block" />
+        <a
+          href="#beranda"
+          className="flex min-h-11 items-center"
+          aria-label="Beranda Studio, ke atas"
+        >
+          <Logo
+            light={!solid}
+            className="h-7 sm:h-8 [&_.leading-none]:hidden min-[330px]:[&_.leading-none]:block"
+          />
         </a>
         <nav aria-label="Menu utama" className="hidden xl:block">
           <ul className="flex items-center gap-1">
@@ -101,7 +108,12 @@ export function SiteHeader() {
           </button>
         </div>
       </div>
-      <nav id="menu-hp" aria-label="Menu HP" hidden={!open} className="border-t border-line xl:hidden">
+      <nav
+        id="menu-hp"
+        aria-label="Menu HP"
+        hidden={!open}
+        className="border-t border-line xl:hidden"
+      >
         <ul className="wrap py-2">
           {navLinks.map((l, i) => (
             <li key={l.href}>

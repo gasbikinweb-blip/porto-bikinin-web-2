@@ -122,4 +122,5 @@ export const ServiceIcon = ({ name, className }: P & { name: string }) => {
 };
 
 /** Ikon saluran kontak: WhatsApp bila nomor tersedia, selain itu Instagram */
-export const ContactIcon = (props: P) => (hasWa ? <WhatsAppIcon {...props} /> : <InstagramIcon {...props} />);
+export const ContactIcon = (props: P) =>
+  hasWa ? <WhatsAppIcon {...props} /> : <InstagramIcon {...props} />;

@@ -23,13 +23,16 @@ export function WorkshopSection() {
       <div className="wrap py-20 sm:py-28">
         <div className="reveal grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-end">
           <div>
-            <p className="text-sm font-semibold tracking-[0.24em] text-gold uppercase">Proses kerja</p>
+            <p className="eyebrow !text-gold before:!text-gold" data-n="04">
+              Proses kerja
+            </p>
             <h2 className="h-section mt-4">
-              Dari obrolan pertama <em className="text-[#e9a37c]">sampai rumah berdiri</em>
+              Dari obrolan pertama <em>sampai rumah berdiri</em>
             </h2>
           </div>
           <p className="text-[1.05rem] leading-relaxed text-[#f1ede6]/75">
-            Cuplikan nyata dari diskusi dengan klien, survey lokasi, hingga pekerjaan di lapangan. Pilih tab di bawah, lalu tekan foto atau video untuk melihat lebih jelas.
+            Cuplikan nyata dari diskusi dengan klien, survey lokasi, hingga pekerjaan di lapangan.
+            Pilih tab di bawah, lalu tekan foto atau video untuk melihat lebih jelas.
           </p>
         </div>
 
@@ -58,13 +61,28 @@ export function WorkshopSection() {
               className="group relative block aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-ink-2 text-left sm:aspect-[16/12] lg:aspect-auto lg:min-h-[34rem]"
             >
               {f.type === 'video' ? (
-                <LazyVideo key={f.src} src={f.src} poster={f.poster} className="absolute inset-0 size-full object-cover" />
+                <LazyVideo
+                  key={f.src}
+                  src={f.src}
+                  poster={f.poster}
+                  className="absolute inset-0 size-full object-cover"
+                />
               ) : (
-                <Image src={f.poster} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+                <Image
+                  src={f.poster}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover"
+                />
               )}
               <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-5 pt-24 sm:p-7 sm:pt-28">
-                <span className="block font-display text-[clamp(1.4rem,1.1rem+1vw,2.1rem)] leading-tight text-white">{cur.title}</span>
-                <span className="mt-2 block max-w-xl text-[0.98rem] leading-relaxed text-white/80">{cur.text}</span>
+                <span className="block font-display text-[clamp(1.4rem,1.1rem+1vw,2.1rem)] leading-tight text-white">
+                  {cur.title}
+                </span>
+                <span className="mt-2 block max-w-xl text-[0.98rem] leading-relaxed text-white/80">
+                  {cur.text}
+                </span>
                 <span className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#f1ede6] px-5 text-base font-semibold text-[#1c1b19] transition group-hover:bg-white">
                   <FontAwesomeIcon icon={faPlay} className="size-3.5" /> Putar & lihat detail
                 </span>
@@ -81,14 +99,26 @@ export function WorkshopSection() {
                     onClick={() => setOpen({ slug: cur.slug, i })}
                     className="group relative block aspect-[3/4] w-full overflow-hidden rounded-2xl bg-ink-2 ring-1 ring-[#f1ede6]/10"
                   >
-                    <Image src={it.poster} alt={`${cur.name} ${i + 1}`} fill sizes="(min-width: 1024px) 14vw, (min-width: 640px) 30vw, 45vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                    <Image
+                      src={it.poster}
+                      alt={`${cur.name} ${i + 1}`}
+                      fill
+                      sizes="(min-width: 1024px) 14vw, (min-width: 640px) 30vw, 45vw"
+                      className="object-cover transition duration-700 group-hover:scale-105"
+                    />
                     {it.type === 'video' && (
-                      <span aria-hidden="true" className="absolute top-2 left-2 grid size-9 place-items-center rounded-full bg-gold text-xs text-[#1c1b19] shadow">
+                      <span
+                        aria-hidden="true"
+                        className="absolute top-2 left-2 grid size-9 place-items-center rounded-full bg-gold text-xs text-[#1c1b19] shadow"
+                      >
                         <FontAwesomeIcon icon={faPlay} className="size-3" />
                       </span>
                     )}
                     {it.audio && (
-                      <span className="absolute top-2 right-2 rounded-full bg-black/60 px-2 py-1 text-xs text-white"><FontAwesomeIcon icon={faVolumeHigh} className="size-3" /><span className="sr-only">Ada suara</span></span>
+                      <span className="absolute top-2 right-2 rounded-full bg-black/60 px-2 py-1 text-xs text-white">
+                        <FontAwesomeIcon icon={faVolumeHigh} className="size-3" />
+                        <span className="sr-only">Ada suara</span>
+                      </span>
                     )}
                   </button>
                 </li>
@@ -97,7 +127,11 @@ export function WorkshopSection() {
           </ul>
         </div>
       </div>
-      <StoryModal story={open ? (workshop.find((w) => w.slug === open.slug) ?? null) : null} start={open?.i ?? 0} onClose={() => setOpen(null)} />
+      <StoryModal
+        story={open ? (workshop.find((w) => w.slug === open.slug) ?? null) : null}
+        start={open?.i ?? 0}
+        onClose={() => setOpen(null)}
+      />
     </section>
   );
 }

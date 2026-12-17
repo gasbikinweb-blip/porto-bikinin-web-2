@@ -60,7 +60,7 @@ function ProdukModal({ p, onClose }: { p: ProductFull | null; onClose: () => voi
           </span>
           <h3
             id="modal-produk"
-            className="mt-4 font-display text-[clamp(1.6rem,1.2rem+1.4vw,2.5rem)] leading-tight font-medium tracking-tight text-balance"
+            className="mt-4 font-display text-[clamp(1.6rem,1.2rem+1.4vw,2.5rem)] leading-tight tracking-tight text-balance"
           >
             {p.name}
           </h3>
@@ -131,9 +131,11 @@ export function ProdukSection() {
     <section id="proyek" className="wrap py-20 sm:py-28">
       <div className="reveal grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-end">
         <div>
-          <p className="eyebrow">Proyek</p>
+          <p className="eyebrow" data-n="02">
+            Proyek
+          </p>
           <h2 className="h-section mt-4 max-w-3xl">
-            Setiap rumah punya <em className="text-accent-text">ceritanya sendiri</em>
+            Setiap rumah punya <em>ceritanya sendiri</em>
           </h2>
         </div>
         <p className="leading-relaxed text-muted">
@@ -207,7 +209,7 @@ export function ProdukSection() {
               </div>
               <div className="mt-3.5 flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <h3 className="font-display text-[1.2rem] leading-snug font-medium">
+                  <h3 className="font-display text-[1.2rem] leading-snug">
                     <button
                       type="button"
                       onClick={() => setOpenSlug(p.slug)}

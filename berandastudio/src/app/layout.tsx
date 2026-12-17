@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Instrument_Serif, Plus_Jakarta_Sans } from 'next/font/google';
+import { Archivo } from 'next/font/google';
 import { FloatingWhatsApp } from '@/components/FloatingWhatsApp';
 import { Footer } from '@/components/Footer';
 import { RevealObserver } from '@/components/RevealObserver';
@@ -7,17 +7,12 @@ import { SiteHeader } from '@/components/SiteHeader';
 import { siteConfig } from '@/lib/config';
 import './globals.css';
 
-// Font di-host sendiri saat build (tidak memanggil Google saat runtime)
-const heading = Instrument_Serif({
+// Satu keluarga font: Archivo (variable, sumbu ketebalan & lebar). Judul memakai versi lebar & tebal ala papan proyek,
+// teks isi lebar normal. Di-host sendiri saat build (tidak memanggil Google saat runtime).
+const archivo = Archivo({
   subsets: ['latin'],
-  weight: '400',
-  style: ['normal', 'italic'],
-  variable: '--font-heading',
-});
-const body = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-body',
+  axes: ['wdth'],
+  variable: '--font-archivo',
 });
 
 const title = 'Beranda Studio | Arsitek & Desain Interior Tasikmalaya';
@@ -26,7 +21,16 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title,
   description: siteConfig.description,
-  keywords: ['arsitek Tasikmalaya', 'desain rumah', 'desain interior', 'jasa arsitek', 'kontraktor Tasikmalaya', 'arsitek Ciamis', 'arsitek Bandung', 'berandastudio'],
+  keywords: [
+    'arsitek Tasikmalaya',
+    'desain rumah',
+    'desain interior',
+    'jasa arsitek',
+    'kontraktor Tasikmalaya',
+    'arsitek Ciamis',
+    'arsitek Bandung',
+    'berandastudio',
+  ],
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
@@ -37,7 +41,12 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [{ url: '/og.jpg', width: 1200, height: 630, type: 'image/jpeg' }],
   },
-  twitter: { card: 'summary_large_image', title, description: siteConfig.description, images: ['/og.jpg'] },
+  twitter: {
+    card: 'summary_large_image',
+    title,
+    description: siteConfig.description,
+    images: ['/og.jpg'],
+  },
 };
 
 export const viewport: Viewport = {
@@ -49,7 +58,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id" className={`${heading.variable} ${body.variable}`} suppressHydrationWarning>
+    <html lang="id" className={`${archivo.variable}`} suppressHydrationWarning>
       <head>
         {/* Sengaja sinkron agar tema terpasang sebelum halaman digambar; file kecil & lokal */}
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}

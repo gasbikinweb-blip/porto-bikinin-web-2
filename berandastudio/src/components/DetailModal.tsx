@@ -7,7 +7,13 @@ import { faPlay } from '@fortawesome/free-solid-svg-icons';
 import Image from 'next/image';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
-export type ModalImage = { src: string; thumb: string; alt: string; badge?: string; video?: boolean };
+export type ModalImage = {
+  src: string;
+  thumb: string;
+  alt: string;
+  badge?: string;
+  video?: boolean;
+};
 
 export function DetailModal({
   open,
@@ -70,7 +76,15 @@ export function DetailModal({
               className="pointer-events-auto mt-3 mr-3 grid size-11 place-items-center rounded-full bg-background/90 shadow-md ring-1 ring-line backdrop-blur transition hover:bg-surface-2 sm:mt-4 sm:mr-4"
             >
               <span className="sr-only">Tutup</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                className="size-5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              >
                 <path d="M6 6l12 12M18 6 6 18" />
               </svg>
             </button>
@@ -79,11 +93,29 @@ export function DetailModal({
           <div className="grid md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
             {/* Galeri */}
             <div className="min-w-0 p-3 sm:p-4 md:sticky md:top-0 md:self-start md:p-5 md:pr-0">
-              <div className={`relative overflow-hidden rounded-[1.25rem] bg-surface-2 ${portrait ? 'aspect-[4/5] md:aspect-auto md:h-[min(68dvh,46rem)]' : 'aspect-[4/3]'}`}>
+              <div
+                className={`relative overflow-hidden rounded-[1.25rem] bg-surface-2 ${portrait ? 'aspect-[4/5] md:aspect-auto md:h-[min(68dvh,46rem)]' : 'aspect-[4/3]'}`}
+              >
                 {img.video ? (
-                  <video key={img.src} src={img.src} poster={img.thumb} controls autoPlay playsInline aria-label={img.alt} className="fade-swap absolute inset-0 size-full bg-black object-contain" />
+                  <video
+                    key={img.src}
+                    src={img.src}
+                    poster={img.thumb}
+                    controls
+                    autoPlay
+                    playsInline
+                    aria-label={img.alt}
+                    className="fade-swap absolute inset-0 size-full bg-black object-contain"
+                  />
                 ) : (
-                  <Image key={img.src} src={img.src} alt={img.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className={`fade-swap ${portrait ? 'object-contain' : 'object-cover'}`} />
+                  <Image
+                    key={img.src}
+                    src={img.src}
+                    alt={img.alt}
+                    fill
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    className={`fade-swap ${portrait ? 'object-contain' : 'object-cover'}`}
+                  />
                 )}
                 <span className="absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1 text-xs text-white backdrop-blur">
                   {img.badge ? `${img.badge} · ` : ''}
@@ -98,8 +130,17 @@ export function DetailModal({
                         onClick={() => go(s)}
                         className="grid size-10 place-items-center rounded-full bg-white/90 text-[#23211f] shadow transition hover:bg-white sm:size-11"
                       >
-                        <span className="sr-only">{s < 0 ? 'Foto sebelumnya' : 'Foto berikutnya'}</span>
-                        <svg viewBox="0 0 16 16" aria-hidden="true" className={`size-4 ${s < 0 ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="1.6">
+                        <span className="sr-only">
+                          {s < 0 ? 'Foto sebelumnya' : 'Foto berikutnya'}
+                        </span>
+                        <svg
+                          viewBox="0 0 16 16"
+                          aria-hidden="true"
+                          className={`size-4 ${s < 0 ? 'rotate-180' : ''}`}
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                        >
                           <path d="M3 8h10M9 4l4 4-4 4" />
                         </svg>
                       </button>
@@ -115,14 +156,23 @@ export function DetailModal({
                       type="button"
                       aria-pressed={i === idx}
                       onClick={() => setIdx(i)}
-                      ref={i === idx ? (el) => el?.scrollIntoView({ block: 'nearest', inline: 'nearest' }) : undefined}
+                      ref={
+                        i === idx
+                          ? (el) => el?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+                          : undefined
+                      }
                       className={`relative aspect-square w-14 shrink-0 overflow-hidden rounded-xl ring-2 md:w-auto ring-offset-2 ring-offset-background transition ${
                         i === idx ? 'ring-accent' : 'opacity-60 ring-transparent hover:opacity-100'
                       }`}
                     >
                       <Image src={im.thumb} alt="" fill sizes="72px" className="object-cover" />
                       {im.video && (
-                        <span aria-hidden="true" className="absolute inset-0 grid place-items-center bg-black/30 text-xs text-white"><FontAwesomeIcon icon={faPlay} className="size-3" /></span>
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-0 grid place-items-center bg-black/30 text-xs text-white"
+                        >
+                          <FontAwesomeIcon icon={faPlay} className="size-3" />
+                        </span>
                       )}
                       <span className="sr-only">
                         Lihat {im.video ? 'video' : 'foto'} {i + 1}
@@ -134,7 +184,9 @@ export function DetailModal({
             </div>
 
             {/* Info */}
-            <div className="min-w-0 px-5 pt-3 pb-8 sm:px-8 md:pt-8 md:pr-16 lg:px-10 lg:pr-20">{children}</div>
+            <div className="min-w-0 px-5 pt-3 pb-8 sm:px-8 md:pt-8 md:pr-16 lg:px-10 lg:pr-20">
+              {children}
+            </div>
           </div>
         </>
       )}
