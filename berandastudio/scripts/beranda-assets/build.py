@@ -1,6 +1,6 @@
 # Olah aset Instagram @berandastudio ("berandastudio/berandastudio", tidak di-commit) menjadi file web:
-#   proyek : foto -> public/proyek/<kode>/NN.webp (1280) + NN-thumb.webp (560); video proses -> NN.mp4 (540px, maks 20 dtk) + poster
-#   sorotan: public/sorotan/<slug>/NN.(webp|mp4) (480px, video maks 8 dtk)
+#   proyek : foto -> public/proyek/<kode>/NN.webp (1080, q70) + NN-thumb.webp (480, q64); video proses -> NN.mp4 (480px, maks 12 dtk, crf32) + poster
+#   sorotan: public/sorotan/<slug>/NN.(webp|mp4) (foto 640px q66, video 432px maks 6 dtk crf33)
 #   logo   : public/brand/mark-dark.png & mark-light.png (tanda "B" resmi dari logo-b.jpg, latar dibuang)
 # lalu menulis src/data/media.generated.ts. Jalankan: npm run assets
 import os, re, json, shutil, subprocess
@@ -46,7 +46,7 @@ def video(src, dst, width, maxs, crf):
         for ss in ('1.5', '0'):
             subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', ss, '-i', src, '-frames:v', '1', '-vf', f"scale='min({width},iw)':-2", jpg])
             if os.path.exists(jpg): break
-        Image.open(jpg).convert('RGB').save(dst + '.webp', quality=72); os.remove(jpg)
+        Image.open(jpg).convert('RGB').save(dst + '.webp', quality=64, method=6); os.remove(jpg)
     jobs.append(run)
 
 posts, highlights = {}, {}
@@ -65,11 +65,11 @@ for folder in sorted(os.listdir(SRC)):
         for n, f in enumerate(files, 1):
             src = os.path.join(path, f); base = f'{n:02d}'
             if f.lower().endswith('.mp4'):
-                video(src, os.path.join(out, base), 480, 8, 31)
+                video(src, os.path.join(out, base), 432, 6, 33)
                 items.append({'type': 'video', 'src': f'/sorotan/{slug}/{base}.mp4', 'poster': f'/sorotan/{slug}/{base}.webp', 'audio': has_audio(src)})
             else:
-                im = ImageOps.exif_transpose(Image.open(src)).convert('RGB'); im.thumbnail((720, 1280))
-                im.save(os.path.join(out, base + '.webp'), quality=74)
+                im = ImageOps.exif_transpose(Image.open(src)).convert('RGB'); im.thumbnail((640, 1136))
+                im.save(os.path.join(out, base + '.webp'), quality=66)
                 items.append({'type': 'image', 'src': f'/sorotan/{slug}/{base}.webp', 'poster': f'/sorotan/{slug}/{base}.webp'})
         highlights[slug] = {'name': name, 'items': items}
     else:
@@ -81,12 +81,12 @@ for folder in sorted(os.listdir(SRC)):
         for n, f in enumerate(files, 1):
             src = os.path.join(path, f); base = f'{n:02d}'
             if f.lower().endswith('.mp4'):
-                video(src, os.path.join(out, base), 540, 20, 30)
+                video(src, os.path.join(out, base), 480, 12, 32)
                 media.append({'type': 'video', 'src': f'/proyek/{code}/{base}.mp4', 'thumb': f'/proyek/{code}/{base}.webp', 'audio': has_audio(src)})
             else:
                 im = ImageOps.exif_transpose(Image.open(src)).convert('RGB')
-                big = im.copy(); big.thumbnail((1280, 1600)); big.save(os.path.join(out, base + '.webp'), quality=78)
-                th = im.copy(); th.thumbnail((560, 700)); th.save(os.path.join(out, base + '-thumb.webp'), quality=72)
+                big = im.copy(); big.thumbnail((1080, 1350)); big.save(os.path.join(out, base + '.webp'), quality=70, method=6)
+                th = im.copy(); th.thumbnail((480, 600)); th.save(os.path.join(out, base + '-thumb.webp'), quality=64, method=6)
                 media.append({'type': 'image', 'src': f'/proyek/{code}/{base}.webp', 'thumb': f'/proyek/{code}/{base}-thumb.webp'})
         cap = open(os.path.join(path, 'caption.txt'), encoding='utf8').read()
         posts[code] = {'date': re.search(r'Tanggal: (\d{4}-\d{2}-\d{2})', cap).group(1), 'link': re.search(r'Link\s*: (\S+)', cap).group(1), 'media': media}
