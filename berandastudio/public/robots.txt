@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://porto-berandastudio.vercel.app/sitemap.xml
