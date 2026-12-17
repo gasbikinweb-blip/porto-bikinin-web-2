@@ -1,7 +1,7 @@
 # Olah aset Instagram @berandastudio ("berandastudio/berandastudio", tidak di-commit) menjadi file web:
 #   proyek : foto -> public/proyek/<kode>/NN.webp (1280) + NN-thumb.webp (560); video proses -> NN.mp4 (540px, maks 20 dtk) + poster
 #   sorotan: public/sorotan/<slug>/NN.(webp|mp4) (480px, video maks 8 dtk)
-#   logo   : public/brand/logo-dark.png & logo-light.png (dari post wordmark DdxHJPgSXJt, latar dibuang)
+#   logo   : public/brand/mark-dark.png & mark-light.png (tanda "B" resmi dari logo-b.jpg, latar dibuang)
 # lalu menulis src/data/media.generated.ts. Jalankan: npm run assets
 import os, re, json, shutil, subprocess
 from concurrent.futures import ThreadPoolExecutor
@@ -91,12 +91,12 @@ for folder in sorted(os.listdir(SRC)):
         cap = open(os.path.join(path, 'caption.txt'), encoding='utf8').read()
         posts[code] = {'date': re.search(r'Tanggal: (\d{4}-\d{2}-\d{2})', cap).group(1), 'link': re.search(r'Link\s*: (\S+)', cap).group(1), 'media': media}
 
-# Logo: wordmark hitam di latar putih -> alpha dari kegelapan piksel
+# Logo: tanda "B" resmi (scripts/beranda-assets/logo-b.jpg dari pemilik), hitam di latar putih -> alpha dari kegelapan piksel
 brand = os.path.join(PUB, 'brand'); shutil.rmtree(brand, ignore_errors=True); os.makedirs(brand)
-g = Image.open(os.path.join(SRC, '2026-09-27_DdxHJPgSXJt', '01.jpg')).convert('L')
-a = g.point(lambda v: 0 if v > 235 else min(255, int((235 - v) * 255 / 175)))
-a = a.crop(a.getbbox()); a.thumbnail((640, 640))
-for name, rgb in (('logo-dark.png', (17, 17, 17)), ('logo-light.png', (244, 239, 231))):
+g = Image.open(os.path.join(ROOT, 'scripts', 'beranda-assets', 'logo-b.jpg')).convert('L')
+a = g.point(lambda v: 0 if v > 230 else min(255, int((230 - v) * 255 / 170)))
+a = a.crop(a.getbbox()); a.thumbnail((400, 400))
+for name, rgb in (('mark-dark.png', (17, 17, 17)), ('mark-light.png', (244, 239, 231))):
     im = Image.new('RGBA', a.size, rgb + (0,)); im.putalpha(a); im.save(os.path.join(brand, name), optimize=True)
 print('logo', a.size)
 

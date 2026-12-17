@@ -111,8 +111,8 @@ body {
 /* Logo sebagai mask: warnanya mengikuti currentColor */
 .mark-mask {
   background: currentColor;
-  mask: url('/brand/logo-dark.png') center / contain no-repeat;
-  -webkit-mask: url('/brand/logo-dark.png') center / contain no-repeat;
+  mask: url('/brand/mark-dark.png') center / contain no-repeat;
+  -webkit-mask: url('/brand/mark-dark.png') center / contain no-repeat;
 }
 
 /* Instrument Serif hanya punya satu ketebalan: jangan dibuat tebal palsu oleh browser */

@@ -25,7 +25,7 @@ export function Footer() {
     <footer className="border-t border-[#f1ede6]/10 bg-ink text-[#f1ede6]">
       <div className="wrap grid gap-x-10 gap-y-12 pt-16 pb-14 sm:grid-cols-2 lg:grid-cols-4 lg:pt-20">
         <div>
-          <Logo className="w-32 sm:w-36" light full />
+          <Logo className="h-11 min-[360px]:h-14" light full />
           <p className="mt-6 max-w-sm text-[0.95rem] leading-relaxed text-[#f1ede6]/75">
             Beranda Studio: arsitek, desain interior, dan build dari Tasikmalaya. Merancang rumah dan tempat usaha yang selaras dengan karakter
             penghuninya. Design follows your character.

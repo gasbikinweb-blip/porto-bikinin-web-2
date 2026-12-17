@@ -25,5 +25,5 @@ npm run assets     # olah ulang foto & video dari "berandastudio/berandastudio" 
 - Lokasi diambil dari hashtag yang paling sering dipakai (#arsitektasikmalaya, #arsitekciamis, #arsitekbandung); alamat lengkap belum ada.
 - Bahan mentah Instagram tidak di-commit (lihat `.gitignore`); hasil kompresi ada di `public/proyek` dan `public/sorotan`.
 - Data proyek, layanan, proses, sorotan, FAQ: `src/data/beranda.ts`. Poster kutipan/grafis dan sorotan "Introduce" tidak dipakai sebagai karya.
-- Logo asli (wordmark tulisan tangan) diambil dari post Instagram dan dihapus latarnya → `public/brand/`.
+- Logo resmi tanda "B" dari pemilik (`scripts/beranda-assets/logo-b.jpg`), latarnya dihapus jadi `public/brand/mark-*.png`.
 - Penjelasan sorotan bersifat umum (TODO: minta pemilik mengecek). Tidak ada harga, angka, atau testimoni karangan.

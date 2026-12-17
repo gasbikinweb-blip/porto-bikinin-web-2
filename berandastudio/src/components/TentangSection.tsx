@@ -38,7 +38,7 @@ export function TentangSection() {
           </div>
           {/* Kartu lokasi */}
           <div className="absolute bottom-0 left-4 flex max-w-[calc(100%-2rem)] items-center gap-3 rounded-2xl bg-ink px-5 py-4 text-[#f1ede6] shadow-xl shadow-black/15 sm:left-6">
-            <span aria-hidden="true" className="mark-mask block h-9 w-12 shrink-0 text-gold" />
+            <span aria-hidden="true" className="mark-mask block h-10 w-6 shrink-0 text-gold" />
             <span className="min-w-0 leading-snug">
               <span className="block font-display text-xl">{site.city}</span>
               <span className="block text-sm text-[#f1ede6]/70">Melayani {site.area}</span>

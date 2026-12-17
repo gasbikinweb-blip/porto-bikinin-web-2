@@ -51,7 +51,7 @@ export function SiteHeader() {
     >
       <div className="wrap flex h-[4.5rem] items-center justify-between gap-2 sm:gap-4">
         <a href="#beranda" className="flex min-h-11 items-center" aria-label="Beranda Studio, ke atas">
-          <Logo light={!solid} className="h-6 min-[300px]:h-7 sm:h-8 [&_.leading-none]:hidden min-[520px]:[&_.leading-none]:block" />
+          <Logo light={!solid} className="h-7 sm:h-8 [&_.leading-none]:hidden min-[330px]:[&_.leading-none]:block" />
         </a>
         <nav aria-label="Menu utama" className="hidden xl:block">
           <ul className="flex items-center gap-1">
