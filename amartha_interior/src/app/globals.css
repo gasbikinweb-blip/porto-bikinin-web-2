@@ -1,0 +1,278 @@
+@import 'tailwindcss';
+
+/* Mode gelap mengikuti atribut data-theme di <html> (dipasang public/theme-init.js) */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/*
+ * Palet Amartha Interior: hijau pinus (dinding lengkung Djavaloka) dan kayu oak/walnut dari kabinetnya,
+ * di atas putih keabuan yang netral supaya warna kayu di foto tetap jujur.
+ */
+:root {
+  color-scheme: light;
+  --background: #f4f6f3;
+  --surface: #ffffff;
+  --surface-2: #e4e9e3;
+  --foreground: #1a211d;
+  --muted: #545e57;
+  --line: rgb(26 33 29 / 0.14);
+  --accent: #24483a;
+  --accent-ink: #ffffff;
+  --accent-text: #7a5528;
+  --accent-soft: #ecdfcb;
+  --gold: #d8b07a;
+  --ink: #17201b;
+  --ink-2: #243029;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --background: #111512;
+  --surface: #19201c;
+  --surface-2: #232c27;
+  --foreground: #eef1ec;
+  --muted: #a3aea6;
+  --line: rgb(238 241 236 / 0.13);
+  --accent: #d8b07a;
+  --accent-ink: #17201b;
+  --accent-text: #e0bb88;
+  --accent-soft: #2f2a20;
+  --gold: #d8b07a;
+  --ink: #0b0f0d;
+  --ink-2: #19201c;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-gold: var(--gold);
+  --color-wa: #1f7a45;
+  --font-sans: var(--font-hanken);
+  --font-display: var(--font-hanken);
+}
+
+html {
+  /* Dasar 17px: lebih nyaman dibaca, terutama untuk pengunjung yang lebih senior */
+  font-size: 106.25%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Layar sangat lebar (2K, 4K, layar presentasi/bioskop): semua ukuran rem ikut membesar */
+@media (min-width: 2000px) {
+  html {
+    font-size: 118%;
+  }
+}
+@media (min-width: 2600px) {
+  html {
+    font-size: 140%;
+  }
+}
+@media (min-width: 3400px) {
+  html {
+    font-size: 170%;
+  }
+}
+@media (min-width: 5000px) {
+  html {
+    font-size: 230%;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Logo sebagai mask: warnanya mengikuti currentColor */
+.mark-mask {
+  background: currentColor;
+  mask: url('/brand/mark.svg') center / contain no-repeat;
+  -webkit-mask: url('/brand/mark.svg') center / contain no-repeat;
+}
+
+/* Judul: Hanken Grotesk ketebalan sedang dan rapat, sejalan dengan garis logo yang lurus dan tipis */
+.font-display,
+.h-section {
+  font-weight: 560;
+  letter-spacing: -0.032em;
+}
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.eyebrow {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+.wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 90rem;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+}
+
+/* Judul section yang ikut membesar mulus dari HP kecil sampai layar besar */
+.h-section {
+  font-family: var(--font-hanken);
+  font-size: clamp(1.65rem, 1.05rem + 3.8vw, 4rem);
+  overflow-wrap: anywhere;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+details[open] .faq-plus {
+  transform: rotate(45deg);
+}
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.lift {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (hover: hover) {
+  .lift:hover {
+    transform: translateY(-4px);
+  }
+  .zoom-img img {
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .zoom-img:hover img {
+    transform: scale(1.04);
+  }
+}
+
+/* Kolom foto hero yang bergerak terus (vertikal di layar lebar, horizontal di HP) */
+@keyframes scroll-up {
+  to {
+    transform: translateY(-50%);
+  }
+}
+@keyframes scroll-down {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes scroll-left {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-up {
+  animation: scroll-up 60s linear infinite;
+}
+.marquee-down {
+  animation: scroll-down 60s linear infinite;
+}
+.marquee-x {
+  animation: scroll-left 45s linear infinite;
+}
+.marquee-pause:hover .marquee-up,
+.marquee-pause:hover .marquee-down,
+.marquee-pause:hover .marquee-x {
+  animation-play-state: paused;
+}
+
+/* Progress bar story */
+@keyframes story-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes wa-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(31 122 69 / 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 18px rgb(31 122 69 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(31 122 69 / 0);
+  }
+}
+.wa-pulse {
+  animation: wa-pulse 2.4s infinite;
+}
+.animate-in {
+  animation: fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms) backwards;
+}
+.fade-swap {
+  animation: fade-in 0.5s ease;
+}
+
+.reveal-ready .reveal:not(.is-visible) {
+  opacity: 0;
+}
+.reveal.is-visible {
+  animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
