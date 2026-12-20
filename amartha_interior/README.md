@@ -25,7 +25,7 @@ python scripts/amartha-assets/og-proyek.py   # gambar share WhatsApp (jalankan u
 - Proyek berawalan `desain-` tampak berupa gambar 3D sehingga diberi label "Konsep desain" (TODO: minta pemilik mengecek).
 - Slide sebelum/sesudah dipotong dari poster Instagram; tulisan "Before/After" di atas foto ditutup, isinya tidak diubah.
 - Semua isi: `src/data/amartha.ts`. Pilihan foto per proyek: `scripts/amartha-assets/build.py`.
-- Logo digambar ulang sebagai vektor dari watermark Instagram (TODO: minta file asli ke pemilik).
+- Logo ditelusuri sebagai vektor dari file asli pemilik (`scripts/amartha-assets/logo-asli.jpg`), warnanya mengikuti tema.
 
 ## Deploy
 
