@@ -14,8 +14,7 @@ npm run assets     # olah ulang foto, video, dan gambar share dari "assets kitch
 
 ## Catatan konten
 
-- **Nomor WhatsApp belum ada** (tidak tercantum di bio maupun caption). Isi `DEFAULT_WA_NUMBER` di `src/lib/config.ts`; selama kosong,
-  semua tombol membuka DM Instagram.
+- Nomor WhatsApp: `DEFAULT_WA_NUMBER` di `src/lib/config.ts`. Bila dikosongkan, semua tombol membuka DM Instagram.
 - Alamat workshop, jam buka, dan logo juga belum ada. Logo sekarang adalah tanda sementara (`src/components/Logo.tsx`).
 - Daerah layanan (Majalengka, Indramayu, Cirebon) dari caption dan hashtag pemilik. TODO: minta pemilik mengecek.
 - Postingan inspirasi/repost yang bukan pesanan sendiri tidak dipakai. Nama pelanggan tidak ditampilkan.

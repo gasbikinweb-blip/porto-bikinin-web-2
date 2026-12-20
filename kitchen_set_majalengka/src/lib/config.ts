@@ -1,8 +1,7 @@
 // Konfigurasi situs. Semua nilai NEXT_PUBLIC_* BERSIFAT PUBLIK (ikut ke browser), bukan secret.
 
-// TODO: isi nomor WhatsApp pemilik (format 628xxxxxxxxxx). Nomornya tidak ada di bio maupun caption Instagram.
-// Selama kosong, semua tombol kontak otomatis membuka DM Instagram.
-const DEFAULT_WA_NUMBER: string = '';
+// Nomor WhatsApp pemilik (format 628xxxxxxxxxx). Bila dikosongkan, semua tombol kontak membuka DM Instagram.
+const DEFAULT_WA_NUMBER: string = '6283148300842';
 
 /** Bersihkan nomor WA ke format internasional tanpa "+" dan spasi. Awalan "0" diubah menjadi "62". */
 export function normalizeWaNumber(raw: string): string | null {
