@@ -141,7 +141,7 @@ export function WaComposer({
               aria-hidden="true"
               className="grid size-8 shrink-0 place-items-center rounded-full bg-white/20 text-xs font-semibold"
             >
-              <span className="mark-mask block h-3 w-6 text-white" />
+              KS
             </span>
             <p className="min-w-0 text-xs [overflow-wrap:anywhere]">
               <span className="block font-semibold">{siteConfig.name}</span>

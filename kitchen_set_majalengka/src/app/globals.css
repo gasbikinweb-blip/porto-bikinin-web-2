@@ -108,13 +108,6 @@ body {
   outline-offset: 3px;
 }
 
-/* Logo sebagai mask: warnanya mengikuti currentColor */
-.mark-mask {
-  background: currentColor;
-  mask: url('/brand/mark.svg') center / contain no-repeat;
-  -webkit-mask: url('/brand/mark.svg') center / contain no-repeat;
-}
-
 /* Judul: Plus Jakarta Sans tebal dan rapat */
 .font-display,
 .h-section {

@@ -2,6 +2,7 @@
 import Image from 'next/image';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
+  faLocationDot,
   faCubes,
   faDroplet,
   faRulerCombined,
@@ -60,7 +61,11 @@ export function TentangSection() {
           </div>
           {/* Kartu lokasi */}
           <div className="absolute bottom-0 left-4 flex max-w-[calc(100%-2rem)] items-center gap-3 rounded-lg bg-ink px-5 py-4 text-[#f1f2f4] shadow-xl shadow-black/15 sm:left-6">
-            <span aria-hidden="true" className="mark-mask block h-8 w-10 shrink-0 text-gold" />
+            <FontAwesomeIcon
+              icon={faLocationDot}
+              aria-hidden="true"
+              className="size-7 shrink-0 text-gold"
+            />
             <span className="min-w-0 leading-snug">
               <span className="block font-display text-base [overflow-wrap:anywhere] min-[300px]:text-xl">
                 {site.city}
