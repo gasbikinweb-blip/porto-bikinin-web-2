@@ -59,23 +59,6 @@ function Usaha() {
   );
 }
 
-// Testimoni asli: Story pelanggan yang disimpan REF di sorotan "Kitchen set, KP". Nama akunnya sengaja tidak ditampilkan.
-function Testimoni() {
-  return (
-    <section aria-label="Kata pelanggan" className="border-y border-line bg-surface">
-      <div className="wrap grid items-center gap-8 py-14 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:gap-12 sm:py-20 lg:gap-20">
-        <div className="reveal relative aspect-square overflow-hidden rounded-lg bg-surface-2">
-          <Image src="/foto/testimoni.webp" alt="Foto kitchen set hijau dari Story pelanggan, dengan tulisan terima kasih" fill sizes="(min-width: 640px) 38vw, 92vw" className="object-cover" />
-        </div>
-        <figure className="reveal">
-          <blockquote className="font-display text-[clamp(1.8rem,1rem+3.4vw,4rem)] leading-[1.08] text-balance">“Terimakasih dan selalu puas sm hasilnya”</blockquote>
-          <figcaption className="mt-5 text-lg text-muted">Pelanggan kitchen set, lewat Story Instagram</figcaption>
-        </figure>
-      </div>
-    </section>
-  );
-}
-
 // Kutipan dari caption Instagram @ref.interiorjogja sendiri (bukan testimoni karangan), di atas video workshop
 function Kutipan() {
   return (
@@ -242,7 +225,6 @@ export default function Home() {
       <Hero />
       <TentangSection />
       <ProdukSection />
-      <Testimoni />
       <Usaha />
       <WorkshopSection />
       <Kutipan />
