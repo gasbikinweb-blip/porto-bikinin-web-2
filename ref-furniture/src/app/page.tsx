@@ -1,10 +1,13 @@
 import Image from 'next/image';
 import { Hero } from '@/components/Hero';
 import { JsonLd } from '@/components/JsonLd';
+import { LazyVideo } from '@/components/LazyVideo';
 import { ProdukSection } from '@/components/ProdukSection';
 import { SorotanSection } from '@/components/SorotanSection';
 import { TentangSection } from '@/components/TentangSection';
 import { WorkshopSection } from '@/components/WorkshopSection';
+import { ArrowIcon, InstagramIcon, PinIcon, WhatsAppIcon } from '@/components/icons';
+import { UkurRuang } from '@/components/UkurRuang';
 import { WaComposer } from '@/components/WaComposer';
 import { faqs, products, site, steps, usaha } from '@/data/ref';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -56,21 +59,34 @@ function Usaha() {
   );
 }
 
-// Kutipan dari caption Instagram @ref.interiorjogja sendiri (bukan testimoni karangan)
-function Kutipan() {
-  const bg = products.find((p) => p.slug === 'backdrop-rak-pajangan')?.media.find((m) => m.type === 'image');
+// Testimoni asli: Story pelanggan yang disimpan REF di sorotan "Kitchen set, KP". Nama akunnya sengaja tidak ditampilkan.
+function Testimoni() {
   return (
-    <section aria-label="Kutipan" className="relative isolate overflow-hidden bg-ink text-[#f3ebe0]">
-      {bg && <Image src={bg.src} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-25" />}
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-[#2a1d14]/70 via-[#2a1d14]/40 to-[#2a1d14]/85" />
-      <figure className="wrap reveal py-24 text-center sm:py-32 2xl:py-44">
-        <span aria-hidden="true" className="block font-display text-[clamp(4rem,3rem+5vw,9rem)] leading-[0.6] text-[#c9a36a]">
-          &ldquo;
-        </span>
-        <blockquote className="mx-auto mt-4 max-w-5xl font-display text-[clamp(1.5rem,1rem+2.2vw,3.4rem)] leading-[1.12] text-balance">
-          Jangan hanya good material, tapi juga harus good finishing, karena itu yang kita lihat setiap hari.
+    <section aria-label="Kata pelanggan" className="border-y border-line bg-surface">
+      <div className="wrap grid items-center gap-8 py-14 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:gap-12 sm:py-20 lg:gap-20">
+        <div className="reveal relative aspect-square overflow-hidden rounded-lg bg-surface-2">
+          <Image src="/foto/testimoni.webp" alt="Foto kitchen set hijau dari Story pelanggan, dengan tulisan terima kasih" fill sizes="(min-width: 640px) 38vw, 92vw" className="object-cover" />
+        </div>
+        <figure className="reveal">
+          <blockquote className="font-display text-[clamp(1.8rem,1rem+3.4vw,4rem)] leading-[1.08] text-balance">“Terimakasih dan selalu puas sm hasilnya”</blockquote>
+          <figcaption className="mt-5 text-lg text-muted">Pelanggan kitchen set, lewat Story Instagram</figcaption>
+        </figure>
+      </div>
+    </section>
+  );
+}
+
+// Kutipan dari caption Instagram @ref.interiorjogja sendiri (bukan testimoni karangan), di atas video workshop
+function Kutipan() {
+  return (
+    <section aria-label="Kutipan" className="miring relative isolate z-10 overflow-hidden bg-[#2a1d14] text-[#f3ebe0]">
+      <LazyVideo src="/workshop/kutipan.mp4" poster="/workshop/kutipan.webp" className="absolute inset-0 -z-10 size-full object-cover" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[#1a120c]/70" />
+      <figure className="wrap reveal py-28 sm:py-40 2xl:py-48">
+        <blockquote className="max-w-[20ch] font-display text-[clamp(1.9rem,1rem+4.2vw,5.2rem)] leading-[1.02] text-balance">
+          “Jangan hanya good material, tapi juga harus good finishing, karena itu yang kita lihat setiap hari.”
         </blockquote>
-        <figcaption className="mt-8 text-xs font-semibold tracking-[0.28em] text-[#c9a36a] uppercase">REF Furniture · Kulon Progo</figcaption>
+        <figcaption className="mt-7 text-lg font-bold text-gold">REF Furniture, Kulon Progo</figcaption>
       </figure>
     </section>
   );
@@ -162,60 +178,45 @@ function Faq() {
   );
 }
 
-const kontakTopics = [
-  { id: 'dapur', label: 'Kitchen set', ask: 'Saya ingin membuat kitchen set.' },
-  { id: 'lemari', label: 'Lemari', ask: 'Saya ingin membuat lemari.' },
-  { id: 'kamar', label: 'Kamar set', ask: 'Saya ingin membuat interior kamar.' },
-  { id: 'tv', label: 'Backdrop TV', ask: 'Saya ingin membuat backdrop TV.' },
-  { id: 'usaha', label: 'Toko, kost & kantor', ask: 'Saya ingin membuat interior untuk tempat usaha.' },
+const kontak = [
+  { label: 'WhatsApp', isi: siteConfig.waDisplay, href: buildWhatsAppLink(generalMessage), Icon: WhatsAppIcon },
+  { label: 'Instagram', isi: site.igHandle, href: site.instagram, Icon: InstagramIcon },
+  { label: 'Workshop', isi: 'Barat bandara YIA, Kulon Progo', href: site.maps, Icon: PinIcon },
 ];
 
 function Kontak() {
   return (
-    <section id="kontak" className="wrap pb-20 sm:pb-28">
-      <div className="grid grid-cols-1 overflow-hidden rounded-[1.75rem] bg-ink text-[#f3ebe0] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-        <div className="reveal relative flex min-w-0 flex-col p-5 sm:p-10 xl:p-14">
-          <p className="text-xs font-semibold tracking-[0.28em] text-gold uppercase">Kontak</p>
-          <h2 className="mt-4 font-display text-[clamp(1.7rem,1.1rem+3.6vw,4.4rem)] [overflow-wrap:anywhere] leading-[1] font-medium tracking-[-0.02em] text-balance">
-            Ceritakan ruang <em className="text-[#d9a873]">impian</em> Anda.
-          </h2>
-          <p className="mt-5 max-w-md leading-relaxed text-[#f3ebe0]/75">Kirim foto ruang, ukuran, atau model yang Anda suka. Konsultasi, survei, dan desain 3D gratis.</p>
-          <dl className="mt-auto grid gap-6 pt-10 sm:grid-cols-2">
-            <div>
-              <dt className="text-xs font-semibold tracking-[0.16em] text-[#f3ebe0]/55 uppercase">WhatsApp</dt>
-              <dd className="mt-1">
-                <a href={buildWhatsAppLink(generalMessage)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-display text-xl hover:text-gold">
-                  {siteConfig.waDisplay}
-                  <span className="sr-only"> (tab baru)</span>
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs font-semibold tracking-[0.16em] text-[#f3ebe0]/55 uppercase">Instagram</dt>
-              <dd className="mt-1">
-                <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center break-all font-semibold underline underline-offset-4 hover:text-gold">
-                  {site.igHandle}
-                  <span className="sr-only"> (tab baru)</span>
-                </a>
-              </dd>
-            </div>
-            <div className="sm:col-span-2">
-              <dt className="text-xs font-semibold tracking-[0.16em] text-[#f3ebe0]/55 uppercase">Lokasi</dt>
-              <dd className="mt-1">
-                <a href={site.maps} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center leading-snug hover:text-gold">
-                  Barat bandara YIA, {site.city}
-                  <span className="sr-only"> (Google Maps, tab baru)</span>
-                </a>
-              </dd>
-            </div>
-          </dl>
+    <section id="kontak" className="border-t border-line bg-surface">
+      <div className="wrap grid grid-cols-1 gap-14 py-20 sm:py-28 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-16 2xl:gap-24">
+        <div className="reveal min-w-0">
+          <h2 className="h-section">Punya ruang kosong? Kirim ukurannya.</h2>
+          <p className="mt-4 mb-9 max-w-xl text-lg leading-relaxed text-muted">Perkiraan kasar sudah cukup. Kami balas lewat WhatsApp, lalu datang untuk mengukur ulang.</p>
+          <UkurRuang />
         </div>
-        <div className="reveal min-w-0 bg-background p-4 text-foreground sm:p-8 lg:m-3 lg:rounded-[1.4rem] xl:p-10">
-          <p className="font-display text-2xl">Tulis pesan Anda</p>
-          <p className="mt-1 text-sm text-muted">Pilih topik, isi seperlunya, lalu kirim ke WhatsApp kami.</p>
-          <div className="-mt-4">
-            <WaComposer intro="saya menemukan REF Furniture dari website." topics={kontakTopics} />
-          </div>
+        <div className="reveal flex min-w-0 flex-col">
+          <iframe
+            src={siteConfig.mapsEmbed}
+            title="Peta sekitar bandara YIA, Kulon Progo"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="min-h-72 w-full flex-1 rounded-lg border border-line bg-surface-2"
+          />
+          <p className="mt-3 text-muted">Titik peta adalah bandara YIA. Workshop kami di sebelah baratnya, minta lokasi persisnya lewat WhatsApp.</p>
+          <ul className="mt-6 divide-y divide-line border-y border-line">
+            {kontak.map(({ label, isi, href, Icon }) => (
+              <li key={label}>
+                <a href={href} target="_blank" rel="noopener noreferrer" className="group relative flex min-h-16 items-center gap-4 py-3 transition-colors hover:text-accent-text">
+                  <Icon className="size-6 shrink-0 text-accent-text" />
+                  <span className="min-w-0 flex-1 leading-tight">
+                    <span className="block text-muted">{label}</span>
+                    <span className="block text-lg font-bold [overflow-wrap:anywhere]">{isi}</span>
+                    <span className="sr-only"> (tab baru)</span>
+                  </span>
+                  <ArrowIcon className="size-5 shrink-0 -rotate-45 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
@@ -241,6 +242,7 @@ export default function Home() {
       <Hero />
       <TentangSection />
       <ProdukSection />
+      <Testimoni />
       <Usaha />
       <WorkshopSection />
       <Kutipan />

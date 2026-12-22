@@ -1,90 +1,123 @@
-import { ArrowIcon, InstagramIcon, PinIcon, ThreadsIcon, WhatsAppIcon } from './icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import {
+  faAddressBook, faBed, faCircleQuestion, faCouch, faDoorClosed, faDoorOpen, faHammer, faHouse, faImages, faKitchenSet, faListCheck, faLocationDot, faStar, faStore, faTruck,
+} from '@fortawesome/free-solid-svg-icons';
+import { ArrowIcon, InstagramIcon, ThreadsIcon, WhatsAppIcon } from './icons';
 import { Logo } from './Logo';
-import { categories, navLinks, products, site } from '@/data/ref';
+import { TepiUkir } from './TepiUkir';
+import { categories, site, type Category } from '@/data/ref';
 import { siteConfig } from '@/lib/config';
 import { buildWhatsAppLink, generalMessage } from '@/lib/whatsapp';
 
-const head = 'font-display text-[1.35rem] font-medium text-[#f3ebe0]';
-const link = 'inline-flex min-h-10 min-w-11 items-center text-[0.95rem] text-[#f3ebe0]/75 transition-colors hover:text-[#c9a36a]';
+const menu = [
+  { href: '#beranda', label: 'Beranda', icon: faHouse },
+  { href: '#tentang', label: 'Tentang', icon: faCouch },
+  { href: '#koleksi', label: 'Proyek', icon: faImages },
+  { href: '#produksi', label: 'Produksi', icon: faHammer },
+  { href: '#sorotan', label: 'Sorotan', icon: faStar },
+  { href: '#proses', label: 'Cara pesan', icon: faListCheck },
+  { href: '#faq', label: 'Tanya jawab', icon: faCircleQuestion },
+  { href: '#kontak', label: 'Kontak', icon: faAddressBook },
+];
+const ikonLayanan: Record<Category, typeof faBed> = { dapur: faKitchenSet, lemari: faDoorClosed, kamar: faBed, keluarga: faCouch, usaha: faStore, lainnya: faDoorOpen };
+
+const wa = buildWhatsAppLink(generalMessage);
+const sosial = [
+  { href: wa, label: 'WhatsApp', Icon: WhatsAppIcon },
+  { href: site.instagram, label: 'Instagram', Icon: InstagramIcon },
+  { href: site.threads, label: 'Threads', Icon: ThreadsIcon },
+];
+
+const head = 'font-display text-[1.35rem]';
+const link = 'group relative flex min-h-11 items-center gap-3 py-1 leading-tight text-[#f3ebe0]/80 transition-colors hover:text-white';
+const ikon = 'size-4 shrink-0 text-gold';
+const kotak = 'grid size-11 shrink-0 place-items-center rounded-lg bg-[#f3ebe0]/8 text-gold';
 
 export function Footer() {
-  const cats = categories.filter((c) => c.id !== 'semua' && products.some((p) => p.category === c.id));
-  const contacts = [
-    { href: buildWhatsAppLink(generalMessage), label: siteConfig.waDisplay, Icon: WhatsAppIcon, ext: true },
-    { href: site.instagram, label: site.igHandle, Icon: InstagramIcon, ext: true },
-    { href: site.threads, label: 'Threads', Icon: ThreadsIcon, ext: true },
-    { href: site.maps, label: site.city, Icon: PinIcon, ext: true },
-  ];
-
   return (
-    <footer className="border-t border-[#f3ebe0]/10 bg-ink text-[#f3ebe0]">
-      <div className="wrap grid gap-x-10 gap-y-12 pt-16 pb-14 sm:grid-cols-2 lg:grid-cols-4 lg:pt-20">
-        <div>
-          <Logo className="w-44 sm:w-52" full />
-          <p className="mt-6 max-w-sm text-[0.95rem] leading-relaxed text-[#f3ebe0]/75">
-            Kitchen set, lemari, kamar, dan interior tempat usaha yang dibuat sesuai ukuran ruang. Melayani Jogja, Purworejo, dan sekitarnya.
+    <footer className="bg-ink text-[#f3ebe0]">
+      <TepiUkir />
+      <div className="wrap grid gap-x-5 gap-y-12 sm:gap-x-8 pt-10 pb-14 min-[340px]:grid-cols-2 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.8fr)_minmax(0,1.1fr)_minmax(0,1.3fr)] lg:gap-x-12 lg:pt-12">
+        <div className="min-[340px]:col-span-2 lg:col-span-1">
+          <Logo className="w-40 max-w-full sm:w-52" full />
+          <p className="mt-6 max-w-md leading-relaxed text-[#f3ebe0]/80">
+            Kitchen set, lemari, kamar, dan interior tempat usaha yang dibuat sesuai ukuran ruang Anda.
           </p>
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {sosial.map(({ href, label, Icon }) => (
+              <li key={label}>
+                <a href={href} target="_blank" rel="noopener noreferrer" className="grid size-12 place-items-center rounded-lg bg-[#f3ebe0]/8 transition hover:bg-gold hover:text-ink">
+                  <Icon className="size-5" />
+                  <span className="sr-only">{label} (tab baru)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <nav aria-label="Menu footer">
           <p className={head}>Menu</p>
-          <ul className="mt-5">
-            <li>
-              <a href="#beranda" className={link}>
-                Beranda
-              </a>
-            </li>
-            {navLinks.map((l) => (
-              <li key={l.href}>
-                <a href={l.href} className={link}>
-                  {l.label}
-                </a>
-              </li>
-            ))}
-            <li>
-              <a href="#faq" className={link}>
-                FAQ
-              </a>
-            </li>
-          </ul>
-        </nav>
-
-        <nav aria-label="Kategori">
-          <p className={head}>Kategori</p>
-          <ul className="mt-5">
-            {cats.map((c) => (
-              <li key={c.id}>
-                <a href="#koleksi" className={link}>
-                  {c.label}
+          <ul className="mt-4">
+            {menu.map((m) => (
+              <li key={m.href}>
+                <a href={m.href} className={link}>
+                  <FontAwesomeIcon icon={m.icon} className={ikon} />
+                  <span className="min-w-0">{m.label}</span>
                 </a>
               </li>
             ))}
           </ul>
         </nav>
 
-        <div>
-          <p className={head}>Hubungi Kami</p>
-          <ul className="mt-5 space-y-1">
-            {contacts.map(({ href, label, Icon, ext }) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  className="group flex min-h-9 items-start gap-3 py-1.5 text-[0.95rem] leading-snug text-[#f3ebe0]/80 transition-colors hover:text-[#c9a36a]"
-                >
-                  <Icon className="mt-0.5 size-[18px] shrink-0 text-[#c9a36a]" />
-                  <span className="min-w-0 break-words">{label}</span>
-                </a>
-              </li>
-            ))}
+        <nav aria-label="Yang kami buat">
+          <p className={head}>Yang kami buat</p>
+          <ul className="mt-4">
+            {categories.map((c) =>
+              c.id === 'semua' ? null : (
+                <li key={c.id}>
+                  <a href={`#kategori-${c.id}`} className={link}>
+                    <FontAwesomeIcon icon={ikonLayanan[c.id]} className={ikon} />
+                    <span className="min-w-0">{c.label}</span>
+                  </a>
+                </li>
+              ),
+            )}
+          </ul>
+        </nav>
+
+        <div className="min-[340px]:col-span-2 lg:col-span-1">
+          <p className={head}>Hubungi kami</p>
+          <ul className="mt-5 grid gap-4 min-[620px]:grid-cols-2 lg:grid-cols-1">
+            <li>
+              <a href={wa} target="_blank" rel="noopener noreferrer" className={link}>
+                <span className={kotak}><WhatsAppIcon className="size-5" /></span>
+                <span className="min-w-0">WhatsApp<strong className="block text-lg text-[#f3ebe0]">{siteConfig.waDisplay}</strong></span>
+              </a>
+            </li>
+            <li>
+              <a href={site.instagram} target="_blank" rel="noopener noreferrer" className={link}>
+                <span className={kotak}><InstagramIcon className="size-5" /></span>
+                <span className="min-w-0">Instagram<strong className="block [overflow-wrap:anywhere] text-[#f3ebe0]">{site.igHandle}</strong></span>
+              </a>
+            </li>
+            <li>
+              <a href={site.maps} target="_blank" rel="noopener noreferrer" className={link}>
+                <span className={kotak}><FontAwesomeIcon icon={faLocationDot} className="size-5" /></span>
+                <span className="min-w-0">Workshop<strong className="block text-[#f3ebe0]">Barat bandara YIA, Kulon Progo</strong></span>
+              </a>
+            </li>
+            <li className="flex min-h-11 items-center gap-3 py-1 leading-tight text-[#f3ebe0]/80">
+              <span className={kotak}><FontAwesomeIcon icon={faTruck} className="size-5" /></span>
+              <span className="min-w-0">Area layanan<strong className="block text-[#f3ebe0]">Jogja, Purworejo & sekitarnya</strong></span>
+            </li>
           </ul>
         </div>
       </div>
 
-      <div className="border-t border-[#f3ebe0]/10">
-        <div className="wrap flex flex-col gap-2 py-6 text-sm text-[#f3ebe0]/60 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} REF Furniture. Semua pemesanan dilayani melalui WhatsApp.</p>
-          <a href="#beranda" className="inline-flex min-h-10 items-center gap-2 hover:text-[#f3ebe0]">
+      <div className="border-t border-[#f3ebe0]/15">
+        <div className="wrap flex flex-col gap-2 py-5 text-[#f3ebe0]/70 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} REF Furniture</p>
+          <a href="#beranda" className="inline-flex min-h-11 items-center gap-2 hover:text-white sm:mr-20">
             Kembali ke atas <ArrowIcon className="size-4 -rotate-90" />
           </a>
         </div>

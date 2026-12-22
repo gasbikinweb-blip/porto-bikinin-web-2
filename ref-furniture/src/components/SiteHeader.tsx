@@ -1,6 +1,6 @@
 'use client';
 
-// Header satu halaman: transparan di atas banner, berlatar setelah di-scroll; menu HP berupa panel.
+// Header satu halaman: menyatu dengan beranda, berlatar setelah di-scroll; menu HP berupa panel.
 import { useEffect, useState } from 'react';
 import { Logo } from './Logo';
 import { ThemeToggle } from './ThemeToggle';
@@ -12,7 +12,7 @@ export function SiteHeader() {
   const [active, setActive] = useState('');
   const [scrolled, setScrolled] = useState(false);
 
-  // Transparan di atas banner, muncul latar setelah di-scroll
+  // Menyatu dengan beranda, muncul latar setelah di-scroll
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
     on();
@@ -46,7 +46,6 @@ export function SiteHeader() {
 
   return (
     <header
-      data-clear={solid ? undefined : ''}
       className={`fixed inset-x-0 top-0 z-30 border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ${solid ? 'border-line bg-background/85 shadow-sm shadow-black/5 backdrop-blur-md' : 'border-transparent bg-transparent'}`}
     >
       <div className="wrap flex h-[4.5rem] items-center justify-between gap-2 sm:gap-4">

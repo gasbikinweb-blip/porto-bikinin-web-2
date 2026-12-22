@@ -72,6 +72,14 @@ export function ProdukSection() {
 
   useEffect(() => {
     const fromHash = () => {
+      const k = categories.find((c) => location.hash === `#kategori-${c.id}`);
+      if (k) {
+        setCat(k.id);
+        setShown(PAGE);
+        history.replaceState(null, '', '#koleksi');
+        document.getElementById('koleksi')?.scrollIntoView();
+        return;
+      }
       const m = location.hash.match(/^#produk-(.+)$/);
       if (m && products.some((p) => p.slug === m[1])) setOpenSlug(m[1] ?? null);
     };

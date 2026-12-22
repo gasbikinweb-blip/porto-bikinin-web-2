@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Archivo } from 'next/font/google';
+import { Albert_Sans, Marcellus } from 'next/font/google';
 import { FloatingWhatsApp } from '@/components/FloatingWhatsApp';
 import { Footer } from '@/components/Footer';
 import { RevealObserver } from '@/components/RevealObserver';
@@ -7,8 +7,9 @@ import { SiteHeader } from '@/components/SiteHeader';
 import { siteConfig } from '@/lib/config';
 import './globals.css';
 
-// Satu keluarga font (sama seperti Beranda Studio): judul lebar & tebal, teks isi normal. Di-host sendiri saat build.
-const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo' });
+// Judul: Marcellus (bentuk huruf pahatan). Teks: Albert Sans (gaya desain Skandinavia). Di-host sendiri saat build.
+const judul = Marcellus({ subsets: ['latin'], weight: '400', variable: '--font-judul' });
+const teks = Albert_Sans({ subsets: ['latin'], variable: '--font-teks' });
 
 const title = 'REF Furniture | Kitchen Set & Interior Custom Jogja, Purworejo';
 
@@ -38,7 +39,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id" className={archivo.variable} suppressHydrationWarning>
+    <html lang="id" className={`${judul.variable} ${teks.variable}`} suppressHydrationWarning>
       <head>
         {/* Sengaja sinkron agar tema terpasang sebelum halaman digambar; file kecil & lokal */}
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}

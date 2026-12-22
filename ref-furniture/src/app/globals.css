@@ -3,6 +3,13 @@
 /* Mode gelap mengikuti atribut data-theme di <html> (dipasang public/theme-init.js) */
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
+/* Dua kolom di beranda: layar lebar, atau HP yang dimiringkan */
+@custom-variant lebar {
+  @media (min-width: 1024px), ((min-width: 640px) and (max-height: 520px)) {
+    @slot;
+  }
+}
+
 /*
  * Palet tema: krem hangat, cokelat walnut tua, dan aksen kuningan.
  * Teks putih di atas tombol karamel (kontras >= 4.5:1).
@@ -56,8 +63,8 @@
   --color-ink-2: var(--ink-2);
   --color-gold: var(--gold);
   --color-wa: #1f7a45;
-  --font-sans: var(--font-archivo);
-  --font-display: var(--font-archivo);
+  --font-sans: var(--font-teks);
+  --font-display: var(--font-judul);
 }
 
 html {
@@ -68,25 +75,17 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
-/* Layar sangat lebar (2K, 4K, layar presentasi/bioskop): semua ukuran rem ikut membesar */
-@media (min-width: 2000px) {
+/* Layar sangat lebar (2K sampai 8K dan seterusnya): semua ukuran rem ikut layar.
+   Batas tinggi menjaga monitor super lebar (21:9, 32:9) tetap wajar. */
+@media (min-width: 2125px) {
   html {
-    font-size: 118%;
+    font-size: max(106.25%, min(0.8vw, 1.42vh));
   }
 }
-@media (min-width: 2600px) {
+/* Layar sangat kecil (jam tangan, HP mini): tata letak 240px dikecilkan utuh */
+@media (max-width: 240px) {
   html {
-    font-size: 140%;
-  }
-}
-@media (min-width: 3400px) {
-  html {
-    font-size: 170%;
-  }
-}
-@media (min-width: 5000px) {
-  html {
-    font-size: 230%;
+    font-size: 7vw;
   }
 }
 
@@ -111,7 +110,7 @@ body {
 .eyebrow {
   font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -125,7 +124,7 @@ body {
 
 /* Judul section yang ikut membesar mulus dari HP kecil sampai layar besar */
 .h-section {
-  font-family: var(--font-archivo);
+  font-family: var(--font-judul);
   font-size: clamp(1.75rem, 1.05rem + 2.7vw, 3.6rem);
   line-height: 1.02;
   text-wrap: balance;
@@ -158,40 +157,6 @@ details summary::-webkit-details-marker {
   .zoom-img:hover img {
     transform: scale(1.04);
   }
-}
-
-/* Kolom foto hero yang bergerak terus (vertikal di layar lebar, horizontal di HP) */
-@keyframes scroll-up {
-  to {
-    transform: translateY(-50%);
-  }
-}
-@keyframes scroll-down {
-  from {
-    transform: translateY(-50%);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-@keyframes scroll-left {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.marquee-up {
-  animation: scroll-up 60s linear infinite;
-}
-.marquee-down {
-  animation: scroll-down 60s linear infinite;
-}
-.marquee-x {
-  animation: scroll-left 45s linear infinite;
-}
-.marquee-pause:hover .marquee-up,
-.marquee-pause:hover .marquee-down,
-.marquee-pause:hover .marquee-x {
-  animation-play-state: paused;
 }
 
 /* Progress bar story */
@@ -262,23 +227,54 @@ details summary::-webkit-details-marker {
   }
 }
 
-/* Header transparan di atas banner gelap: teks & garis dibuat terang di tema apa pun */
-header[data-clear] {
-  --foreground: #f3ebe0;
-  --muted: rgb(243 235 224 / 0.78);
-  --line: rgb(243 235 224 / 0.28);
-  color: #f3ebe0;
-}
 
-/* Judul: Archivo versi lebar & tebal, tanpa huruf miring */
+/* Judul: Marcellus hanya punya satu ketebalan, jadi jangan ditebalkan atau dimiringkan oleh browser */
 .font-display,
 .h-section {
-  font-stretch: 112%;
-  font-weight: 640;
-  letter-spacing: -0.03em;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-synthesis: none;
 }
 .font-display em,
 .h-section em {
   font-style: normal;
   font-weight: inherit;
+}
+
+/* Kertas milimeter di belakang gambar ukuran (bagian kontak) */
+.kertas-ukur {
+  background:
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 1rem,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 1rem 100%,
+    var(--surface);
+}
+
+/* Foto geser di beranda: isi kiri sejajar dengan .wrap, foto menempel ke tepi kanan layar */
+.tepi-kiri {
+  padding-left: max(clamp(1rem, 4vw, 3rem), calc((100vw - 90rem) / 2 + 3rem));
+}
+@property --geser {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+/* Saat halaman dibuka: mulai dari gambar desain, lalu garis bergeser membuka hasil jadi */
+@keyframes geser-awal {
+  from {
+    --geser: 100%;
+  }
+}
+.geser-awal {
+  animation: geser-awal 1.8s cubic-bezier(0.65, 0, 0.2, 1) 0.5s backwards;
+}
+
+/* Kutipan: tepi atas dan bawah diagonal, menumpuk sedikit di atas section sebelum dan sesudahnya */
+.miring {
+  --lereng: min(5vw, 4.25rem);
+  margin-block: calc(var(--lereng) * -1);
+  clip-path: polygon(0 var(--lereng), 100% 0, 100% calc(100% - var(--lereng)), 0 100%);
+}
+.miring figure > * {
+  transform: rotate(-2deg);
+  transform-origin: left;
 }
