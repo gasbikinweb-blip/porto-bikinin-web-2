@@ -80,7 +80,7 @@ export function DetailModal({
             <div className="min-w-0 p-3 sm:p-4 md:sticky md:top-0 md:self-start md:p-5 md:pr-0">
               <div className={`relative overflow-hidden rounded-[1.25rem] bg-surface-2 ${portrait ? 'aspect-[4/5] md:aspect-auto md:h-[min(68dvh,46rem)]' : 'aspect-[4/3]'}`}>
                 {img.video ? (
-                  <video key={img.src} src={img.src} poster={img.thumb} controls autoPlay playsInline aria-label={img.alt} className="fade-swap absolute inset-0 size-full bg-black object-contain" />
+                  <video key={img.src} src={img.src} poster={img.thumb} controls autoPlay muted playsInline aria-label={img.alt} className="fade-swap absolute inset-0 size-full bg-black object-contain" />
                 ) : (
                   <Image key={img.src} src={img.src} alt={img.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className={`fade-swap ${portrait ? 'object-contain' : 'object-cover'}`} />
                 )}
