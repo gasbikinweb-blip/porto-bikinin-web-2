@@ -1,149 +1,253 @@
-import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
-import { DesainJadi, type Pasangan } from '@/components/DesainJadi';
-import { IkonPanah, IkonWa } from '@/components/icons';
-import { KartuProyek } from '@/components/KartuProyek';
-import { Lemari } from '@/components/Logo';
-import { cari, fiturDapur, jumlahFoto, kategori, proyek } from '@/data/proyek';
-import { buildWhatsAppLink, pesanUmum } from '@/lib/whatsapp';
+import { Hero } from '@/components/Hero';
+import { JsonLd } from '@/components/JsonLd';
+import { ProdukSection } from '@/components/ProdukSection';
+import { SorotanSection } from '@/components/SorotanSection';
+import { TentangSection } from '@/components/TentangSection';
+import { WorkshopSection } from '@/components/WorkshopSection';
+import { WaComposer } from '@/components/WaComposer';
+import { faqs, products, site, steps, usaha } from '@/data/ref';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faBed, faBuilding, faHouseChimney, faMugHot } from '@fortawesome/free-solid-svg-icons';
 
-export const metadata: Metadata = { alternates: { canonical: '/' } };
+const usahaIcon = { home: faHouseChimney, cafe: faMugHot, hotel: faBed, desain: faBuilding } as const;
+import { siteConfig } from '@/lib/config';
+import { buildWhatsAppLink, generalMessage } from '@/lib/whatsapp';
 
-const bilik = [
-  { slug: 'lemari-wonosari', foto: 1, jeda: '0.45s', kelas: '' },
-  { slug: 'kamar-hijau-marmer', foto: 1, jeda: '0.65s', kelas: 'pintu-kanan' },
-  { slug: 'backdrop-lemari-kaca', foto: 0, jeda: '0.85s', kelas: '' },
-];
-const pasangan: Pasangan[] = (
-  [['dapur-hitam-rejodani', 'Dapur hitam'], ['kamar-utama-palagan', 'Kamar utama'], ['barbershop-kulon-progo', 'Barbershop'], ['toko-kacamata-magelang', 'Toko kacamata']] as const
-).map(([slug, nama]) => {
-  const { foto } = cari(slug);
-  return { slug, nama, jadi: foto[0]!, desain: foto.at(-1)! };
-});
-const sampulKategori: Record<string, string> = {
-  dapur: 'dapur-jalan-kaliurang',
-  lemari: 'lemari-bawah-tangga',
-  kamar: 'meja-rias-cangkrep',
-  keluarga: 'partisi-kisi-kayu',
-  usaha: 'kedai-es-krim-magelang',
-  lainnya: 'pintu-hpl-garis-hitam',
-};
-
-export default function Beranda() {
-  const utama = cari('dapur-japandi-cangkrep').foto[0]!;
+// Untuk siapa: rumah, cafe/resto, hotel, desain sendiri (dari caption "Bikin Ruangan & Tempat Usaha Impian")
+function Usaha() {
+  const pick = ['dapur-jalan-kaliurang', 'kedai-es-krim-magelang', 'kamar-kost-palagan', 'kantor-desa-sokoagung']
+    .map((s) => products.find((p) => p.slug === s)?.media.find((m) => m.type === 'image'));
   return (
-    <>
-      <section className="rangka grid-cols-2 border-b-[3px] border-nat lg:h-[min(calc(100dvh-4.7rem),52rem)] lg:grid-cols-[1.5fr_1fr_0.72fr_0.72fr] lg:grid-rows-2">
-        <div className="col-span-2 flex flex-col justify-center gap-6 px-[clamp(0.75rem,4vw,2.5rem)] py-10 lg:col-span-1 lg:row-span-2">
-          <h1>Dibuat pas untuk ruangmu, sampai ke sudutnya.</h1>
-          <p className="max-w-[46ch] text-lg text-redup">
-            REF Furniture merancang dan membuat kitchen set, lemari, kamar, dan interior tempat usaha. Kami melayani Jogja, Purworejo, dan sekitarnya.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <a href={buildWhatsAppLink(pesanUmum)} target="_blank" rel="noopener noreferrer" className="tombol tombol-emas">
-              <IkonWa /> Konsultasi gratis
-            </a>
-            <Link href="/proyek" className="tombol tombol-garis">Lihat {jumlahFoto} foto proyek</Link>
+    <section aria-labelledby="usaha-judul" className="bg-surface-2/70">
+      <div className="wrap py-20 sm:py-28">
+        <div className="reveal grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-end">
+          <div>
+            <p className="eyebrow">Untuk hunian & usaha</p>
+            <h2 id="usaha-judul" className="h-section mt-4">
+              Satu tim untuk rumah, toko, kost, hingga kantor
+            </h2>
           </div>
+          <p className="text-[1.05rem] leading-relaxed text-muted">Pesan satu lemari untuk rumah atau interior lengkap untuk usaha, desain dan ukurannya mengikuti kebutuhan Anda.</p>
         </div>
-        <div className="foto col-span-2 aspect-[4/3] lg:col-span-1 lg:row-span-2 lg:aspect-auto">
-          <Image src={utama.src} alt={utama.alt} fill priority sizes="(min-width: 64rem) 30vw, 100vw" />
-        </div>
-        {bilik.map((b) => {
-          const f = cari(b.slug).foto[b.foto]!;
-          return (
-            <div key={b.slug} className="foto bilik aspect-[4/5] lg:aspect-auto">
-              <Image src={f.kecil} alt={f.alt} fill priority sizes="(min-width: 64rem) 18vw, 50vw" />
-              <span aria-hidden className={`pintu ${b.kelas}`} style={{ '--jeda': b.jeda } as React.CSSProperties} />
-            </div>
-          );
-        })}
-        <div className="grid aspect-[4/5] place-items-center p-[14%] lg:aspect-auto">
-          <svg viewBox="397 227 258 386" aria-hidden className="h-full max-h-64 w-full"><Lemari /></svg>
-        </div>
-      </section>
-
-      <section className="wadah py-16 lg:py-24">
-        <h2>Yang bisa kami buat</h2>
-        <ul className="rangka mt-8 grid-cols-2 border-[3px] border-nat lg:grid-cols-6">
-          {kategori.map((k) => {
-            const f = cari(sampulKategori[k.id]!).foto[0]!;
+        <ul className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          {usaha.map((u, i) => {
+            const img = pick[i];
             return (
-              <li key={k.id}>
-                <Link href={`/proyek#${k.id}`} className="group block h-full">
-                  <span className="foto block aspect-[3/4]">
-                    <Image src={f.kecil} alt="" fill sizes="(min-width: 64rem) 17vw, 50vw" className="transition-transform duration-500 group-hover:scale-[1.04]" />
+              <li key={u.title} className="reveal group relative flex flex-col overflow-hidden rounded-[1.25rem] bg-surface ring-1 ring-line">
+                {img && (
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <Image src={img.thumb} alt="" fill sizes="(min-width: 1280px) 22vw, (min-width: 640px) 45vw, 92vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                  </div>
+                )}
+                <div className="flex flex-1 flex-col p-5">
+                  <span aria-hidden="true" className="relative z-10 -mt-11 mb-3 grid size-12 place-items-center rounded-xl bg-surface text-xl text-accent-text shadow ring-1 ring-line">
+                    <FontAwesomeIcon icon={usahaIcon[u.icon]} className="size-5" />
                   </span>
-                  <span className="flex min-h-14 items-center justify-between gap-2 p-3 font-semibold group-hover:text-emas-teks">
-                    {k.label} <IkonPanah className="size-4 shrink-0" />
-                  </span>
-                </Link>
+                  <h3 className="font-display text-xl font-medium">{u.title}</h3>
+                  <p className="mt-2 text-[0.98rem] leading-relaxed text-muted">{u.text}</p>
+                </div>
               </li>
             );
           })}
         </ul>
-      </section>
+      </div>
+    </section>
+  );
+}
 
-      <section className="bg-panel-2 py-16 lg:py-24">
-        <div className="wadah">
-          <h2>Lihat gambarnya dulu, baru dibuat</h2>
-          <p className="mt-4 mb-8 max-w-[60ch] text-lg text-redup">
-            Desain 3D kami buatkan gratis, jadi kamu bisa menilai warna dan susunannya sebelum produksi. Ini gambar desain dan hasil jadinya.
-          </p>
-          <DesainJadi daftar={pasangan} />
-        </div>
-      </section>
+// Kutipan dari caption Instagram @ref.interiorjogja sendiri (bukan testimoni karangan)
+function Kutipan() {
+  const bg = products.find((p) => p.slug === 'backdrop-rak-pajangan')?.media.find((m) => m.type === 'image');
+  return (
+    <section aria-label="Kutipan" className="relative isolate overflow-hidden bg-ink text-[#f3ebe0]">
+      {bg && <Image src={bg.src} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-25" />}
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-[#2a1d14]/70 via-[#2a1d14]/40 to-[#2a1d14]/85" />
+      <figure className="wrap reveal py-24 text-center sm:py-32 2xl:py-44">
+        <span aria-hidden="true" className="block font-display text-[clamp(4rem,3rem+5vw,9rem)] leading-[0.6] text-[#c9a36a]">
+          &ldquo;
+        </span>
+        <blockquote className="mx-auto mt-4 max-w-5xl font-display text-[clamp(1.5rem,1rem+2.2vw,3.4rem)] leading-[1.12] text-balance">
+          Jangan hanya good material, tapi juga harus good finishing, karena itu yang kita lihat setiap hari.
+        </blockquote>
+        <figcaption className="mt-8 text-xs font-semibold tracking-[0.28em] text-[#c9a36a] uppercase">REF Furniture · Kulon Progo</figcaption>
+      </figure>
+    </section>
+  );
+}
 
-      <section className="wadah grid items-center gap-10 py-16 lg:grid-cols-2 lg:gap-16 lg:py-24">
-        <div className="rangka grid-cols-2 border-[3px] border-nat">
-          {([['dapur-kayu-abu', 2], ['dapur-hitam-rejodani', 2], ['dapur-hitam-rejodani', 3], ['dapur-segaris-sedayu', 2]] as const).map(([s, i]) => {
-            const f = cari(s).foto[i]!;
-            return (
-              <div key={s + i} className="foto aspect-square">
-                <Image src={f.kecil} alt={f.alt} fill sizes="(min-width: 64rem) 25vw, 50vw" />
-              </div>
-            );
-          })}
-        </div>
+// Foto tiap langkah diambil dari aset nyata
+const stepImages = ['/foto/dapur-japandi-cangkrep-3-kecil.webp', '/foto/dapur-segaris-sedayu-1-kecil.webp', '/foto/kamar-utama-palagan-5-kecil.webp', '/workshop/09.webp', '/foto/kamar-utama-palagan-2-kecil.webp'];
+
+const prosesTopics = [
+  { id: 'referensi', label: 'Kirim referensi', ask: 'Saya punya foto referensi yang ingin dibuatkan.' },
+  { id: 'survei', label: 'Minta survei', ask: 'Saya ingin minta survei ke lokasi.' },
+  { id: 'desain', label: 'Desain 3D', ask: 'Saya ingin konsultasi dan dibuatkan desain 3D.' },
+  { id: 'harga', label: 'Perkiraan harga', ask: 'Saya ingin minta perkiraan harga.' },
+];
+
+function Proses() {
+  return (
+    <section id="proses" className="wrap py-20 sm:py-28">
+      <div className="reveal grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-end">
         <div>
-          <h2>Isi dapur bisa kamu minta sendiri</h2>
-          <p className="mt-4 text-lg text-redup">Sebutkan yang kamu butuhkan. Fitur ini tidak menambah biaya.</p>
-          <ul className="mt-6 grid gap-x-8 sm:grid-cols-2">
-            {fiturDapur.map((f) => (
-              <li key={f} className="border-t border-garis py-3 font-medium">{f}</li>
-            ))}
-          </ul>
+          <p className="eyebrow">Cara pesan</p>
+          <h2 className="h-section mt-4">Lima langkah, mulai dari WhatsApp</h2>
         </div>
-      </section>
-
-      <section className="wadah pb-16 lg:pb-24">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-          <h2>Beberapa proyek kami</h2>
-          <Link href="/proyek" className="inline-flex min-h-11 items-center gap-2 font-semibold hover:text-emas-teks">
-            Lihat {proyek.length} proyek <IkonPanah />
-          </Link>
-        </div>
-        <ul className="rangka grid-cols-1 border-[3px] border-nat min-[22rem]:grid-cols-2 lg:grid-cols-4">
-          {proyek.slice(0, 8).map((p) => (
-            <li key={p.slug}>
-              <Link href={`/proyek#semua/${p.slug}`} className="group block"><KartuProyek p={p} /></Link>
+        <p className="text-[1.05rem] leading-relaxed text-muted">Tidak perlu daftar akun atau isi formulir panjang. Cukup kirim pesan, tim kami membantu sampai terpasang.</p>
+      </div>
+      <ol className="relative mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4 xl:gap-5">
+        <span aria-hidden="true" className="absolute top-7 right-[10%] left-[10%] hidden border-t-2 border-dashed border-line lg:block" />
+        {steps.map((s, i) => {
+          const img = stepImages[i];
+          return (
+            <li key={s.title} className="reveal group relative flex flex-col">
+              <span className="relative z-10 grid size-14 place-items-center rounded-full bg-ink font-display text-xl text-gold ring-8 ring-background dark:bg-accent dark:text-accent-ink">
+                {i + 1}
+              </span>
+              <div className="mt-5 flex flex-1 flex-col overflow-hidden rounded-[1.25rem] bg-surface ring-1 ring-line transition duration-500 group-hover:-translate-y-1 group-hover:shadow-xl group-hover:shadow-black/10">
+                {img && (
+                  <div className="relative aspect-[4/3] overflow-hidden bg-surface-2">
+                    <Image src={img} alt="" fill sizes="(min-width: 1024px) 18vw, (min-width: 640px) 45vw, 92vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                  </div>
+                )}
+                <div className="flex flex-1 flex-col p-5">
+                  <h3 className="font-display text-[1.4rem] leading-tight lg:text-[1.1rem] xl:text-[1.4rem]">{s.title}</h3>
+                  <p className="mt-2 text-[0.98rem] leading-relaxed text-muted">{s.text}</p>
+                </div>
+              </div>
             </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="bg-[#d9a321] text-[#151515]">
-        <div className="wadah flex flex-wrap items-center justify-between gap-8 py-14 lg:py-20">
-          <div>
-            <h2>Punya ruang yang mau diisi?</h2>
-            <p className="mt-3 max-w-[52ch] text-lg">Kirim foto dan ukurannya lewat WhatsApp. Konsultasi, survei, dan desain 3D gratis.</p>
-          </div>
-          <a href={buildWhatsAppLink(pesanUmum)} target="_blank" rel="noopener noreferrer" className="tombol bg-[#151515] text-white hover:bg-black">
-            <IkonWa /> Chat WhatsApp
-          </a>
+          );
+        })}
+      </ol>
+      <div className="reveal mt-12 grid grid-cols-1 overflow-hidden rounded-[1.5rem] bg-ink text-[#f3ebe0] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+        <div className="p-6 sm:p-8 xl:p-10">
+          <p className="eyebrow !text-gold">Mulai dari langkah pertama</p>
+          <p className="mt-4 font-display text-[clamp(1.5rem,1.2rem+1vw,2.3rem)] leading-tight [overflow-wrap:anywhere]">Lihat dulu pesan Anda, baru kirim ke WhatsApp.</p>
+          <p className="mt-4 max-w-md leading-relaxed text-[#f3ebe0]/70">
+            Pilih kebutuhan Anda, isi lokasi dan catatan seperlunya. Pratinjau di samping menunjukkan persis pesan yang akan masuk ke WhatsApp kami.
+          </p>
         </div>
-      </section>
+        <div className="min-w-0 bg-background p-4 text-foreground sm:p-8 lg:m-3 lg:rounded-[1.4rem]">
+          <div className="-mt-4">
+            <WaComposer intro="saya ingin mulai pesan." topics={prosesTopics} />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="faq" className="wrap grid gap-10 pb-20 sm:pb-28 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+      <div className="reveal">
+        <p className="eyebrow">FAQ</p>
+        <h2 className="h-section mt-4">Pertanyaan yang sering masuk</h2>
+      </div>
+      <div className="reveal divide-y divide-line border-y border-line">
+        {faqs.map((f) => (
+          <details key={f.q} className="group">
+            <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-4 font-semibold">
+              {f.q}
+              <span aria-hidden="true" className="faq-plus grid size-9 shrink-0 place-items-center rounded-full border border-line text-lg transition-transform group-open:bg-accent group-open:text-accent-ink">
+                +
+              </span>
+            </summary>
+            <p className="max-w-2xl pb-6 leading-relaxed text-muted">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+const kontakTopics = [
+  { id: 'dapur', label: 'Kitchen set', ask: 'Saya ingin membuat kitchen set.' },
+  { id: 'lemari', label: 'Lemari', ask: 'Saya ingin membuat lemari.' },
+  { id: 'kamar', label: 'Kamar set', ask: 'Saya ingin membuat interior kamar.' },
+  { id: 'tv', label: 'Backdrop TV', ask: 'Saya ingin membuat backdrop TV.' },
+  { id: 'usaha', label: 'Toko, kost & kantor', ask: 'Saya ingin membuat interior untuk tempat usaha.' },
+];
+
+function Kontak() {
+  return (
+    <section id="kontak" className="wrap pb-20 sm:pb-28">
+      <div className="grid grid-cols-1 overflow-hidden rounded-[1.75rem] bg-ink text-[#f3ebe0] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+        <div className="reveal relative flex min-w-0 flex-col p-5 sm:p-10 xl:p-14">
+          <p className="text-xs font-semibold tracking-[0.28em] text-gold uppercase">Kontak</p>
+          <h2 className="mt-4 font-display text-[clamp(1.7rem,1.1rem+3.6vw,4.4rem)] [overflow-wrap:anywhere] leading-[1] font-medium tracking-[-0.02em] text-balance">
+            Ceritakan ruang <em className="text-[#d9a873]">impian</em> Anda.
+          </h2>
+          <p className="mt-5 max-w-md leading-relaxed text-[#f3ebe0]/75">Kirim foto ruang, ukuran, atau model yang Anda suka. Konsultasi, survei, dan desain 3D gratis.</p>
+          <dl className="mt-auto grid gap-6 pt-10 sm:grid-cols-2">
+            <div>
+              <dt className="text-xs font-semibold tracking-[0.16em] text-[#f3ebe0]/55 uppercase">WhatsApp</dt>
+              <dd className="mt-1">
+                <a href={buildWhatsAppLink(generalMessage)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-display text-xl hover:text-gold">
+                  {siteConfig.waDisplay}
+                  <span className="sr-only"> (tab baru)</span>
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs font-semibold tracking-[0.16em] text-[#f3ebe0]/55 uppercase">Instagram</dt>
+              <dd className="mt-1">
+                <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center break-all font-semibold underline underline-offset-4 hover:text-gold">
+                  {site.igHandle}
+                  <span className="sr-only"> (tab baru)</span>
+                </a>
+              </dd>
+            </div>
+            <div className="sm:col-span-2">
+              <dt className="text-xs font-semibold tracking-[0.16em] text-[#f3ebe0]/55 uppercase">Lokasi</dt>
+              <dd className="mt-1">
+                <a href={site.maps} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center leading-snug hover:text-gold">
+                  Barat bandara YIA, {site.city}
+                  <span className="sr-only"> (Google Maps, tab baru)</span>
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+        <div className="reveal min-w-0 bg-background p-4 text-foreground sm:p-8 lg:m-3 lg:rounded-[1.4rem] xl:p-10">
+          <p className="font-display text-2xl">Tulis pesan Anda</p>
+          <p className="mt-1 text-sm text-muted">Pilih topik, isi seperlunya, lalu kirim ke WhatsApp kami.</p>
+          <div className="-mt-4">
+            <WaComposer intro="saya menemukan REF Furniture dari website." topics={kontakTopics} />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function Home() {
+  return (
+    <>
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'FurnitureStore',
+          name: siteConfig.name,
+          description: siteConfig.description,
+          url: siteConfig.url,
+          telephone: `+${siteConfig.waNumber}`,
+          image: new URL('/og.jpg', siteConfig.url).href,
+          address: { '@type': 'PostalAddress', addressLocality: 'Kulon Progo', addressRegion: 'DI Yogyakarta', addressCountry: 'ID' },
+          sameAs: [site.instagram, site.threads],
+        }}
+      />
+      <Hero />
+      <TentangSection />
+      <ProdukSection />
+      <Usaha />
+      <WorkshopSection />
+      <Kutipan />
+      <SorotanSection />
+      <Proses />
+      <Faq />
+      <Kontak />
     </>
   );
 }

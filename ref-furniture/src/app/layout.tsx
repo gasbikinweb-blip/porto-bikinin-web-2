@@ -1,53 +1,65 @@
 import type { Metadata, Viewport } from 'next';
-import { Zalando_Sans, Zalando_Sans_Expanded } from 'next/font/google';
+import { Archivo } from 'next/font/google';
+import { FloatingWhatsApp } from '@/components/FloatingWhatsApp';
 import { Footer } from '@/components/Footer';
+import { RevealObserver } from '@/components/RevealObserver';
 import { SiteHeader } from '@/components/SiteHeader';
 import { siteConfig } from '@/lib/config';
 import './globals.css';
 
-// Font ikut disimpan di website saat build, tidak memanggil Google saat dibuka
-const lebar = Zalando_Sans_Expanded({ subsets: ['latin'], variable: '--font-lebar' });
-const isi = Zalando_Sans({ subsets: ['latin'], variable: '--font-isi' });
+// Satu keluarga font (sama seperti Beranda Studio): judul lebar & tebal, teks isi normal. Di-host sendiri saat build.
+const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo' });
 
 const title = 'REF Furniture | Kitchen Set & Interior Custom Jogja, Purworejo';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: { default: title, template: '%s | REF Furniture' },
+  title,
   description: siteConfig.description,
+  alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     locale: 'id_ID',
+    url: '/',
     siteName: siteConfig.name,
     title,
     description: siteConfig.description,
     images: [{ url: '/og.jpg', width: 1200, height: 630, type: 'image/jpeg' }],
   },
-  twitter: { card: 'summary_large_image' },
+  twitter: { card: 'summary_large_image', title, description: siteConfig.description, images: ['/og.jpg'] },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#1d1d1c' },
+    { media: '(prefers-color-scheme: light)', color: '#f5f0e8' },
+    { media: '(prefers-color-scheme: dark)', color: '#16100b' },
   ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id" className={`${lebar.variable} ${isi.variable}`} suppressHydrationWarning>
+    <html lang="id" className={archivo.variable} suppressHydrationWarning>
       <head>
-        {/* Sengaja sinkron agar tema terpasang sebelum halaman digambar */}
+        {/* Sengaja sinkron agar tema terpasang sebelum halaman digambar; file kecil & lokal */}
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script src="/theme-init.js" />
       </head>
       <body className="font-sans antialiased">
-        <a href="#konten" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-panel focus:p-3">
+        <a
+          href="#konten"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink"
+        >
           Lewati ke konten utama
         </a>
-        <SiteHeader />
-        <main id="konten">{children}</main>
-        <Footer />
+        <div className="flex min-h-dvh flex-col">
+          <SiteHeader />
+          <main id="konten" className="flex flex-1 flex-col">
+            {children}
+          </main>
+          <Footer />
+        </div>
+        <FloatingWhatsApp />
+        <RevealObserver />
       </body>
     </html>
   );

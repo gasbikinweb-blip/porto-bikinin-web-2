@@ -1,20 +1,44 @@
 // Isi website REF Furniture. Sumber: foto dan caption Instagram @ref.interiorjogja (Jun 2025 sampai Des 2026).
 // Tidak ada harga, testimoni, atau angka karangan. Lokasi dan ukuran hanya ditulis bila ada di caption.
-import ukuran from './ukuran-foto.json';
+import sumber from '../../scripts/foto.json';
 
-export const kategori = [
-  { id: 'dapur', label: 'Dapur' },
+export type Media = { type: 'image' | 'video'; src: string; thumb: string; desain?: boolean };
+export type HighlightItem = { type: 'image' | 'video'; src: string; poster: string; audio?: boolean };
+
+export const site = {
+  name: 'REF Furniture',
+  short: 'REF',
+  tagline: 'Furniture & interior custom',
+  city: 'Kulon Progo, Yogyakarta',
+  instagram: 'https://www.instagram.com/ref.interiorjogja/',
+  igHandle: '@ref.interiorjogja',
+  threads: 'https://www.threads.com/@ref.interiorjogja',
+  // Alamat persis belum ada; caption hanya menyebut "barat bandara YIA, Kulon Progo"
+  maps: 'https://www.google.com/maps/search/?api=1&query=Yogyakarta%20International%20Airport%20Kulon%20Progo',
+} as const;
+
+export const navLinks = [
+  { href: '#tentang', label: 'Tentang' },
+  { href: '#koleksi', label: 'Proyek' },
+  { href: '#produksi', label: 'Produksi' },
+  { href: '#sorotan', label: 'Sorotan' },
+  { href: '#proses', label: 'Cara pesan' },
+  { href: '#kontak', label: 'Kontak' },
+] as const;
+
+export type Category = 'dapur' | 'lemari' | 'kamar' | 'keluarga' | 'usaha' | 'lainnya';
+
+export const categories: { id: Category | 'semua'; label: string }[] = [
+  { id: 'semua', label: 'Semua' },
+  { id: 'dapur', label: 'Kitchen set' },
   { id: 'lemari', label: 'Lemari' },
   { id: 'kamar', label: 'Kamar tidur' },
-  { id: 'keluarga', label: 'Ruang keluarga' },
+  { id: 'keluarga', label: 'Backdrop TV & partisi' },
   { id: 'usaha', label: 'Tempat usaha' },
   { id: 'lainnya', label: 'Pintu & lainnya' },
-] as const;
-export type Kategori = (typeof kategori)[number]['id'];
+];
 
-type Isi = { slug: keyof typeof ukuran; nama: string; kat: Kategori; teks: string; lokasi?: string; ukuran?: string; desain?: true };
-export type Foto = { src: string; kecil: string; w: number; h: number; alt: string; desain: boolean };
-export type Proyek = Omit<Isi, 'desain'> & { foto: Foto[] };
+type Isi = { slug: keyof typeof sumber; nama: string; kat: Category; teks: string; lokasi?: string; ukuran?: string; desain?: true };
 
 const isi: Isi[] = [
   { slug: 'dapur-hitam-rejodani', nama: 'Dapur Hitam Letter L', kat: 'dapur', lokasi: 'Sleman', desain: true, teks: 'Kabinet hitam dari bawah sampai plafon, dipadu meja dan dinding batu bercorak cokelat. Sudutnya tetap terpakai untuk rak.' },
@@ -62,36 +86,126 @@ const isi: Isi[] = [
   { slug: 'kabinet-wastafel', nama: 'Kabinet Wastafel', kat: 'lainnya', teks: 'Kabinet gantung di bawah wastafel, dengan cermin oval berlampu.' },
 ];
 
-export const proyek: Proyek[] = isi.map(({ desain, ...p }) => {
-  const semua = ukuran[p.slug];
+export type ProductFull = {
+  slug: string;
+  name: string;
+  category: Category;
+  text: string;
+  /** Lokasi atau ukuran, tampil di bawah nama kartu */
+  note: string;
+  specs: { label: string; value: string }[];
+  media: Media[];
+  link: string;
+};
+
+export const products: ProductFull[] = isi.map((p) => {
+  const asal = sumber[p.slug];
+  // Nama folder sumber: <tanggal>_<kode post Instagram>/<nomor foto>
+  const kode = asal[0]?.split('/')[0]?.slice(11);
   return {
-    ...p,
-    foto: semua.map(([w = 1200, h = 1500], i) => {
-      const gambarDesain = Boolean(desain) && i === semua.length - 1;
-      const src = `/foto/${p.slug}-${i + 1}`;
-      const alt = gambarDesain ? `Gambar desain 3D ${p.nama}` : `${p.nama}${p.lokasi ? ` di ${p.lokasi}` : ''}, foto ${i + 1}`;
-      return { src: `${src}.webp`, kecil: `${src}-kecil.webp`, w, h, alt, desain: gambarDesain };
-    }),
+    slug: p.slug,
+    name: p.nama,
+    category: p.kat,
+    text: p.teks,
+    note: p.lokasi ?? p.ukuran ?? '',
+    specs: [
+      ...(p.lokasi ? [{ label: 'Lokasi', value: p.lokasi }] : []),
+      ...(p.ukuran ? [{ label: 'Ukuran', value: p.ukuran }] : []),
+      { label: 'Custom', value: 'Ukuran, warna, bahan, dan model' },
+    ],
+    media: asal.map((_, i) => ({
+      type: 'image',
+      src: `/foto/${p.slug}-${i + 1}.webp`,
+      thumb: `/foto/${p.slug}-${i + 1}-kecil.webp`,
+      desain: Boolean(p.desain) && i === asal.length - 1,
+    })),
+    link: kode ? `https://www.instagram.com/p/${kode}/` : site.instagram,
   };
 });
 
-export function cari(slug: string): Proyek {
-  const p = proyek.find((x) => x.slug === slug);
-  if (!p) throw new Error(`Proyek tidak ditemukan: ${slug}`);
-  return p;
-}
+export const jumlahFoto = products.reduce((n, p) => n + p.media.length, 0);
 
-export const jumlahFoto = proyek.reduce((n, p) => n + p.foto.length, 0);
+/** Foto proyek untuk galeri; urutan foto mulai dari 1 */
+const foto = (slug: Isi['slug'], ...urutan: number[]): HighlightItem[] =>
+  urutan.map((n) => ({ type: 'image', src: `/foto/${slug}-${n}.webp`, poster: `/foto/${slug}-${n}-kecil.webp` }));
+const video = (n: string): HighlightItem => ({ type: 'video', src: `/workshop/${n}.mp4`, poster: `/workshop/${n}.webp` });
 
-/** Dari caption: fitur kitchen set yang bisa diminta */
-export const fiturDapur = [
-  'Laci dan rak sendok',
-  'Rak piring',
-  'Rak gas yang bisa ditarik',
-  'Rak botol',
-  'Laci di bawah wastafel',
-  'Rak penanak nasi dan alat listrik',
-  'Rak ambalan',
-  'Rak bumbu',
-  'Rak wajan tarik',
+type Story = { slug: string; name: string; title: string; text: string; points: string[]; items: HighlightItem[] };
+
+export const workshop: Story[] = [
+  {
+    slug: 'workshop',
+    name: 'Workshop',
+    title: 'Dirakit di workshop kami di Kulon Progo',
+    text: 'Kabinet, lemari, dan panel dirakit di workshop sebelah barat bandara YIA sebelum dibawa ke lokasi pemasangan.',
+    points: ['Rangka dan kabinet dirakit di workshop', 'Dilapisi HPL sesuai warna pilihan', 'Dibawa dan dipasang di tempat Anda'],
+    items: [video('14'), { type: 'image', src: '/workshop/papan.webp', poster: '/workshop/papan.webp' }, video('09'), video('11'), video('06')],
+  },
+  {
+    slug: 'isi-dapur',
+    name: 'Isi kitchen set',
+    title: 'Isi kitchen set bebas diminta',
+    text: 'Fitur di dalam kitchen set bisa Anda pilih sesuai kebutuhan, tanpa tambahan biaya.',
+    points: ['Laci sendok, rak piring, dan rak botol', 'Rak gas dan rak bumbu yang bisa ditarik', 'Laci bawah wastafel dan rak alat listrik'],
+    items: [...foto('dapur-hitam-rejodani', 3), ...foto('dapur-panjatan', 2, 3), ...foto('dapur-hitam-rejodani', 4), ...foto('dapur-segaris-sedayu', 3), ...foto('dapur-kayu-abu', 3), ...foto('dapur-hijau-pvc', 2)],
+  },
 ];
+
+export const sorotan: Story[] = [
+  {
+    slug: 'desain-3d',
+    name: 'Desain 3D',
+    title: 'Dari gambar desain ke hasil jadi',
+    text: 'Desain 3D dibuatkan gratis, jadi Anda bisa menilai warna dan susunannya sebelum produksi. Setiap gambar desain diikuti foto hasil jadinya.',
+    points: ['Desain 3D gratis', 'Warna dan bahan bisa diganti sebelum dibuat'],
+    items: [...foto('dapur-hitam-rejodani', 5, 1), ...foto('kamar-utama-palagan', 5, 1), ...foto('barbershop-kulon-progo', 4, 1), ...foto('toko-kacamata-magelang', 3, 1), ...foto('kedai-es-krim-magelang', 3, 1)],
+  },
+  {
+    slug: 'dapur-kecil',
+    name: 'Dapur kecil',
+    title: 'Dapur kecil tetap lega',
+    text: 'Dapur segaris sepanjang 1,8 sampai 2 meter dan dapur sudut untuk ruang terbatas.',
+    points: ['Ukuran mengikuti ruang yang ada', 'PVC board tahan air untuk area basah'],
+    items: [...foto('dapur-segaris-sedayu', 1, 2), ...foto('dapur-mini-pvc', 1, 2), ...foto('dapur-sudut-sleman', 1, 2)],
+  },
+  {
+    slug: 'kamar-anak',
+    name: 'Kamar anak',
+    title: 'Kamar kakak dan adik, serasi beda warna',
+    text: 'Dua kamar dengan susunan serupa: meja belajar, lemari, dan panel dinding, satu ungu dan satu biru.',
+    points: ['Meja belajar dan lemari jadi satu susunan', 'Warna sesuai kesukaan anak'],
+    items: [...foto('kamar-anak-biru', 1), ...foto('kamar-anak-ungu', 1, 2), ...foto('kamar-anak-biru', 2)],
+  },
+  {
+    slug: 'bawah-tangga',
+    name: 'Bawah tangga',
+    title: 'Bawah tangga jadi berguna',
+    text: 'Rak buku yang menyembunyikan rak sepatu dan gudang, serta dapur yang mengikuti bentuk tangga.',
+    points: ['Memakai ruang yang biasanya kosong', 'Dibuat mengikuti kemiringan tangga'],
+    items: [...foto('lemari-bawah-tangga', 1, 2), ...foto('dapur-bawah-tangga', 2, 1)],
+  },
+];
+
+export const usaha = [
+  { icon: 'home', title: 'Rumah & villa', text: 'Kitchen set, lemari, kamar, dan backdrop TV untuk hunian.' },
+  { icon: 'cafe', title: 'Kafe & toko', text: 'Kedai, butik, barbershop, dan toko kacamata dalam satu konsep.' },
+  { icon: 'hotel', title: 'Kamar kost', text: 'Dipan, lemari, meja, dan dapur kecil untuk beberapa kamar sekaligus.' },
+  { icon: 'desain', title: 'Kantor', text: 'Meja pelayanan, backdrop, dan partisi untuk ruang publik.' },
+] as const;
+
+export const steps = [
+  { title: 'Kirim referensi', text: 'Pilih proyek di website atau kirim foto model yang Anda suka.' },
+  { title: 'Konsultasi & survei', text: 'Bahas ukuran dan kebutuhan lewat WhatsApp. Konsultasi dan survei gratis.' },
+  { title: 'Desain 3D', text: 'Lihat gambarnya dulu, lalu pilih warna, bahan, dan isinya.' },
+  { title: 'Produksi', text: 'Kabinet dirakit di workshop kami di Kulon Progo.' },
+  { title: 'Pemasangan', text: 'Dibawa dan dipasang di rumah atau tempat usaha Anda.' },
+] as const;
+
+export const faqs = [
+  { q: 'Apakah ukuran dan modelnya bisa custom?', a: 'Bisa. Ukuran, warna, bahan, dan isi kabinet mengikuti ruang dan kebutuhan Anda.' },
+  { q: 'Apakah konsultasi dan desainnya berbayar?', a: 'Tidak. Konsultasi, survei lokasi, dan desain 3D gratis.' },
+  { q: 'Apakah bisa untuk dapur kecil?', a: 'Bisa. Kami pernah membuat dapur segaris sepanjang 1,8 m dan 2 m.' },
+  { q: 'Bahan apa yang dipakai?', a: 'Antara lain multiplek dan PVC board dengan lapisan HPL. PVC board tahan air, cocok untuk area dapur yang basah.' },
+  { q: 'Melayani daerah mana saja?', a: 'Jogja, Purworejo, dan sekitarnya. Beberapa proyek kami juga ada di Magelang.' },
+  { q: 'Berapa harganya?', a: 'Tergantung ukuran, bahan, dan isinya. Kirim ukuran ruang lewat WhatsApp untuk minta perkiraan.' },
+] as const;
