@@ -24,7 +24,7 @@ export const siteConfig = {
   name: process.env.NEXT_PUBLIC_SITE_NAME ?? 'Mebel Jepara Indah',
   description:
     'Meja makan kayu suar (trembesi) dan furniture jati dari Jepara. Atur sendiri ukuran, tepi, kaki, dan kursinya dalam 3D, lalu pesan lewat WhatsApp.',
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://porto-mebeljeparaindah.vercel.app',
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://porto-mebel-jepara-indah.vercel.app',
   waNumber,
   waDisplay: waNumber ? display(waNumber) : null,
   instagram: 'https://www.instagram.com/mebel_jepara_indah/',

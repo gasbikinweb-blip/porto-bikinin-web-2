@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://porto-mebeljeparaindah.vercel.app/sitemap.xml
+Sitemap: https://porto-mebel-jepara-indah.vercel.app/sitemap.xml
