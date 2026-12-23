@@ -1,6 +1,6 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
-  faAddressBook, faBed, faCircleQuestion, faCouch, faDoorClosed, faDoorOpen, faHammer, faHouse, faImages, faKitchenSet, faListCheck, faLocationDot, faStar, faStore, faTruck,
+  faAddressBook, faBed, faCircleQuestion, faCouch, faDoorClosed, faDoorOpen, faHammer, faHouse, faImages, faKitchenSet, faListCheck, faLocationDot, faMosque, faStar, faStore, faTruck,
 } from '@fortawesome/free-solid-svg-icons';
 import { ArrowIcon, InstagramIcon, ThreadsIcon, WhatsAppIcon } from './icons';
 import { Logo } from './Logo';
@@ -19,7 +19,7 @@ const menu = [
   { href: '#faq', label: 'Tanya jawab', icon: faCircleQuestion },
   { href: '#kontak', label: 'Kontak', icon: faAddressBook },
 ];
-const ikonLayanan: Record<Category, typeof faBed> = { dapur: faKitchenSet, lemari: faDoorClosed, kamar: faBed, keluarga: faCouch, usaha: faStore, lainnya: faDoorOpen };
+const ikonLayanan: Record<Category, typeof faBed> = { dapur: faKitchenSet, lemari: faDoorClosed, kamar: faBed, keluarga: faCouch, usaha: faStore, pintu: faDoorOpen, lainnya: faMosque };
 
 const wa = buildWhatsAppLink(generalMessage);
 const sosial = [
@@ -103,7 +103,7 @@ export function Footer() {
             <li>
               <a href={site.maps} target="_blank" rel="noopener noreferrer" className={link}>
                 <span className={kotak}><FontAwesomeIcon icon={faLocationDot} className="size-5" /></span>
-                <span className="min-w-0">Workshop<strong className="block text-[#f3ebe0]">Barat bandara YIA, Kulon Progo</strong></span>
+                <span className="min-w-0">Workshop<strong className="block text-[#f3ebe0]">Dadirejo, Bagelen, Purworejo</strong></span>
               </a>
             </li>
             <li className="flex min-h-11 items-center gap-3 py-1 leading-tight text-[#f3ebe0]/80">

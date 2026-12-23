@@ -19,6 +19,7 @@ const shownProducts = products.filter((p) => p.media.length);
 const usedCats = categories.filter((c) => c.id === 'semua' || products.some((p) => p.category === c.id));
 
 const topics = [
+  { id: 'konsultasi', label: 'Mau konsultasi', ask: 'Saya mau konsultasi dulu untuk model seperti ini.' },
   { id: 'harga', label: 'Tanya harga', ask: 'Boleh minta perkiraan harga untuk model seperti ini?' },
   { id: 'custom', label: 'Custom ukuran/warna', ask: 'Apakah ukuran, warna, dan bahannya bisa disesuaikan?' },
   { id: 'waktu', label: 'Lama pengerjaan', ask: 'Berapa lama pengerjaannya?' },

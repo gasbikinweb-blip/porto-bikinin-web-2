@@ -45,7 +45,7 @@ export function TentangSection() {
             <Logo full className="w-20 shrink-0" />
             <span className="min-w-0 leading-snug">
               <span className="block font-display text-lg">Barat bandara YIA</span>
-              <span className="block text-sm text-[#f3ebe0]/70">Kulon Progo, Yogyakarta</span>
+              <span className="block text-sm text-[#f3ebe0]/70">Bagelen, Purworejo</span>
             </span>
           </div>
         </div>
@@ -59,7 +59,7 @@ export function TentangSection() {
           <div className="mt-6 space-y-4 text-[1.08rem] leading-relaxed text-muted">
             <p>
               REF Furniture, atau REF Interior, merancang dan membuat kitchen set, lemari, kamar set, backdrop TV, partisi, pintu HPL, sampai
-              interior toko dan kantor. Workshop kami ada di Kulon Progo.
+              interior toko dan kantor. Workshop kami ada di Bagelen, Purworejo.
             </p>
             <p>
               Kami melayani Jogja, Purworejo, dan sekitarnya. Di website ini ada {jumlahFoto} foto dari {products.length} proyek yang bisa jadi

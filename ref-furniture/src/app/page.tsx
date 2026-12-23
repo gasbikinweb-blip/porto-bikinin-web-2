@@ -69,7 +69,7 @@ function Kutipan() {
         <blockquote className="max-w-[20ch] font-display text-[clamp(1.9rem,1rem+4.2vw,5.2rem)] leading-[1.02] text-balance">
           “Jangan hanya good material, tapi juga harus good finishing, karena itu yang kita lihat setiap hari.”
         </blockquote>
-        <figcaption className="mt-7 text-lg font-bold text-gold">REF Furniture, Kulon Progo</figcaption>
+        <figcaption className="mt-7 text-lg font-bold text-gold">REF Furniture, Purworejo</figcaption>
       </figure>
     </section>
   );
@@ -79,9 +79,10 @@ function Kutipan() {
 const stepImages = ['/foto/dapur-japandi-cangkrep-3-kecil.webp', '/foto/dapur-segaris-sedayu-1-kecil.webp', '/foto/kamar-utama-palagan-5-kecil.webp', '/workshop/09.webp', '/foto/kamar-utama-palagan-2-kecil.webp'];
 
 const prosesTopics = [
+  { id: 'konsultasi', label: 'Mau konsultasi', ask: 'Saya mau konsultasi dulu soal interior.' },
   { id: 'referensi', label: 'Kirim referensi', ask: 'Saya punya foto referensi yang ingin dibuatkan.' },
   { id: 'survei', label: 'Minta survei', ask: 'Saya ingin minta survei ke lokasi.' },
-  { id: 'desain', label: 'Desain 3D', ask: 'Saya ingin konsultasi dan dibuatkan desain 3D.' },
+  { id: 'desain', label: 'Desain 3D', ask: 'Saya ingin dibuatkan desain 3D.' },
   { id: 'harga', label: 'Perkiraan harga', ask: 'Saya ingin minta perkiraan harga.' },
 ];
 
@@ -129,7 +130,7 @@ function Proses() {
         </div>
         <div className="min-w-0 bg-background p-4 text-foreground sm:p-8 lg:m-3 lg:rounded-[1.4rem]">
           <div className="-mt-4">
-            <WaComposer intro="saya ingin mulai pesan." topics={prosesTopics} />
+            <WaComposer intro="saya sudah lihat website-nya." topics={prosesTopics} />
           </div>
         </div>
       </div>
@@ -164,7 +165,7 @@ function Faq() {
 const kontak = [
   { label: 'WhatsApp', isi: siteConfig.waDisplay, href: buildWhatsAppLink(generalMessage), Icon: WhatsAppIcon },
   { label: 'Instagram', isi: site.igHandle, href: site.instagram, Icon: InstagramIcon },
-  { label: 'Workshop', isi: 'Barat bandara YIA, Kulon Progo', href: site.maps, Icon: PinIcon },
+  { label: 'Workshop', isi: 'Jl. Pletuk, Dadirejo, Bagelen, Purworejo', href: site.maps, Icon: PinIcon },
 ];
 
 function Kontak() {
@@ -179,12 +180,13 @@ function Kontak() {
         <div className="reveal flex min-w-0 flex-col">
           <iframe
             src={siteConfig.mapsEmbed}
-            title="Peta sekitar bandara YIA, Kulon Progo"
+            title="Peta lokasi REF Furniture di Bagelen, Purworejo"
             loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
             className="min-h-72 w-full flex-1 rounded-lg border border-line bg-surface-2"
           />
-          <p className="mt-3 text-muted">Titik peta adalah bandara YIA. Workshop kami di sebelah baratnya, minta lokasi persisnya lewat WhatsApp.</p>
+          <p className="mt-3 text-muted">Workshop kami di Jl. Pletuk, Dusun I, Dadirejo, Kec. Bagelen, Purworejo, sebelah barat bandara YIA.</p>
           <ul className="mt-6 divide-y divide-line border-y border-line">
             {kontak.map(({ label, isi, href, Icon }) => (
               <li key={label}>
@@ -218,7 +220,7 @@ export default function Home() {
           url: siteConfig.url,
           telephone: `+${siteConfig.waNumber}`,
           image: new URL('/og.jpg', siteConfig.url).href,
-          address: { '@type': 'PostalAddress', addressLocality: 'Kulon Progo', addressRegion: 'DI Yogyakarta', addressCountry: 'ID' },
+          address: { '@type': 'PostalAddress', streetAddress: 'Jl. Pletuk, Dusun I, Dadirejo, Kec. Bagelen', addressLocality: 'Kabupaten Purworejo', addressRegion: 'Jawa Tengah', postalCode: '54174', addressCountry: 'ID' },
           sameAs: [site.instagram, site.threads],
         }}
       />

@@ -61,6 +61,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </div>
         <FloatingWhatsApp />
         <RevealObserver />
+        {siteConfig.cfAnalyticsToken && (
+          <script
+            type="module"
+            defer
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: siteConfig.cfAnalyticsToken })}
+          />
+        )}
       </body>
     </html>
   );

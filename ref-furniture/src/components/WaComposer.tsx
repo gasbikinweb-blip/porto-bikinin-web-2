@@ -12,7 +12,7 @@ export type Topic = { id: string; label: string; ask: string };
 const numbers = [{ id: siteConfig.waNumber, display: siteConfig.waDisplay, label: 'Admin' }];
 
 const field =
-  'min-h-12 w-full min-w-0 rounded-xl border border-line bg-surface px-4 text-sm placeholder:text-muted focus:border-accent focus:outline-none';
+  'min-h-12 w-full min-w-0 rounded-xl border border-line bg-surface px-4 text-base placeholder:text-muted focus:border-accent focus:outline-none';
 
 export function WaComposer({
   intro,
@@ -71,7 +71,7 @@ export function WaComposer({
             </button>
           ))}
         </div>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <div className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,20rem),1fr))] gap-3">
           <label className="min-w-0">
             <span className="sr-only">{fields[0]}</span>
             <input value={a} onChange={(e) => setA(e.target.value)} placeholder={fields[0]} maxLength={80} className={field} />
