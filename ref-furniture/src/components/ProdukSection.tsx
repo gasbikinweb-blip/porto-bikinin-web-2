@@ -7,10 +7,9 @@ import { useCallback, useEffect, useState } from 'react';
 import { ArrowIcon } from './icons';
 import { DetailModal } from './DetailModal';
 import { WaComposer } from './WaComposer';
-import { categories, products, type Category, type ProductFull } from '@/data/ref';
+import { categories, labelKategori as catLabel, products, type Category, type ProductFull } from '@/data/ref';
 import { produkUrl } from '@/lib/whatsapp';
 
-const catLabel = Object.fromEntries(categories.map((c) => [c.id, c.label])) as Record<Category, string>;
 // Tampil 12 proyek dulu, sisanya lewat tombol "Muat lebih banyak" (12 per klik) supaya halaman tidak terlalu panjang
 const PAGE = 12;
 // Produk yang hanya berisi video memakai poster video sebagai sampul
@@ -67,8 +66,9 @@ export function ProdukSection() {
   const [openSlug, setOpenSlug] = useState<string | null>(null);
   const [shown, setShown] = useState(PAGE);
   const list = cat === 'semua' ? shownProducts : shownProducts.filter((p) => p.category === cat);
-  const visible = list.slice(0, shown);
-  const sisa = list.length - visible.length;
+  // Semua kartu ada di HTML supaya terbaca Google; yang belum giliran disembunyikan, fotonya tidak ikut diunduh
+  const tampil = Math.min(shown, list.length);
+  const sisa = list.length - tampil;
   const current = products.find((p) => p.slug === openSlug) ?? null;
 
   useEffect(() => {
@@ -95,13 +95,13 @@ export function ProdukSection() {
   }, []);
 
   return (
-    <section id="koleksi" className="wrap py-20 sm:py-28">
+    <section id="koleksi" className="wrap pt-8 pb-20 sm:pt-12 sm:pb-28">
       <div className="reveal grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-end">
         <div>
           <p className="eyebrow">Proyek</p>
-          <h2 className="h-section mt-4 max-w-3xl">
+          <h1 className="h-section mt-4 max-w-3xl">
             Dari dapur sampai toko, <em className="text-accent-text">semua dibuat sesuai ruang</em>
-          </h2>
+          </h1>
         </div>
         <p className="leading-relaxed text-muted">Klik proyek untuk melihat semua fotonya, lalu tanyakan langsung lewat WhatsApp.</p>
       </div>
@@ -130,13 +130,13 @@ export function ProdukSection() {
       </div>
 
       <ul className="mt-8 grid grid-cols-1 gap-x-4 gap-y-9 min-[400px]:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4" aria-live="polite">
-        {visible.map((p) => {
+        {list.map((p, i) => {
           const cover = p.media.find((m) => m.type === 'image') ?? p.media[0];
           const second = p.media.filter((m) => m.type === 'image')[1];
           const nVideo = p.media.filter((m) => m.type === 'video').length;
           if (!cover) return null;
           return (
-            <li key={p.slug} className="group relative">
+            <li key={p.slug} hidden={i >= tampil} className="group relative">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[1.25rem] bg-surface-2">
                 <Image src={cover.thumb} alt="" fill sizes="(min-width: 1536px) 22vw, (min-width: 1024px) 30vw, (min-width: 400px) 48vw, 92vw" className="object-cover transition duration-700 group-hover:scale-105" />
                 {/* Foto kedua muncul saat hover */}
@@ -150,11 +150,11 @@ export function ProdukSection() {
               </div>
               <div className="mt-3.5 flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <h3 className="font-display text-[1.2rem] leading-snug font-medium">
+                  <h2 className="font-display text-[1.2rem] leading-snug font-medium">
                     <button type="button" onClick={() => setOpenSlug(p.slug)} className="text-left after:absolute after:inset-0 after:content-['']">
                       {p.name}
                     </button>
-                  </h3>
+                  </h2>
                   <p className="mt-1 text-sm text-muted">
                     {catLabel[p.category]}{p.note && ` · ${p.note}`}
                   </p>
@@ -169,10 +169,10 @@ export function ProdukSection() {
       </ul>
       <div className="mt-12 flex flex-col items-center gap-3 text-center">
         <p className="text-sm text-muted" aria-live="polite">
-          Menampilkan {visible.length} dari {list.length} proyek
+          Menampilkan {tampil} dari {list.length} proyek
         </p>
         <div aria-hidden="true" className="h-1 w-48 overflow-hidden rounded-full bg-surface-2">
-          <div className="h-full rounded-full bg-accent transition-all duration-500" style={{ width: `${(visible.length / Math.max(list.length, 1)) * 100}%` }} />
+          <div className="h-full rounded-full bg-accent transition-all duration-500" style={{ width: `${(tampil / Math.max(list.length, 1)) * 100}%` }} />
         </div>
         {sisa > 0 ? (
           <button

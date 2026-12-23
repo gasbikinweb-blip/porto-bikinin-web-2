@@ -18,12 +18,9 @@ export const site = {
 } as const;
 
 export const navLinks = [
-  { href: '#tentang', label: 'Tentang' },
-  { href: '#koleksi', label: 'Proyek' },
-  { href: '#produksi', label: 'Produksi' },
-  { href: '#sorotan', label: 'Sorotan' },
-  { href: '#proses', label: 'Cara pesan' },
-  { href: '#kontak', label: 'Kontak' },
+  { href: '/', label: 'Beranda' },
+  { href: '/proyek', label: 'Proyek' },
+  { href: '/kontak', label: 'Cara pesan & kontak' },
 ] as const;
 
 export type Category = 'dapur' | 'lemari' | 'kamar' | 'keluarga' | 'usaha' | 'pintu' | 'lainnya';
@@ -38,6 +35,8 @@ export const categories: { id: Category | 'semua'; label: string }[] = [
   { id: 'pintu', label: 'Pintu' },
   { id: 'lainnya', label: 'Mihrab, panel & lainnya' },
 ];
+
+export const labelKategori = Object.fromEntries(categories.map((c) => [c.id, c.label])) as Record<Category | 'semua', string>;
 
 type Isi = { slug: keyof typeof sumber; nama: string; kat: Category; teks: string; lokasi?: string; ukuran?: string; desain?: true };
 

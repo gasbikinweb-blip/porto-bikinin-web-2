@@ -2,6 +2,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faAddressBook, faBed, faCircleQuestion, faCouch, faDoorClosed, faDoorOpen, faHammer, faHouse, faImages, faKitchenSet, faListCheck, faLocationDot, faMosque, faStar, faStore, faTruck,
 } from '@fortawesome/free-solid-svg-icons';
+import Link from 'next/link';
 import { ArrowIcon, InstagramIcon, ThreadsIcon, WhatsAppIcon } from './icons';
 import { Logo } from './Logo';
 import { TepiUkir } from './TepiUkir';
@@ -10,14 +11,14 @@ import { siteConfig } from '@/lib/config';
 import { buildWhatsAppLink, generalMessage } from '@/lib/whatsapp';
 
 const menu = [
-  { href: '#beranda', label: 'Beranda', icon: faHouse },
-  { href: '#tentang', label: 'Tentang', icon: faCouch },
-  { href: '#koleksi', label: 'Proyek', icon: faImages },
-  { href: '#produksi', label: 'Produksi', icon: faHammer },
-  { href: '#sorotan', label: 'Sorotan', icon: faStar },
-  { href: '#proses', label: 'Cara pesan', icon: faListCheck },
-  { href: '#faq', label: 'Tanya jawab', icon: faCircleQuestion },
-  { href: '#kontak', label: 'Kontak', icon: faAddressBook },
+  { href: '/', label: 'Beranda', icon: faHouse },
+  { href: '/#tentang', label: 'Tentang', icon: faCouch },
+  { href: '/proyek', label: 'Proyek', icon: faImages },
+  { href: '/proyek#sorotan', label: 'Sorotan', icon: faStar },
+  { href: '/#produksi', label: 'Produksi', icon: faHammer },
+  { href: '/kontak#proses', label: 'Cara pesan', icon: faListCheck },
+  { href: '/kontak#faq', label: 'Tanya jawab', icon: faCircleQuestion },
+  { href: '/kontak', label: 'Kontak', icon: faAddressBook },
 ];
 const ikonLayanan: Record<Category, typeof faBed> = { dapur: faKitchenSet, lemari: faDoorClosed, kamar: faBed, keluarga: faCouch, usaha: faStore, pintu: faDoorOpen, lainnya: faMosque };
 
@@ -60,10 +61,10 @@ export function Footer() {
           <ul className="mt-4">
             {menu.map((m) => (
               <li key={m.href}>
-                <a href={m.href} className={link}>
+                <Link href={m.href} className={link}>
                   <FontAwesomeIcon icon={m.icon} className={ikon} />
                   <span className="min-w-0">{m.label}</span>
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -74,8 +75,9 @@ export function Footer() {
           <ul className="mt-4">
             {categories.map((c) =>
               c.id === 'semua' ? null : (
+                // <a> biasa: Link tidak memicu hashchange saat sudah di halaman Proyek
                 <li key={c.id}>
-                  <a href={`#kategori-${c.id}`} className={link}>
+                  <a href={`/proyek#kategori-${c.id}`} className={link}>
                     <FontAwesomeIcon icon={ikonLayanan[c.id]} className={ikon} />
                     <span className="min-w-0">{c.label}</span>
                   </a>
@@ -117,7 +119,7 @@ export function Footer() {
       <div className="border-t border-[#f3ebe0]/15">
         <div className="wrap flex flex-col gap-2 py-5 text-[#f3ebe0]/70 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} REF Furniture</p>
-          <a href="#beranda" className="inline-flex min-h-11 items-center gap-2 hover:text-white sm:mr-20">
+          <a href="#atas" className="inline-flex min-h-11 items-center gap-2 hover:text-white sm:mr-20">
             Kembali ke atas <ArrowIcon className="size-4 -rotate-90" />
           </a>
         </div>

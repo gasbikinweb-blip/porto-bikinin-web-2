@@ -1,6 +1,6 @@
 # REF Furniture
 
-Website demo satu halaman untuk REF Furniture, Kulon Progo. Next.js static export.
+Website demo 3 halaman (Beranda, Proyek, Cara pesan & kontak) untuk REF Furniture, Bagelen, Purworejo. Next.js static export.
 
 - `npm run dev` untuk mengedit, `npm run build` menghasilkan folder `out/`.
 - Tambah proyek: daftarkan foto di `scripts/foto.json`, jalankan `npm run foto`, lalu isi teksnya di `src/data/ref.ts`.

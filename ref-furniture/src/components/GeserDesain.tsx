@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useState, type PointerEvent } from 'react';
 import { ArrowIcon, WhatsAppIcon } from './icons';
 
@@ -32,9 +33,9 @@ export function GeserDesain({ pasangan, wa }: { pasangan: Pasangan[]; wa: string
           <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-13 items-center gap-2.5 rounded-lg bg-accent px-5 py-2 text-lg leading-tight font-bold text-accent-ink transition hover:brightness-110">
             <WhatsAppIcon className="size-6 shrink-0" /> Minta desain gratis<span className="sr-only"> (tab baru)</span>
           </a>
-          <a href="#koleksi" className="inline-flex min-h-13 items-center rounded-lg border border-foreground/30 px-5 py-2 text-lg leading-tight font-bold transition hover:border-foreground">
+          <Link href="/proyek" className="inline-flex min-h-13 items-center rounded-lg border border-foreground/30 px-5 py-2 text-lg leading-tight font-bold transition hover:border-foreground">
             Lihat proyek
-          </a>
+          </Link>
         </div>
       </div>
 
@@ -97,7 +98,7 @@ export function GeserDesain({ pasangan, wa }: { pasangan: Pasangan[]; wa: string
             </button>
           ))}
         </div>
-        <a href={`#produk-${p.slug}`} className="mt-3 inline-flex min-h-11 items-center gap-2 font-bold text-accent-text hover:underline">
+        <a href={`/proyek#produk-${p.slug}`} className="mt-3 inline-flex min-h-11 items-center gap-2 font-bold text-accent-text hover:underline">
           Buka {p.nama} <ArrowIcon className="size-4 shrink-0" />
         </a>
       </div>

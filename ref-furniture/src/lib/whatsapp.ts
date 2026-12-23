@@ -7,5 +7,5 @@ export function buildWhatsAppLink(message: string, number: string = siteConfig.w
 
 export const generalMessage = `Halo ${siteConfig.name}, saya ingin bertanya tentang kitchen set / interior custom. Boleh dibantu?`;
 
-/** Link langsung ke pop-up proyek di halaman utama */
-export const produkUrl = (slug: string) => new URL(`/#produk-${slug}`, siteConfig.url).href;
+/** Link langsung ke pop-up proyek di halaman Proyek */
+export const produkUrl = (slug: string) => new URL(`/proyek#produk-${slug}`, siteConfig.url).href;
