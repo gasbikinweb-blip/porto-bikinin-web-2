@@ -3,12 +3,19 @@
 // Form tanya via WhatsApp: pilih topik + isian opsional, pratinjau pesan ala chat WA, lalu kirim.
 import { useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCheckDouble } from '@fortawesome/free-solid-svg-icons';
+import { faCheckDouble, faLocationCrosshairs, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { ContactIcon } from './icons';
 import { siteConfig } from '@/lib/config';
 import { buildWhatsAppLink, hasWa, kontak } from '@/lib/whatsapp';
 
 export type Topic = { id: string; label: string; ask: string };
+type Titik = { lat: number; lng: number; akurasi: number };
+/** Link Google Maps ke titik pengunjung. 5 angka desimal, kira-kira ketelitian 1 meter. */
+const petaTitik = (t: Titik) =>
+  `https://www.google.com/maps?q=${t.lat.toFixed(5)},${t.lng.toFixed(5)}`;
+const jarak = (m: number) =>
+  m < 1000 ? `${Math.max(1, Math.round(m))} m` : `${(m / 1000).toFixed(1).replace('.', ',')} km`;
+
 /** Kartu pratinjau link seperti yang muncul di chat WhatsApp (foto, judul, ringkasan, domain) */
 export type LinkPreview = { image: string; title: string; description: string };
 
@@ -41,6 +48,9 @@ export function WaComposer({
   const [topic, setTopic] = useState(topics[0]?.id ?? '');
   const [a, setA] = useState('');
   const [b, setB] = useState('');
+  const [titik, setTitik] = useState<Titik | null>(null);
+  const [cari, setCari] = useState(false);
+  const [gagal, setGagal] = useState('');
   const [copied, setCopied] = useState(false);
   const [to, setTo] = useState(numbers[0]!.id);
   const target = numbers.find((n) => n.id === to) ?? numbers[0]!;
@@ -49,7 +59,33 @@ export function WaComposer({
   const lines = [`Halo ${siteConfig.name}, ${intro}${t ? ` ${t.ask}` : ''}`];
   if (a.trim()) lines.push(`${fieldKeys[0]}: ${a.trim()}`);
   if (b.trim()) lines.push(`${fieldKeys[1]}: ${b.trim()}`);
+  if (titik) lines.push(`Titik lokasi saya: ${petaTitik(titik)}`);
   const msg = link ? [...lines, '', link].join('\n') : lines.join('\n');
+
+  // Lokasi hanya dibaca saat tombol ditekan dan hanya masuk ke pesan; tidak dikirim ke layanan lain.
+  const ambilLokasi = () => {
+    setGagal('');
+    if (!('geolocation' in navigator)) {
+      setGagal('Browser ini belum mendukung lokasi. Tulis kotanya saja di kolom atas.');
+      return;
+    }
+    setCari(true);
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        setTitik({ lat: coords.latitude, lng: coords.longitude, akurasi: coords.accuracy });
+        setCari(false);
+      },
+      (e) => {
+        setCari(false);
+        setGagal(
+          e.code === e.PERMISSION_DENIED
+            ? 'Izin lokasi belum diberikan. Aktifkan lewat ikon di sebelah alamat website, atau tulis kotanya saja.'
+            : 'Lokasi belum ditemukan. Nyalakan GPS lalu coba lagi, atau tulis kotanya saja.',
+        );
+      },
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 },
+    );
+  };
 
   const copy = async () => {
     try {
@@ -99,6 +135,52 @@ export function WaComposer({
               className={field}
             />
           </label>
+        </div>
+
+        {/* Titik lokasi pengunjung untuk alamat kirim */}
+        <div className="mt-3" aria-live="polite">
+          {titik ? (
+            <div className="flex items-center gap-3 rounded-xl border border-accent bg-surface py-2 pr-2 pl-4">
+              <FontAwesomeIcon
+                icon={faLocationCrosshairs}
+                className="size-4 shrink-0 text-accent-text max-[239px]:hidden"
+              />
+              <p className="min-w-0 flex-1 text-[0.9rem] leading-snug">
+                <span className="block font-semibold">Lokasi Anda ikut di pesan</span>
+                <a
+                  href={petaTitik(titik)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-8 items-center text-muted underline underline-offset-4"
+                >
+                  Cek di peta (meleset ±{jarak(titik.akurasi)})
+                  <span className="sr-only"> (tab baru)</span>
+                </a>
+              </p>
+              <button
+                type="button"
+                onClick={() => setTitik(null)}
+                className="grid size-11 shrink-0 place-items-center rounded-full transition hover:bg-surface-2"
+              >
+                <FontAwesomeIcon icon={faXmark} className="size-4" />
+                <span className="sr-only">Hapus lokasi dari pesan</span>
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={ambilLokasi}
+              disabled={cari}
+              className="flex min-h-12 w-full items-center justify-center gap-2.5 rounded-xl border border-dashed border-foreground/40 bg-surface px-4 py-2 text-[0.92rem] font-medium transition hover:border-foreground disabled:cursor-wait"
+            >
+              <FontAwesomeIcon
+                icon={faLocationCrosshairs}
+                className={`size-4 shrink-0 text-accent-text ${cari ? 'motion-safe:animate-pulse' : ''}`}
+              />
+              {cari ? 'Mencari lokasi Anda...' : 'Gunakan lokasi saya sekarang'}
+            </button>
+          )}
+          {gagal && <p className="mt-2 text-[0.88rem] leading-relaxed">{gagal}</p>}
         </div>
 
         {numbers.length > 1 && (

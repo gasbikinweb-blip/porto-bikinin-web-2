@@ -4,7 +4,7 @@
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 /*
- * Palet Mebel Jepara Indah: biru abu-abu dinding workshop, hijau daun dari logo, dan kuning gubal kayu suar.
+ * Palet Mebel Jepara Indah: biru abu-abu dinding workshop, hijau daun, dan kuning gubal kayu suar.
  */
 :root {
   color-scheme: light;

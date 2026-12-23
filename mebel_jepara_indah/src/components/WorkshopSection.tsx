@@ -80,7 +80,7 @@ export function WorkshopSection() {
                 </span>
                 <span className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#eef2f3] px-5 text-base font-semibold text-[#14212b] transition group-hover:bg-white">
                   <FontAwesomeIcon icon={faPlay} className="size-3.5" />{' '}
-                  {f.type === 'video' ? 'Putar & lihat detail' : 'Lihat detail'}
+                  {f.type === 'video' ? 'Putar dengan suara' : 'Lihat detail'}
                 </span>
               </span>
             </button>

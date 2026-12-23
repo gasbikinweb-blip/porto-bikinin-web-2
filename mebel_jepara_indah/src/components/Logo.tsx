@@ -1,20 +1,28 @@
-// Logo MJI (public/logo.svg, dibuat scripts/aset/logo.py) di atas lingkaran putih supaya terbaca di latar apa pun.
+// Logo dari pemilik, dipotong scripts/aset/logo.py. Kotaknya sewarna dengan latar logo supaya emasnya terbaca di latar apa pun.
 export function Logo({ full = false }: { full?: boolean }) {
-  return (
-    <span
-      className={`flex items-center ${full ? 'gap-4 max-[319px]:flex-col max-[319px]:items-start' : 'gap-2.5'}`}
-    >
-      {/* eslint-disable-next-line @next/next/no-img-element -- SVG kecil, tidak perlu dioptimalkan */}
+  if (full)
+    return (
+      // eslint-disable-next-line @next/next/no-img-element -- sudah WebP kecil
       <img
-        src="/logo.svg"
-        alt=""
-        width={1350}
-        height={1350}
-        className={`shrink-0 rounded-full bg-white ${full ? 'size-20 p-1.5 lg:max-xl:size-14' : 'size-11 p-0.5'}`}
+        src="/logo.webp"
+        alt="Logo Mebel Jepara Indah Furniture"
+        width={968}
+        height={768}
+        loading="lazy"
+        className="h-auto w-full max-w-60 rounded-xl bg-[#f8eee1]"
       />
-      <span
-        className={`font-display leading-[1.05] ${full ? 'text-[clamp(1.15rem,9vw,1.7rem)] lg:text-[1.1rem] xl:text-[1.25rem] min-[1400px]:text-[1.6rem]' : 'text-[1.12rem] max-[299px]:sr-only'}`}
-      >
+    );
+  return (
+    <span className="flex items-center gap-2.5">
+      {/* eslint-disable-next-line @next/next/no-img-element -- sudah WebP kecil */}
+      <img
+        src="/logo-mji.webp"
+        alt=""
+        width={292}
+        height={200}
+        className="h-11 w-auto shrink-0 rounded-md bg-[#f8eee1]"
+      />
+      <span className="font-display text-[1.12rem] leading-[1.05] max-[329px]:sr-only">
         <span className="block whitespace-nowrap">Mebel Jepara</span>
         <span className="block">Indah</span>
       </span>

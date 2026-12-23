@@ -10,7 +10,9 @@ def font(size, bold=False): return ImageFont.truetype('C:/Windows/Fonts/' + ('se
 def kartu(cover, judul, sub, dst):
     im = Image.new('RGB', (1200, 630), (24, 36, 46))
     im.paste(ImageOps.fit(Image.open(cover).convert('RGB'), (560, 630), centering=(0.5, 0.5)), (640, 0))
-    lg = Image.open(os.path.join(ROOT, 'public', 'logo.png')).convert('RGBA').resize((150, 150), Image.LANCZOS); im.paste(lg, (62, 56), lg)
+    lg = Image.open(os.path.join(ROOT, 'public', 'logo.webp')).convert('RGB').resize((252, 200), Image.LANCZOS)
+    m = Image.new('L', (504, 400), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, 503, 399), 28, fill=255)
+    im.paste(lg, (62, 48), m.resize((252, 200), Image.LANCZOS))
     d = ImageDraw.Draw(im)
     size = 60
     while True:  # kecilkan huruf sampai muat 3 baris

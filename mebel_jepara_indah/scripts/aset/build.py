@@ -1,9 +1,10 @@
 # Olah aset Instagram @mebel_jepara_indah ("assets mebel_jepara_indah", tidak di-commit) menjadi file web:
-#   koleksi : foto -> public/koleksi/<slug>/NN.webp (1080, q70) + NN-thumb.webp (480, q66); video -> NN.mp4 (480px, maks 12 dtk; tanpa suara, musiknya milik orang lain)
+#   koleksi : foto -> public/koleksi/<slug>/NN.webp (1080, q70) + NN-thumb.webp (480, q66); video -> NN.mp4 (maks 540px, maks 12 dtk, dengan suara aslinya)
 #   proses : public/proses/<slug>/NN.(webp|mp4), banding: public/banding/<slug>-(a|b).webp
 # Nomor foto = nama file di folder postingan. Foto pertama tiap model = sampul.
 # Lalu menulis src/data/media.generated.ts. Jalankan: npm run assets (semua diolah ulang),
 # atau python scripts/aset/build.py --baru (hanya yang belum ada; dipakai saat menambah model)
+# atau python scripts/aset/build.py --video (olah ulang videonya saja)
 import json, os, re, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageOps
@@ -141,7 +142,7 @@ def potong(src):
 def video(src, dst):
     dur, ss = potong(src); ss = str(ss)
     vf = POTONG.get(next((k for k, v in dirs.items() if src.startswith(v + os.sep)), ''), '') + "scale='min(540,iw)':-2"
-    ff('-ss', ss, '-i', src, '-t', str(PANJANG.get(kode(src), 12)), '-an', '-vf', vf, '-c:v', 'libx264', '-crf', '32', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', dst + '.mp4')
+    ff('-ss', ss, '-i', src, '-t', str(PANJANG.get(kode(src), 12)), '-vf', vf, '-c:a', 'aac', '-b:a', '80k', '-ac', '2', '-ar', '44100', '-c:v', 'libx264', '-crf', '32', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', dst + '.mp4')
     for t in (max(0, min(dur, 12) * .7), 0):
         ff('-ss', str(t), '-i', dst + '.mp4', '-frames:v', '1', dst + '.png')
         if os.path.exists(dst + '.png'): break
@@ -158,7 +159,8 @@ def photo(src, dst):
     im.thumbnail((480, 640)); im.save(dst + '-thumb.webp', quality=66, method=6)
 
 BARU = '--baru' in sys.argv
-for d in () if BARU else ('koleksi', 'proses', 'banding'): shutil.rmtree(os.path.join(PUB, d), ignore_errors=True)
+VIDEO = '--video' in sys.argv
+for d in () if BARU or VIDEO else ('koleksi', 'proses', 'banding'): shutil.rmtree(os.path.join(PUB, d), ignore_errors=True)
 dirs = {d[11:]: os.path.join(SRC, d) for d in os.listdir(SRC) if d.startswith('20')}
 NAMA = {'kabinet gantung': 'KABINET', 'tempat tidur_bed': 'BED', 'pengerjaan': 'KERJA', 'shiping': 'KIRIM', 'real pic of MJI': 'REAL', 'kursi_chair': 'KURSI', 'meja_table': 'MEJA'}
 dirs |= {NAMA[d[8:].rsplit('_', 1)[0]]: os.path.join(SRC, d) for d in os.listdir(SRC) if d.startswith('sorotan_')}
@@ -180,7 +182,7 @@ def olah(jenis, slug, spec, poster):
             k = f'{len(items) + 1:02d}'; dst = os.path.join(out, k); url = f'/{jenis}/{slug}/{k}'
             if x[0] == 'v':
                 src = file(code, x[1:], '.mp4') if x[1:] else video_pertama(code); jobs.append((video, src, dst))
-                items.append({'type': 'video', 'src': url + '.mp4', poster: url + '.webp'})
+                items.append({'type': 'video', 'src': url + '.mp4', poster: url + '.webp', 'audio': True})
             else:
                 jobs.append((photo, file(code, x, '.jpg'), dst))
                 items.append({'type': 'image', 'src': url + '.webp', poster: url + '-thumb.webp'})
@@ -192,9 +194,10 @@ proses = {slug: olah('proses', slug, spec, 'poster')[0] for slug, spec in PROSES
 os.makedirs(os.path.join(PUB, 'banding'), exist_ok=True)
 for slug, pasang in BANDING.items():
     for k, (code, n, c) in zip('ab', pasang):
-        if BARU and os.path.exists(os.path.join(PUB, 'banding', f'{slug}-{k}.webp')): continue
+        if (BARU or VIDEO) and os.path.exists(os.path.join(PUB, 'banding', f'{slug}-{k}.webp')): continue
         ImageOps.fit(buka(file(code, n, '.jpg')), (960, 960), Image.LANCZOS, centering=c).save(os.path.join(PUB, 'banding', f'{slug}-{k}.webp'), quality=74, method=6)
 if BARU: jobs = [j for j in jobs if not os.path.exists(j[2] + '.webp')]
+if VIDEO: jobs = [j for j in jobs if j[0] is video]
 with ThreadPoolExecutor(max_workers=4) as ex: list(ex.map(lambda j: j[0](*j[1:]), jobs))
 open(os.path.join(ROOT, 'src', 'data', 'media.generated.ts'), 'w', encoding='utf8').write(
     '// DIBUAT OTOMATIS oleh scripts/aset/build.py dari aset Instagram @mebel_jepara_indah. Jangan diedit manual.\n\n'

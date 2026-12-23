@@ -35,7 +35,7 @@ python scripts/aset/og-koleksi.py     # gambar saat link dibagikan
 python scripts/aset/logo.py           # logo dan ikon
 ```
 
-`public/logo.svg` digambar ulang dari video Instagram. Ganti bila pemilik punya file aslinya.
+Logo asli dari pemilik ada di `scripts/aset/logo-asli.webp`. Video memakai suara aslinya; olah ulang videonya saja dengan `python scripts/aset/build.py --video`.
 
 ## Deploy (Vercel)
 
