@@ -31,7 +31,7 @@ export function StoryModal({
     src: it.src,
     thumb: it.poster,
     video: it.type === 'video',
-    badge: it.type === 'video' ? 'Video' : undefined,
+    badge: it.type === 'video' ? (it.audio ? 'Video bersuara' : 'Video') : undefined,
     alt: `${story?.name} – ${it.type === 'video' ? 'video' : 'foto'} ${i + 1}`,
   }));
   const nVideo = images.filter((m) => m.video).length;

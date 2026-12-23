@@ -48,7 +48,7 @@ function ProdukModal({ p, onClose }: { p: ProductFull | null; onClose: () => voi
     src: m.src,
     thumb: m.thumb,
     video: m.type === 'video',
-    badge: m.type === 'video' ? 'Video' : undefined,
+    badge: m.type === 'video' ? (m.audio ? 'Video bersuara' : 'Video') : undefined,
     alt: `${p?.name} – ${m.type === 'video' ? 'video' : 'foto'} ${i + 1}`,
   }));
   return (

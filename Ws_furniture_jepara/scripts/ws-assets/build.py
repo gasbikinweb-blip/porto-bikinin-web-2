@@ -1,5 +1,5 @@
 # Olah aset Instagram @wsfurniture_jepara ("assets Ws_furniture_jepara", tidak di-commit) menjadi file web:
-#   koleksi : foto -> public/koleksi/<slug>/NN.webp (1080, q70) + NN-thumb.webp (480, q66); video -> NN.mp4 (480px, maks 12 dtk, tanpa suara)
+#   koleksi : foto -> public/koleksi/<slug>/NN.webp (1080, q70) + NN-thumb.webp (480, q66); video -> NN.mp4 (480px, maks 12 dtk; suara ikut bila aslinya bersuara)
 #   proses : public/proses/<slug>/NN.(webp|mp4), banding: public/banding/<slug>-(a|b).webp
 # Nomor foto = nama file di folder postingan. Foto pertama tiap model = sampul.
 # Lalu menulis src/data/media.generated.ts. Jalankan: npm run assets
@@ -105,11 +105,21 @@ BANDING = {
 
 def ff(*a): subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-threads', '2', *a], check=False)
 def probe(src, *a): return subprocess.run(['ffprobe', '-v', 'error', *a, '-of', 'csv=p=0', src], capture_output=True, text=True).stdout.strip()
-def video(src, dst):
+def potong(src):
     dur = float(probe(src, '-show_entries', 'format=duration') or 0)
-    ss = str(max(0, min(dur - 12, 5)))  # lewati pembuka supaya hasil jadinya terlihat
+    return dur, max(0, min(dur - 12, 5))  # lewati pembuka supaya hasil jadinya terlihat
+def bersuara(src):  # ada jalur suara dan bukan senyap di bagian yang dipakai
+    _, ss = potong(src)
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostdin', '-ss', str(ss), '-t', '12', '-i', src, '-vn', '-af', 'volumedetect', '-f', 'null', '-'], capture_output=True, text=True, encoding='utf8', errors='ignore').stderr
+    m = re.search(r'max_volume: (-?[\d.]+)', r)
+    return bool(m and float(m.group(1)) > -60)
+def opsi_suara(src):
+    dur, ss = potong(src); p = min(dur - ss, 12)
+    return ['-af', f'afade=t=in:d=0.2,afade=t=out:st={max(0, p - .6):.2f}:d=0.6', '-c:a', 'aac', '-b:a', '80k', '-ar', '44100'] if bersuara(src) else ['-an']
+def video(src, dst):
+    dur, ss = potong(src); ss = str(ss)
     vf = "scale='min(480,iw)':-2"
-    ff('-ss', ss, '-i', src, '-t', '12', '-an', '-vf', vf, '-c:v', 'libx264', '-crf', '32', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', dst + '.mp4')
+    ff('-ss', ss, '-i', src, '-t', '12', *opsi_suara(src), '-vf', vf, '-c:v', 'libx264', '-crf', '32', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', dst + '.mp4')
     for t in (max(0, min(dur, 12) * .7), 0):
         ff('-ss', str(t), '-i', dst + '.mp4', '-frames:v', '1', dst + '.png')
         if os.path.exists(dst + '.png'): break
@@ -138,7 +148,7 @@ def olah(jenis, slug, spec, poster):
             k = f'{len(items) + 1:02d}'; dst = os.path.join(out, k); url = f'/{jenis}/{slug}/{k}'
             if x[0] == 'v':
                 src = file(code, x[1:], '.mp4') if x[1:] else video_pertama(code); jobs.append((video, src, dst))
-                items.append({'type': 'video', 'src': url + '.mp4', poster: url + '.webp'})
+                items.append({'type': 'video', 'src': url + '.mp4', poster: url + '.webp', **({'audio': True} if bersuara(src) else {})})
             else:
                 jobs.append((photo, file(code, x, '.jpg'), dst))
                 items.append({'type': 'image', 'src': url + '.webp', poster: url + '-thumb.webp'})
@@ -153,7 +163,7 @@ for slug, pasang in BANDING.items():
         ImageOps.fit(buka(file(code, n, '.jpg')), (960, 960), Image.LANCZOS, centering=c).save(os.path.join(PUB, 'banding', f'{slug}-{k}.webp'), quality=74, method=6)
 with ThreadPoolExecutor(max_workers=4) as ex: list(ex.map(lambda j: j[0](*j[1:]), jobs))
 open(os.path.join(ROOT, 'src', 'data', 'media.generated.ts'), 'w', encoding='utf8').write(
-    '// DIBUAT OTOMATIS oleh scripts/mjl-assets/build.py dari aset Instagram @wsfurniture_jepara. Jangan diedit manual.\n\n'
+    '// DIBUAT OTOMATIS oleh scripts/ws-assets/build.py dari aset Instagram @wsfurniture_jepara. Jangan diedit manual.\n\n'
     'export type Media = { type: "image" | "video"; src: string; thumb: string; audio?: boolean };\n'
     'export type HighlightItem = { type: "image" | "video"; src: string; poster: string; audio?: boolean };\n\n'
     f'export const koleksiMedia: Record<string, {{ date: string; link: string; media: Media[] }}> = {json.dumps(koleksi, indent=2)};\n\n'

@@ -7,6 +7,17 @@ import { faPlay } from '@fortawesome/free-solid-svg-icons';
 import Image from 'next/image';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
+// Putar dengan suara. Bila browser menolak (halaman dibuka lewat link, belum ada sentuhan), putar tanpa suara dulu;
+// pengunjung bisa menyalakannya dari tombol speaker di video.
+function putar(v: HTMLVideoElement | null) {
+  if (!v) return;
+  v.play().catch((e: DOMException) => {
+    if (e.name !== 'NotAllowedError') return;
+    v.muted = true;
+    v.play().catch(() => {});
+  });
+}
+
 export type ModalImage = {
   src: string;
   thumb: string;
@@ -101,9 +112,8 @@ export function DetailModal({
                     key={img.src}
                     src={img.src}
                     poster={img.thumb}
+                    ref={putar}
                     controls
-                    autoPlay
-                    muted
                     playsInline
                     aria-label={img.alt}
                     className="fade-swap absolute inset-0 size-full bg-black object-contain"
@@ -118,12 +128,16 @@ export function DetailModal({
                     className={`fade-swap ${portrait ? 'object-contain' : 'object-cover'}`}
                   />
                 )}
-                <span className="absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1 text-xs text-white backdrop-blur">
+                <span
+                  className={`absolute left-3 rounded-full bg-black/55 px-3 py-1 text-xs text-white backdrop-blur ${img.video ? 'top-3' : 'bottom-3'}`}
+                >
                   {img.badge ? `${img.badge} · ` : ''}
                   {idx + 1}/{n}
                 </span>
                 {n > 1 && (
-                  <div className="absolute right-3 bottom-3 flex gap-2">
+                  <div
+                    className={`absolute right-3 flex gap-2 ${img.video ? 'bottom-20' : 'bottom-3'}`}
+                  >
                     {[-1, 1].map((s) => (
                       <button
                         key={s}
