@@ -10,10 +10,13 @@ import { buildWhatsAppLink } from '@/lib/whatsapp';
 
 type Paket = 'bokeh' | 'murah' | 'tanpa';
 const tambahan = items.filter((i) => !i.kamera);
-const dua = (n: number) => String(n).padStart(2, '0');
-const isoHari = (d: Date) => `${d.getFullYear()}-${dua(d.getMonth() + 1)}-${dua(d.getDate())}`;
+// Semua waktu dihitung dalam WIB, juga kalau HP penyewa memakai zona waktu lain
+const JAM = 3_600_000;
+const isoWib = (d: Date) => new Date(d.getTime() + 7 * JAM).toISOString();
+const isoHari = (d: Date) => isoWib(d).slice(0, 10);
 const waktuTeks = (d: Date) =>
-  `${d.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}, ${dua(d.getHours())}.${dua(d.getMinutes())}`;
+  `${d.toLocaleDateString('id-ID', { timeZone: 'Asia/Jakarta', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}, ${isoWib(d).slice(11, 16).replace(':', '.')}`;
+const bulat = (hari: string) => /^\d{1,2}$/.test(hari) && Number(hari) >= 2 && Number(hari) <= 30;
 const diam = () => () => {};
 
 /** Pilihan awal dari link, contoh /booking?unit=murah-700d&durasi=12 */
@@ -51,9 +54,10 @@ function periksa(v: Isian, kamera?: Item, ambil?: Date | null): Galat {
   if (v.paket !== 'tanpa' && !kamera) g.unit = 'Pilih kameranya dulu.';
   if (v.paket === 'tanpa' && !v.alat.length) g.unit = 'Pilih minimal satu lensa atau tripod.';
   if (!v.tanggal) g.tanggal = 'Isi tanggal ambil.';
+  else if (!/^\d{4}-/.test(v.tanggal) || v.tanggal > isoHari(new Date(Date.now() + 366 * 24 * JAM))) g.tanggal = 'Cek lagi tahunnya, maksimal setahun ke depan.';
   if (!v.jam) g.jam = 'Isi jam ambil.';
   if (ambil && ambil.getTime() < Date.now()) g[v.tanggal < isoHari(new Date()) ? 'tanggal' : 'jam'] = 'Waktu ini sudah lewat.';
-  if (v.durasi === 'hari' && !(Number(v.hari) >= 2 && Number(v.hari) <= 30)) g.hari = 'Isi 2 sampai 30 hari.';
+  if (v.durasi === 'hari' && !bulat(v.hari)) g.hari = 'Isi angka bulat, 2 sampai 30 hari.';
   if (!v.nama.trim()) g.nama = 'Isi nama penyewa.';
   if (!v.id2) g.id2 = 'Pilih identitas kedua.';
   else if (v.id2 === v.id1) g.id2 = 'Pilih yang berbeda dari identitas pertama.';
@@ -66,7 +70,7 @@ function Form({ mulai, hariIni }: { mulai: Isian; hariIni: string }) {
   const [link, setLink] = useState('');
   const ubah = (x: Partial<Isian>) => {
     setV((l) => ({ ...l, ...x }));
-    setGalat((l) => Object.fromEntries(Object.entries(l).filter(([k]) => !(k in x) && !(k === 'unit' && ('alat' in x || 'paket' in x)))));
+    setGalat((l) => Object.fromEntries(Object.entries(l).filter(([k]) => !(k in x) && !(k === 'unit' && ('alat' in x || 'paket' in x)) && !(k === 'id2' && 'id1' in x))));
     setLink('');
   };
 
@@ -76,9 +80,11 @@ function Form({ mulai, hariIni }: { mulai: Isian; hariIni: string }) {
   const harian = v.durasi === 'hari';
   const d = durasiJam.findIndex((x) => String(x) === v.durasi);
   const total = harian ? null : barang.reduce((t, i) => t + (i.harga[d] ?? 0), 0);
-  const durasiTeks = harian ? `${v.hari || '...'} hari` : `${v.durasi} jam`;
-  const ambil = v.tanggal && v.jam ? new Date(`${v.tanggal}T${v.jam}`) : null;
-  const kembali = ambil && new Date(ambil.getTime() + (harian ? Number(v.hari) * 24 : Number(v.durasi)) * 3_600_000);
+  const durasiTeks = harian ? `${bulat(v.hari) ? Number(v.hari) : '...'} hari` : `${v.durasi} jam`;
+  const ambil = /^\d{4}-/.test(v.tanggal) && v.jam ? new Date(`${v.tanggal}T${v.jam}+07:00`) : null;
+  const kembali = ambil && (!harian || bulat(v.hari)) ? new Date(ambil.getTime() + (harian ? Number(v.hari) * 24 : Number(v.durasi)) * JAM) : null;
+  // Dudukan lensa Canon tidak cocok dengan body Fujifilm
+  const lensaBeda = kamera?.kamera === 'xa10' && alat.some((i) => i.grup === 'lensa');
 
   const gantiPaket = (paket: Paket) => {
     // Pertahankan kamera yang sama saat pindah paket, bila tersedia
@@ -162,6 +168,7 @@ function Form({ mulai, hariIni }: { mulai: Isian; hariIni: string }) {
               </label>
             ))}
           </div>
+          {lensaBeda && <p role="status" className="mt-3 font-semibold text-accent-text">Lensa sewaan ini untuk body Canon, tidak bisa dipasang di Fujifilm X-A10. Biarkan saja kalau memang untuk kamera Canon lain.</p>}
           <Pesan id="g-unit" isi={galat.unit} />
         </Bagian>
 
@@ -181,7 +188,7 @@ function Form({ mulai, hariIni }: { mulai: Isian; hariIni: string }) {
               </Kolom>
             )}
             <Kolom nama="tanggal" label="Tanggal ambil" galat={galat.tanggal}>
-              <input id="f-tanggal" data-isian="tanggal" type="date" min={hariIni || undefined} value={v.tanggal} onChange={(e) => ubah({ tanggal: e.target.value })} aria-invalid={!!galat.tanggal} aria-describedby="g-tanggal" className="isian" />
+              <input id="f-tanggal" data-isian="tanggal" type="date" min={hariIni || undefined} max={hariIni ? `${Number(hariIni.slice(0, 4)) + 1}${hariIni.slice(4)}` : undefined} value={v.tanggal} onChange={(e) => ubah({ tanggal: e.target.value })} aria-invalid={!!galat.tanggal} aria-describedby="g-tanggal" className="isian" />
             </Kolom>
             <Kolom nama="jam" label="Jam ambil" galat={galat.jam}>
               <input id="f-jam" data-isian="jam" type="time" value={v.jam} onChange={(e) => ubah({ jam: e.target.value })} aria-invalid={!!galat.jam} aria-describedby="g-jam" className="isian" />
@@ -228,7 +235,7 @@ function Form({ mulai, hariIni }: { mulai: Isian; hariIni: string }) {
             ))}
           </ul>
           <dl className="mt-5 grid gap-3 border-t border-dashed border-foreground/40 pt-5">
-            {[['Durasi', durasiTeks], ['Ambil', ambil ? waktuTeks(ambil) : 'Belum diisi'], ['Kembali', kembali && !Number.isNaN(kembali.getTime()) ? waktuTeks(kembali) : 'Mengikuti jam ambil']].map(([a, b]) => (
+            {[['Durasi', durasiTeks], ['Ambil', ambil ? waktuTeks(ambil) : 'Belum diisi'], ['Kembali', kembali ? waktuTeks(kembali) : 'Mengikuti jam ambil']].map(([a, b]) => (
               <div key={a} className="flex justify-between gap-4 leading-snug">
                 <dt className="text-muted">{a}</dt>
                 <dd className="text-right">{b}</dd>
@@ -237,7 +244,7 @@ function Form({ mulai, hariIni }: { mulai: Isian; hariIni: string }) {
           </dl>
           <p className="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 border-t border-dashed border-foreground/40 pt-5">
             <span className="text-lg">Total</span>
-            <strong className="font-display text-[1.75rem] font-normal tabular-nums">{total === null ? 'Dari admin' : rupiah(total)}</strong>
+            <strong key={total} className="berubah font-display text-[1.75rem] font-normal tabular-nums">{total === null ? 'Dari admin' : rupiah(total)}</strong>
           </p>
         </div>
         <button type="submit" className="tombol tombol-utama mt-6 w-full text-lg"><WhatsAppIcon className="size-6 shrink-0" />Kirim ke WhatsApp</button>

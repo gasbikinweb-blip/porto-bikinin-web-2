@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { FormBooking } from '@/components/FormBooking';
 import { JsonLd } from '@/components/JsonLd';
 import { WhatsAppIcon } from '@/components/icons';
@@ -32,15 +33,15 @@ export default function HalamanBooking() {
         <div className="wrap grid gap-12 py-16 sm:py-24 lebar:grid-cols-2 lebar:gap-16">
           <div>
             <h2 className="h-section">Syarat sewa</h2>
-            <ol className="mt-7 grid gap-6">
+            <ol className="adegan mt-7 grid gap-6">
               {syarat.map((s, n) => (
-                <li key={s} className="flex gap-4 text-lg leading-relaxed">
+                <li key={s} style={{ '--i': n * 2 } as CSSProperties} className="a-naik flex gap-4 text-lg leading-relaxed">
                   <span aria-hidden="true" className="spidol w-7 shrink-0 !text-[2.4rem] text-accent-text">{n + 1}</span>{s}
                 </li>
               ))}
             </ol>
           </div>
-          <div className="flex flex-col">
+          <div className="reveal flex flex-col">
             <h2 className="h-section">Tempat ambil kamera</h2>
             <p className="mt-4 text-lg leading-relaxed text-muted">{siteConfig.alamat}.</p>
             <iframe src={siteConfig.mapsEmbed} title="Peta lokasi Nobon Cell Rental Kamera" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen className="mt-5 min-h-80 w-full flex-1 rounded-xl border border-line bg-surface-2" />
@@ -54,7 +55,7 @@ export default function HalamanBooking() {
           <h2 className="h-section">Yang sering ditanyakan</h2>
           <a href={buildWhatsAppLink(generalMessage)} target="_blank" rel="noopener noreferrer" className="tombol tombol-garis mt-6"><WhatsAppIcon className="size-5" />Tanya admin<span className="sr-only"> di WhatsApp (tab baru)</span></a>
         </div>
-        <div className="divide-y divide-line border-y border-line">
+        <div className="reveal divide-y divide-line border-y border-line">
           {faq.map((f) => (
             <details key={f.t}>
               <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-5 py-3 text-lg font-bold">
