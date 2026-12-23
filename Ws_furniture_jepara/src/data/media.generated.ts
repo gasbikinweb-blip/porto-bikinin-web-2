@@ -1710,6 +1710,348 @@ export const koleksiMedia: Record<string, { date: string; link: string; media: M
       },
     ],
   },
+  'lounger-lengkung': {
+    date: '2026-08-26',
+    link: 'https://www.instagram.com/p/DcgKKfyoK4V/',
+    media: [
+      {
+        type: 'image',
+        src: '/koleksi/lounger-lengkung/01.webp',
+        thumb: '/koleksi/lounger-lengkung/01-thumb.webp',
+      },
+      {
+        type: 'image',
+        src: '/koleksi/lounger-lengkung/02.webp',
+        thumb: '/koleksi/lounger-lengkung/02-thumb.webp',
+      },
+      {
+        type: 'image',
+        src: '/koleksi/lounger-lengkung/03.webp',
+        thumb: '/koleksi/lounger-lengkung/03-thumb.webp',
+      },
+    ],
+  },
+  'sofa-set-meja': {
+    date: '2026-04-05',
+    link: 'https://www.instagram.com/p/DWv97MbkVo5/',
+    media: [
+      {
+        type: 'image',
+        src: '/koleksi/sofa-set-meja/01.webp',
+        thumb: '/koleksi/sofa-set-meja/01-thumb.webp',
+      },
+    ],
+  },
+  'meja-marmer-kerucut': {
+    date: '',
+    link: 'https://www.instagram.com/stories/highlights/18119034694775404/',
+    media: [
+      {
+        type: 'image',
+        src: '/koleksi/meja-marmer-kerucut/01.webp',
+        thumb: '/koleksi/meja-marmer-kerucut/01-thumb.webp',
+      },
+      {
+        type: 'image',
+        src: '/koleksi/meja-marmer-kerucut/02.webp',
+        thumb: '/koleksi/meja-marmer-kerucut/02-thumb.webp',
+      },
+      {
+        type: 'image',
+        src: '/koleksi/meja-marmer-kerucut/03.webp',
+        thumb: '/koleksi/meja-marmer-kerucut/03-thumb.webp',
+      },
+      {
+        type: 'image',
+        src: '/koleksi/meja-marmer-kerucut/04.webp',
+        thumb: '/koleksi/meja-marmer-kerucut/04-thumb.webp',
+      },
+    ],
+  },
+  'dipan-sandaran-rak': {
+    date: '2026-04-30',
+    link: 'https://www.instagram.com/p/DXwkCH5R8DW/',
+    media: [
+      {
+        type: 'video',
+        src: '/koleksi/dipan-sandaran-rak/01.mp4',
+        thumb: '/koleksi/dipan-sandaran-rak/01.webp',
+        audio: true,
+      },
+    ],
+  },
+  'kabinet-170': {
+    date: '2026-05-05',
+    link: 'https://www.instagram.com/p/DX9X85jx9jQ/',
+    media: [
+      {
+        type: 'video',
+        src: '/koleksi/kabinet-170/01.mp4',
+        thumb: '/koleksi/kabinet-170/01.webp',
+        audio: true,
+      },
+    ],
+  },
+  'lounger-roda': {
+    date: '2026-08-22',
+    link: 'https://www.instagram.com/p/DcUodwKD-0P/',
+    media: [
+      {
+        type: 'image',
+        src: '/koleksi/lounger-roda/01.webp',
+        thumb: '/koleksi/lounger-roda/01-thumb.webp',
+      },
+      {
+        type: 'image',
+        src: '/koleksi/lounger-roda/02.webp',
+        thumb: '/koleksi/lounger-roda/02-thumb.webp',
+      },
+    ],
+  },
+  'set-meja-kisi-2-kursi': {
+    date: '',
+    link: 'https://www.instagram.com/stories/highlights/18072248231577822/',
+    media: [
+      {
+        type: 'image',
+        src: '/koleksi/set-meja-kisi-2-kursi/01.webp',
+        thumb: '/koleksi/set-meja-kisi-2-kursi/01-thumb.webp',
+      },
+    ],
+  },
+  'sofabed-lengkung': {
+    date: '2026-04-07',
+    link: 'https://www.instagram.com/p/DW1JruFETLu/',
+    media: [
+      {
+        type: 'image',
+        src: '/koleksi/sofabed-lengkung/01.webp',
+        thumb: '/koleksi/sofabed-lengkung/01-thumb.webp',
+      },
+    ],
+  },
+  'lemari-sepatu-100': {
+    date: '2026-05-18',
+    link: 'https://www.instagram.com/p/DYdUYqBzj7V/',
+    media: [
+      {
+        type: 'video',
+        src: '/koleksi/lemari-sepatu-100/01.mp4',
+        thumb: '/koleksi/lemari-sepatu-100/01.webp',
+        audio: true,
+      },
+    ],
+  },
+  'meja-makan-180': {
+    date: '2026-07-21',
+    link: 'https://www.instagram.com/p/DbDj_WvpacQ/',
+    media: [
+      {
+        type: 'video',
+        src: '/koleksi/meja-makan-180/01.mp4',
+        thumb: '/koleksi/meja-makan-180/01.webp',
+        audio: true,
+      },
+    ],
+  },
+  'kursi-bar-rotan': {
+    date: '',
+    link: 'https://www.instagram.com/stories/highlights/17909957544057582/',
+    media: [
+      {
+        type: 'image',
+        src: '/koleksi/kursi-bar-rotan/01.webp',
+        thumb: '/koleksi/kursi-bar-rotan/01-thumb.webp',
+      },
+      {
+        type: 'image',
+        src: '/koleksi/kursi-bar-rotan/02.webp',
+        thumb: '/koleksi/kursi-bar-rotan/02-thumb.webp',
+      },
+    ],
+  },
+  'kursi-tunggal-busa': {
+    date: '2026-09-27',
+    link: 'https://www.instagram.com/p/DdynBNAJCgx/',
+    media: [
+      {
+        type: 'image',
+        src: '/koleksi/kursi-tunggal-busa/01.webp',
+        thumb: '/koleksi/kursi-tunggal-busa/01-thumb.webp',
+      },
+    ],
+  },
+  'meja-kopi-kisi': {
+    date: '2026-10-27',
+    link: 'https://www.instagram.com/p/De_1t3-J4LC/',
+    media: [
+      {
+        type: 'video',
+        src: '/koleksi/meja-kopi-kisi/01.mp4',
+        thumb: '/koleksi/meja-kopi-kisi/01.webp',
+        audio: true,
+      },
+    ],
+  },
+  'lounger-anyaman': {
+    date: '2026-08-23',
+    link: 'https://www.instagram.com/p/DcYPNrdIAbo/',
+    media: [
+      {
+        type: 'image',
+        src: '/koleksi/lounger-anyaman/01.webp',
+        thumb: '/koleksi/lounger-anyaman/01-thumb.webp',
+      },
+      {
+        type: 'image',
+        src: '/koleksi/lounger-anyaman/02.webp',
+        thumb: '/koleksi/lounger-anyaman/02-thumb.webp',
+      },
+    ],
+  },
+  'kabinet-tv-150': {
+    date: '2026-04-22',
+    link: 'https://www.instagram.com/p/DXbvYpJkRhk/',
+    media: [
+      {
+        type: 'video',
+        src: '/koleksi/kabinet-tv-150/01.mp4',
+        thumb: '/koleksi/kabinet-tv-150/01.webp',
+        audio: true,
+      },
+    ],
+  },
+  'set-bundar-rotan': {
+    date: '2026-05-22',
+    link: 'https://www.instagram.com/p/DYoOzmhxTt4/',
+    media: [
+      {
+        type: 'video',
+        src: '/koleksi/set-bundar-rotan/01.mp4',
+        thumb: '/koleksi/set-bundar-rotan/01.webp',
+        audio: true,
+      },
+    ],
+  },
+  'sofa-tamu-set': {
+    date: '2026-05-08',
+    link: 'https://www.instagram.com/p/DYFRMVKJAUl/',
+    media: [
+      {
+        type: 'video',
+        src: '/koleksi/sofa-tamu-set/01.mp4',
+        thumb: '/koleksi/sofa-tamu-set/01.webp',
+        audio: true,
+      },
+    ],
+  },
+  'kursi-copenhagen': {
+    date: '2026-06-25',
+    link: 'https://www.instagram.com/p/DaAd2IxJMTi/',
+    media: [
+      {
+        type: 'video',
+        src: '/koleksi/kursi-copenhagen/01.mp4',
+        thumb: '/koleksi/kursi-copenhagen/01.webp',
+        audio: true,
+      },
+    ],
+  },
+  'meja-bundar-80': {
+    date: '2026-04-07',
+    link: 'https://www.instagram.com/p/DW1LHFhkSbS/',
+    media: [
+      {
+        type: 'video',
+        src: '/koleksi/meja-bundar-80/01.mp4',
+        thumb: '/koleksi/meja-bundar-80/01.webp',
+        audio: true,
+      },
+    ],
+  },
+  'bangku-rotan': {
+    date: '2026-08-26',
+    link: 'https://www.instagram.com/p/DcgJUqvgkBE/',
+    media: [
+      {
+        type: 'video',
+        src: '/koleksi/bangku-rotan/01.mp4',
+        thumb: '/koleksi/bangku-rotan/01.webp',
+        audio: true,
+      },
+    ],
+  },
+  'set-teras-anyaman': {
+    date: '2026-04-12',
+    link: 'https://www.instagram.com/p/DXB-EssEfk4/',
+    media: [
+      {
+        type: 'video',
+        src: '/koleksi/set-teras-anyaman/01.mp4',
+        thumb: '/koleksi/set-teras-anyaman/01.webp',
+        audio: true,
+      },
+    ],
+  },
+  'meja-kerja-kursi-rotan': {
+    date: '2026-04-19',
+    link: 'https://www.instagram.com/p/DXUaokwiZJo/',
+    media: [
+      {
+        type: 'video',
+        src: '/koleksi/meja-kerja-kursi-rotan/01.mp4',
+        thumb: '/koleksi/meja-kerja-kursi-rotan/01.webp',
+        audio: true,
+      },
+    ],
+  },
+  'kursi-makan-putih': {
+    date: '2026-05-16',
+    link: 'https://www.instagram.com/p/DYZp68pJ3Bv/',
+    media: [
+      {
+        type: 'video',
+        src: '/koleksi/kursi-makan-putih/01.mp4',
+        thumb: '/koleksi/kursi-makan-putih/01.webp',
+        audio: true,
+      },
+    ],
+  },
+  'set-teras-bundar': {
+    date: '2026-09-11',
+    link: 'https://www.instagram.com/p/DdJe95SJybe/',
+    media: [
+      {
+        type: 'video',
+        src: '/koleksi/set-teras-bundar/01.mp4',
+        thumb: '/koleksi/set-teras-bundar/01.webp',
+        audio: true,
+      },
+    ],
+  },
+  'kursi-makan-cokelat': {
+    date: '2026-09-23',
+    link: 'https://www.instagram.com/p/DdoVkt-JIi5/',
+    media: [
+      {
+        type: 'video',
+        src: '/koleksi/kursi-makan-cokelat/01.mp4',
+        thumb: '/koleksi/kursi-makan-cokelat/01.webp',
+        audio: true,
+      },
+    ],
+  },
+  'sofa-sudut-ukir': {
+    date: '',
+    link: 'https://www.instagram.com/stories/highlights/18009972617716724/',
+    media: [
+      {
+        type: 'video',
+        src: '/koleksi/sofa-sudut-ukir/01.mp4',
+        thumb: '/koleksi/sofa-sudut-ukir/01.webp',
+      },
+    ],
+  },
 };
 
 export const prosesMedia: Record<string, HighlightItem[]> = {

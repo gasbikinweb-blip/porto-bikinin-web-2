@@ -2,8 +2,9 @@
 #   koleksi : foto -> public/koleksi/<slug>/NN.webp (1080, q70) + NN-thumb.webp (480, q66); video -> NN.mp4 (480px, maks 12 dtk; suara ikut bila aslinya bersuara)
 #   proses : public/proses/<slug>/NN.(webp|mp4), banding: public/banding/<slug>-(a|b).webp
 # Nomor foto = nama file di folder postingan. Foto pertama tiap model = sampul.
-# Lalu menulis src/data/media.generated.ts. Jalankan: npm run assets
-import json, os, re, shutil, subprocess
+# Lalu menulis src/data/media.generated.ts. Jalankan: npm run assets (semua diolah ulang),
+# atau python scripts/ws-assets/build.py --baru (hanya yang belum ada; dipakai saat menambah model)
+import json, os, re, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageOps
 
@@ -87,6 +88,32 @@ KOLEKSI = {
     'meja-makan-set-6': 'DbRro2kj8G0:1,v',
     'dipan-minimalis': 'DhQLm3bnxmw:1,3,v',
     'lemari-simpan-hpl': 'DZhf6WjpbU9:v',
+    'lounger-lengkung': 'DcgKKfyoK4V:2,1,3',
+    'sofa-set-meja': 'DWv97MbkVo5:1',
+    'meja-marmer-kerucut': 'MEJA_MARMER:1,2,3,4',
+    'dipan-sandaran-rak': 'DXwkCH5R8DW:v',
+    'kabinet-170': 'DX9X85jx9jQ:v',
+    'lounger-roda': 'DcUodwKD-0P:2,1',
+    'set-meja-kisi-2-kursi': 'SET_KURSI_TERAS:1',
+    'sofabed-lengkung': 'DW1JruFETLu:1',
+    'lemari-sepatu-100': 'DYdUYqBzj7V:v',
+    'meja-makan-180': 'DbDj_WvpacQ:v',
+    'kursi-bar-rotan': 'KURSI_BAR:3,2',
+    'kursi-tunggal-busa': 'DdynBNAJCgx:1',
+    'meja-kopi-kisi': 'De_1t3-J4LC:v',
+    'lounger-anyaman': 'DcYPNrdIAbo:1,2',
+    'kabinet-tv-150': 'DXbvYpJkRhk:v',
+    'set-bundar-rotan': 'DYoOzmhxTt4:v',
+    'sofa-tamu-set': 'DYFRMVKJAUl:v',
+    'kursi-copenhagen': 'DaAd2IxJMTi:v',
+    'meja-bundar-80': 'DW1LHFhkSbS:v',
+    'bangku-rotan': 'DcgJUqvgkBE:v',
+    'set-teras-anyaman': 'DXB-EssEfk4:v',
+    'meja-kerja-kursi-rotan': 'DXUaokwiZJo:v',
+    'kursi-makan-putih': 'DYZp68pJ3Bv:v',
+    'set-teras-bundar': 'DdJe95SJybe:v',
+    'kursi-makan-cokelat': 'DdoVkt-JIi5:v',
+    'sofa-sudut-ukir': 'KURSI_SOFA:v3',
 }
 # Sorotan Instagram ditulis dengan namanya (spasi jadi "_")
 PROSES = {
@@ -129,14 +156,15 @@ def photo(src, dst):
     im = buka(src); big = im.copy(); big.thumbnail((1080, 1440)); big.save(dst + '.webp', quality=70, method=6)
     im.thumbnail((480, 640)); im.save(dst + '-thumb.webp', quality=66, method=6)
 
-for d in ('koleksi', 'proses', 'banding'): shutil.rmtree(os.path.join(PUB, d), ignore_errors=True)
+BARU = '--baru' in sys.argv
+for d in () if BARU else ('koleksi', 'proses', 'banding'): shutil.rmtree(os.path.join(PUB, d), ignore_errors=True)
 dirs = {d[11:]: os.path.join(SRC, d) for d in os.listdir(SRC) if d.startswith('20')}
 dirs |= {re.sub(r'\W.*', '', d[8:].rsplit('_', 1)[0].replace(' ', '_')): os.path.join(SRC, d) for d in os.listdir(SRC) if d.startswith('sorotan_')}
 def file(code, n, ext): return os.path.join(dirs[code], f'{int(n):02d}{ext}')
 def video_pertama(code): return os.path.join(dirs[code], next(f for f in sorted(os.listdir(dirs[code])) if f.endswith('.mp4')))
 jobs = []
 def olah(jenis, slug, spec, poster):
-    out = os.path.join(PUB, jenis, slug); os.makedirs(out); items, link, dates = [], None, []
+    out = os.path.join(PUB, jenis, slug); os.makedirs(out, exist_ok=True); items, link, dates = [], None, []
     for part in spec.split():
         code, nums = part.rsplit(':', 1)
         cp = os.path.join(dirs[code], 'caption.txt')
@@ -144,6 +172,8 @@ def olah(jenis, slug, spec, poster):
             cap = open(cp, encoding='utf8').read()
             link = link or re.search(r'Link\s*: (\S+)', cap).group(1)
             dates.append(re.search(r'Tanggal: (\d{4}-\d{2}-\d{2})', cap).group(1))
+        elif jenis == 'koleksi':  # model dari sorotan: link ke sorotannya, tanpa tanggal
+            link = link or re.search(r'Link\s*: (\S+)', open(os.path.join(dirs[code], 'info.txt'), encoding='utf8').read()).group(1)
         for x in nums.split(','):
             k = f'{len(items) + 1:02d}'; dst = os.path.join(out, k); url = f'/{jenis}/{slug}/{k}'
             if x[0] == 'v':
@@ -152,15 +182,17 @@ def olah(jenis, slug, spec, poster):
             else:
                 jobs.append((photo, file(code, x, '.jpg'), dst))
                 items.append({'type': 'image', 'src': url + '.webp', poster: url + '-thumb.webp'})
-    return items, link, max(dates, default=None)
+    return items, link, max(dates, default='')
 koleksi = {}
 for slug, spec in KOLEKSI.items():
     media, link, date = olah('koleksi', slug, spec, 'thumb'); koleksi[slug] = {'date': date, 'link': link, 'media': media}
 proses = {slug: olah('proses', slug, spec, 'poster')[0] for slug, spec in PROSES.items()}
-os.makedirs(os.path.join(PUB, 'banding'))
+os.makedirs(os.path.join(PUB, 'banding'), exist_ok=True)
 for slug, pasang in BANDING.items():
     for k, (code, n, c) in zip('ab', pasang):
+        if BARU and os.path.exists(os.path.join(PUB, 'banding', f'{slug}-{k}.webp')): continue
         ImageOps.fit(buka(file(code, n, '.jpg')), (960, 960), Image.LANCZOS, centering=c).save(os.path.join(PUB, 'banding', f'{slug}-{k}.webp'), quality=74, method=6)
+if BARU: jobs = [j for j in jobs if not os.path.exists(j[2] + '.webp')]
 with ThreadPoolExecutor(max_workers=4) as ex: list(ex.map(lambda j: j[0](*j[1:]), jobs))
 open(os.path.join(ROOT, 'src', 'data', 'media.generated.ts'), 'w', encoding='utf8').write(
     '// DIBUAT OTOMATIS oleh scripts/ws-assets/build.py dari aset Instagram @wsfurniture_jepara. Jangan diedit manual.\n\n'
