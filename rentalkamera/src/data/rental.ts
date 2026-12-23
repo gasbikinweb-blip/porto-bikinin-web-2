@@ -87,10 +87,12 @@ export const grup: Record<Grup, { nama: string; warna: string; kalimat: string; 
 
 export const rupiah = (n: number) => `Rp${n.toLocaleString('id-ID')}`;
 export const hargaMulai = (g: Grup, d = 0) => Math.min(...items.filter((i) => i.grup === g).map((i) => i.harga[d] ?? Infinity));
+export const hargaKamera = (k: Kamera) => Math.min(...items.filter((i) => i.kamera === k).map((i) => i.harga[0]));
 
 // TODO: minta izin pemotret sebelum website dipakai resmi. Nama dari caption Instagram Re Rent.
 export const hasil = [
   {
+    unit: 'xa10',
     kamera: 'Fujifilm X-A10',
     oleh: 'Razi',
     foto: [
@@ -102,6 +104,7 @@ export const hasil = [
     ],
   },
   {
+    unit: '700d',
     kamera: 'Canon 700D',
     oleh: 'adit.syahfiar',
     foto: [
@@ -126,7 +129,6 @@ export const identitasLain = ['SIM', 'BPJS', 'KIA', 'STNK', 'KIS', 'KTP', 'Kartu
 export const faq = [
   { t: 'Apa beda Paket Bokeh dan Paket Murah?', j: 'Bedanya di lensa. Paket Bokeh memakai lensa fix 50mm untuk latar yang blur halus. Paket Murah memakai lensa kit yang bisa zoom, jadi lebih praktis untuk jalan-jalan dan acara.' },
   { t: 'Apakah unit langsung terkunci setelah saya kirim form?', j: 'Belum. Form ini mengirim detail booking ke WhatsApp admin. Jadwal Anda pasti setelah admin membalas dan mengonfirmasi unitnya tersedia.' },
-  { t: 'Kapan sebaiknya booking?', j: 'Paling lambat H-1 lewat WhatsApp. Kalau mendadak, unit sering sudah penuh.' },
-  { t: 'Saya baru pertama kali memegang kamera, bisa dibantu?', j: 'Bisa. Tanyakan saja saat mengambil unit, admin akan membantu menjelaskan setting dasarnya.' },
+  { t: 'Kapan sebaiknya booking?', j: 'Lebih awal lebih aman. Unit sering penuh saat akhir pekan, Lebaran, dan akhir tahun.' },
   { t: 'Bisa sewa lebih dari 24 jam?', j: 'Pilih "Lebih dari 1 hari" di form booking dan isi jumlah harinya. Admin akan mengirim total harganya lewat WhatsApp.' },
 ] as const;

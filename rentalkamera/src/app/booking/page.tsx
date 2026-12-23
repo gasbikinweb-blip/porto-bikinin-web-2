@@ -41,7 +41,7 @@ export default function HalamanBooking() {
               ))}
             </ol>
           </div>
-          <div className="reveal flex flex-col">
+          <div id="lokasi" className="reveal flex flex-col">
             <h2 className="h-section">Tempat ambil kamera</h2>
             <p className="mt-4 text-lg leading-relaxed text-muted">{siteConfig.alamat}.</p>
             <iframe src={siteConfig.mapsEmbed} title="Peta lokasi Nobon Cell Rental Kamera" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen className="mt-5 min-h-80 w-full flex-1 rounded-xl border border-line bg-surface-2" />

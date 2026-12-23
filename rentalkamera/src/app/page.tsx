@@ -5,8 +5,9 @@ import { Lingkar } from '@/components/Coretan';
 import { Hero } from '@/components/Hero';
 import { JsonLd } from '@/components/JsonLd';
 import { CheckIcon } from '@/components/icons';
+import { LayarKamera } from '@/components/LayarKamera';
 import { RakKamera } from '@/components/RakKamera';
-import { hasil, items, rupiah } from '@/data/rental';
+import { items, rupiah } from '@/data/rental';
 import { siteConfig } from '@/lib/config';
 
 const isiTas = [
@@ -79,35 +80,9 @@ export default function Beranda() {
         </div>
       </section>
 
-      {/* Lembar contact sheet: selalu gelap di mode terang maupun gelap */}
-      <section className="overflow-clip bg-ink py-16 text-[#e9f3f4] [--lubang:#e9f3f4] sm:py-24">
-        <div className="reveal wrap mb-10">
-          <h2 className="h-section">Dipotret dengan kamera yang sama</h2>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[#e9f3f4]/80">Dua strip ini hasil Fujifilm X-A10 dan Canon 700D, dua kamera yang bisa Anda sewa di sini.</p>
-        </div>
-        <div tabIndex={0} role="region" aria-label="Contoh hasil foto" className="adegan -mx-3 overflow-x-auto lg:overflow-visible py-5 [scrollbar-color:#e9f3f4_transparent]">
-          <div className="mx-auto grid w-max gap-4 px-6 lg:w-[min(100%,88rem)] lg:-rotate-[1.5deg]">
-            {hasil.map((strip, s) => (
-              <div key={strip.kamera} className={`film bg-black ${s ? 'film-balik' : ''}`}>
-                <div aria-hidden="true" className="perforasi mt-1.5" />
-                <ul className="grid grid-cols-5 gap-2.5 px-2.5">
-                  {strip.foto.map(([src, alt], n) => (
-                    <li key={src} style={giliran(n + s * 2)} className="relative w-[46vw] max-w-52 lg:w-auto lg:max-w-none">
-                      <Image src={src} alt={alt} width={800} height={1067} sizes="(min-width: 1024px) 18vw, 13rem" className="a-cuci aspect-[3/4] w-full object-cover" />
-                      <span aria-hidden="true" className="absolute top-full left-1 text-[0.8rem] font-bold text-[#f5c98a] tabular-nums">{n + 1 + s * 5}A</span>
-                      {n === (s ? 1 : 0) && <Lingkar className="-top-[4%] -left-[5%] z-10 h-[108%] w-[110%] text-[#ffd23f]" />}
-                    </li>
-                  ))}
-                </ul>
-                <p className="flex items-center gap-x-6 px-3.5 pt-6 text-[#f5c98a]">
-                  <span className="text-[0.95rem] font-bold">{strip.kamera}</span>
-                  <span className="spidol text-[#ffd23f]">foto: {strip.oleh}</span>
-                </p>
-                <div aria-hidden="true" className="perforasi mb-1.5" />
-              </div>
-            ))}
-          </div>
-        </div>
+      {/* Hasil foto di layar belakang kamera: selalu gelap di mode terang maupun gelap */}
+      <section className="overflow-clip bg-ink py-16 text-[#e9f3f4] sm:py-24">
+        <LayarKamera />
       </section>
 
       <section className="wrap overflow-x-clip py-16 sm:py-24">

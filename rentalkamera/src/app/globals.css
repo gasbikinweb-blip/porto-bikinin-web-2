@@ -334,10 +334,7 @@ details[open] .faq-plus {
 .reveal-ready .adegan:not(.is-visible) :is(.a-naik, .a-taruh, .a-ayun, .a-lempar, .a-tulis, .a-cetak, .a-balon) {
   opacity: 0;
 }
-.reveal-ready .adegan:not(.is-visible) .a-cuci {
-  filter: invert(1) sepia(1) brightness(0.3);
-}
-.adegan.is-visible :is(.a-naik, .a-taruh, .a-ayun, .a-lempar, .a-tulis, .a-cetak, .a-balon, .a-cuci) {
+.adegan.is-visible :is(.a-naik, .a-taruh, .a-ayun, .a-lempar, .a-tulis, .a-cetak, .a-balon) {
   animation: naik 0.7s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i, 0) * 90ms) backwards;
 }
 .adegan.is-visible .a-taruh {
@@ -359,9 +356,6 @@ details[open] .faq-plus {
 .adegan.is-visible .a-balon {
   transform-origin: 100% 0;
   animation: balon 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) 0.45s backwards;
-}
-.adegan.is-visible .a-cuci {
-  animation: cuci 1.3s ease-out calc(var(--i, 0) * 130ms) backwards;
 }
 .diam.is-visible,
 .diam.is-visible * {
@@ -446,42 +440,108 @@ details[open] .faq-plus {
     transform: scale(0.6);
   }
 }
-/* Negatif film dicuci menjadi foto */
-@keyframes cuci {
-  from {
-    filter: invert(1) sepia(1) brightness(0.3);
-  }
-  45% {
-    filter: invert(0) sepia(1) brightness(0.45);
-  }
-  to {
-    filter: invert(0) sepia(0) brightness(1);
-  }
-}
 @keyframes berubah {
   from {
     transform: scale(1.14) rotate(-2deg);
   }
 }
 
-/* Dua strip film bergeser berlawanan arah mengikuti scroll */
-@supports (animation-timeline: view()) {
-  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-    .film {
-      animation: film linear both;
-      animation-timeline: view();
-    }
-    .film-balik {
-      animation-direction: reverse;
-    }
-  }
+/* Badan belakang kamera */
+.badan-kamera {
+  position: relative;
+  margin-top: 1.75rem;
+  border-radius: 1.6rem 1.6rem 1.2rem 1.2rem;
+  padding: 1.1rem;
+  background: linear-gradient(#3b4347, #1d2326 12%, #15191b 88%, #0b0d0e);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 30px 50px -20px #000;
 }
-@keyframes film {
+.badan-perak {
+  background: linear-gradient(#e3e6e6, #b9bebf 4.5rem, #6d4126 4.5rem, #5a341d);
+  padding-top: 1.6rem;
+}
+/* Tonjolan dan tombol di atas badan: jendela bidik, roda mode, tombol rana */
+.badan-atas i {
+  position: absolute;
+  bottom: 100%;
+  background: linear-gradient(#4a5357, #2a3134);
+}
+.badan-atas i:nth-child(1) {
+  left: 50%;
+  width: 34%;
+  height: 1.6rem;
+  translate: -50%;
+  clip-path: polygon(16% 0, 84% 0, 100% 100%, 0 100%);
+}
+.badan-atas i:nth-child(2) {
+  right: 9%;
+  width: 3.6rem;
+  height: 0.9rem;
+  border-radius: 0.3rem 0.3rem 0 0;
+  background: repeating-linear-gradient(90deg, #111 0 2px, #586165 2px 5px);
+}
+.badan-atas i:nth-child(3) {
+  left: 8%;
+  width: 2.4rem;
+  height: 0.55rem;
+  border-radius: 0.3rem 0.3rem 0 0;
+}
+.badan-perak .badan-atas i {
+  background: linear-gradient(#f3f5f5, #aeb4b5);
+}
+.badan-perak .badan-atas i:nth-child(1) {
+  width: 14%;
+  height: 0.5rem;
+}
+.badan-perak .badan-atas i:nth-child(2) {
+  background: repeating-linear-gradient(90deg, #7d8485 0 2px, #dfe3e3 2px 5px);
+}
+.tombol-arah {
+  display: grid;
+  grid-template-columns: 1fr 2.1rem 1fr;
+  align-items: center;
+  width: 8.5rem;
+  height: 8.5rem;
+  border-radius: 50%;
+  color: #fff;
+  background: radial-gradient(circle, #3c4548 0 1.15rem, #0d1011 1.2rem 1.35rem, #2c3437 1.4rem);
+  box-shadow: inset 0 0 0 3px #0d1011, 0 1px 0 rgb(255 255 255 / 0.25);
+}
+.tombol-arah button {
+  display: grid;
+  height: 100%;
+  min-height: 2.75rem;
+  place-items: center;
+  border-radius: 50%;
+}
+.tombol-arah button:hover {
+  color: #ffd23f;
+}
+.tombol-arah button:active svg {
+  scale: 0.8;
+}
+/* Foto baru terbuka seperti rana */
+.jepret {
+  animation: jepret 0.5s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+@keyframes jepret {
   from {
-    transform: translateX(-5%);
+    clip-path: circle(0);
   }
   to {
-    transform: translateX(5%);
+    clip-path: circle(72%);
+  }
+}
+.reveal-ready .adegan .coretan.lingkar-pilih path {
+  animation: lingkari 0.5s ease-out both;
+}
+@keyframes lingkari {
+  from {
+    stroke-dasharray: 1.02;
+    stroke-dashoffset: 1.02;
+  }
+  to {
+    stroke-dasharray: 1.02;
+    stroke-dashoffset: 0;
   }
 }
 

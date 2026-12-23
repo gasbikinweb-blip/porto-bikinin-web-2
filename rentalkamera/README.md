@@ -32,7 +32,9 @@ Arah ini dari referensi Pinterest "Contact sheet art" dan "Photography zine". Ju
 Font disimpan di `src/fonts/` (huruf latin saja, lisensi SIL Open Font License). Jangan kembalikan ke `next/font/google`: ratusan potongan huruf Jepang ikut terunduh.
 Tulisan spidol (`.spidol`, `Coretan.tsx`) hanya dipakai di atas foto dan penanda nomor.
 
-Animasi scroll: beri kelas `adegan` pada bagian, lalu `a-taruh`, `a-ayun`, `a-lempar`, `a-cuci`, dan lainnya pada bendanya (`globals.css`). Mati otomatis kalau pengunjung memilih gerakan dikurangi.
+Animasi scroll: beri kelas `adegan` pada bagian, lalu `a-taruh`, `a-ayun`, `a-lempar`, dan lainnya pada bendanya (`globals.css`). Mati otomatis kalau pengunjung memilih gerakan dikurangi.
+
+Tombol unduh memakai gambar asli klien di `public/daftar-harga-re-rent.jpg` (pratinjau `public/foto/daftar-harga.webp`). Kalau harga di `rental.ts` berubah, ganti juga kedua gambar ini.
 
 ## Catatan
 

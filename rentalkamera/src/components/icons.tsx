@@ -20,6 +20,9 @@ export const PinIcon = ({ className }: P) => (
     <circle cx="12" cy="9.5" r="2.5" />
   </svg>
 );
+export const UnduhIcon = ({ className }: P) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" className={className} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14" /></svg>
+);
 export const CheckIcon = ({ className }: P) => (
   <svg {...line} className={className}>
     <path d="m5 12.5 4.5 4.5L19 7.5" />

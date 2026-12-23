@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
 import { Lingkar } from '@/components/Coretan';
-import { GambarAlat } from '@/components/icons';
+import { GambarAlat, UnduhIcon } from '@/components/icons';
 import { durasiJam, grup, items, rupiah, type Grup } from '@/data/rental';
 import { siteConfig } from '@/lib/config';
 import { metaHalaman } from '@/lib/meta';
@@ -44,6 +44,7 @@ export default function HalamanKamera() {
             </a>
           ))}
         </nav>
+        <a href="/daftar-harga-re-rent.jpg" download="Daftar Harga Re Rent.jpg" className="tombol tombol-utama mt-6"><UnduhIcon className="size-5 shrink-0" />Unduh daftar harga</a>
         </div>
         <figure className="cetak mendarat rotate-[1.5deg]">
           <div className="relative">
@@ -73,10 +74,27 @@ export default function HalamanKamera() {
           <section key={g} id={g} aria-labelledby={`judul-${g}`} className="reveal grid gap-7">
             <Info g={g} />
             <Daftar g={g} rapat />
+            {g === 'tripod' && <Unduh />}
           </section>
         ))}
       </div>
     </>
+  );
+}
+
+/** Gambar daftar harga asli dari Re Rent, sama dengan yang dibagikan lewat WhatsApp */
+function Unduh() {
+  return (
+    <div id="unduh" className="mt-6 grid items-center gap-x-8 gap-y-6 min-[480px]:grid-cols-[minmax(0,11rem)_minmax(0,1fr)]">
+      <a href="/daftar-harga-re-rent.jpg" target="_blank" rel="noopener" className="cetak block max-w-60 -rotate-2 !pb-[0.7rem] transition-transform hover:rotate-0">
+        <Image src="/foto/daftar-harga.webp" alt="Buka gambar daftar harga rental kamera Re Rent ukuran penuh" width={760} height={1075} className="w-full" />
+      </a>
+      <div>
+        <h3 className="text-xl font-black">Simpan daftar harganya</h3>
+        <p className="mt-2 text-lg leading-relaxed">Semua harga dan syarat sewa dalam satu gambar. Bisa dibuka lagi tanpa internet atau dikirim ke teman.</p>
+        <a href="/daftar-harga-re-rent.jpg" download="Daftar Harga Re Rent.jpg" className="tombol tombol-garis mt-5"><UnduhIcon className="size-5 shrink-0" />Unduh gambar</a>
+      </div>
+    </div>
   );
 }
 
