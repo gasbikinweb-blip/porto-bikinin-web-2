@@ -3,7 +3,6 @@
 // Portofolio: filter kategori + grid model. Klik = modal galeri (foto dari Instagram) + keterangan
 // + tanya dengan pratinjau pesan. Modal juga terbuka dari link #koleksi-<slug>.
 import Image from 'next/image';
-import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { DetailModal } from './DetailModal';
 import { WaComposer } from './WaComposer';
@@ -18,7 +17,6 @@ const catLabel = Object.fromEntries(categories.map((c) => [c.id, c.label])) as R
 >;
 // Tampil 12 model dulu, sisanya lewat tombol "Muat lebih banyak" supaya halaman tidak terlalu panjang
 const PAGE = 12;
-const PILIHAN = 6;
 // Produk yang hanya berisi video memakai poster video sebagai sampul
 const shownProducts = products.filter((p) => p.media.length);
 
@@ -104,12 +102,28 @@ function ProdukModal({ p, onClose }: { p: ProductFull | null; onClose: () => voi
   );
 }
 
-/** ringkas = cuplikan 6 model di Beranda; tanpa ringkas = halaman Koleksi lengkap dengan filter */
-export function ProdukSection({ ringkas = false }: { ringkas?: boolean }) {
-  const Judul = ringkas ? 'h2' : 'h1';
+/** Modal saja, untuk Beranda: terbuka dari tautan #koleksi-<slug> */
+export function KoleksiModal() {
+  const [slug, setSlug] = useState<string | null>(null);
+  useEffect(() => {
+    const baca = () => setSlug(location.hash.match(/^#koleksi-(.+)$/)?.[1] ?? null);
+    baca();
+    window.addEventListener('hashchange', baca);
+    return () => window.removeEventListener('hashchange', baca);
+  }, []);
+  const tutup = useCallback(() => {
+    setSlug(null);
+    history.replaceState(null, '', location.pathname + location.search);
+  }, []);
+  const p = products.find((x) => x.slug === slug) ?? null;
+  return <ProdukModal key={slug ?? 'tutup'} p={p} onClose={tutup} />;
+}
+
+/** Halaman Koleksi lengkap dengan filter */
+export function ProdukSection() {
   const [cat, setCat] = useState<Category | 'semua'>('semua');
   const [openSlug, setOpenSlug] = useState<string | null>(null);
-  const [shown, setShown] = useState(ringkas ? PILIHAN : PAGE);
+  const [shown, setShown] = useState(PAGE);
   const list = cat === 'semua' ? shownProducts : shownProducts.filter((p) => p.category === cat);
   const visible = list.slice(0, shown);
   const sisa = list.length - visible.length;
@@ -122,7 +136,7 @@ export function ProdukSection({ ringkas = false }: { ringkas?: boolean }) {
       // Tautan kategori di footer: /koleksi/#kategori-kamar
       const k = location.hash.match(/^#kategori-(.+)$/);
       const c = categories.find((x) => x.id === k?.[1]);
-      if (c && !ringkas) {
+      if (c) {
         setCat(c.id);
         setShown(PAGE);
         document.getElementById('koleksi')?.scrollIntoView();
@@ -131,7 +145,7 @@ export function ProdukSection({ ringkas = false }: { ringkas?: boolean }) {
     fromHash();
     window.addEventListener('hashchange', fromHash);
     return () => window.removeEventListener('hashchange', fromHash);
-  }, [ringkas]);
+  }, []);
 
   const close = useCallback(() => {
     setOpenSlug(null);
@@ -144,9 +158,7 @@ export function ProdukSection({ ringkas = false }: { ringkas?: boolean }) {
       <div className="reveal grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-end">
         <div>
           <p className="eyebrow">Koleksi</p>
-          <Judul className="h-section mt-4 max-w-3xl">
-            {ringkas ? 'Model pilihan' : 'Pilih model, sesuaikan ukurannya'}
-          </Judul>
+          <h1 className="h-section mt-4 max-w-3xl">Pilih model, sesuaikan ukurannya</h1>
         </div>
         <p className="leading-relaxed text-muted">
           Tekan model untuk melihat semua foto, bahan, dan ukurannya. Punya contoh model sendiri?
@@ -154,33 +166,31 @@ export function ProdukSection({ ringkas = false }: { ringkas?: boolean }) {
         </p>
       </div>
 
-      {!ringkas && (
-        <div className="no-scrollbar -mx-[clamp(1rem,4vw,3rem)] mt-10 overflow-x-auto px-[clamp(1rem,4vw,3rem)]">
-          <div className="flex w-max gap-2" role="group" aria-label="Filter kategori">
-            {usedCats.map((c) => {
-              const n = shownProducts.filter((p) => c.id === 'semua' || p.category === c.id).length;
-              return (
-                <button
-                  key={c.id}
-                  type="button"
-                  aria-pressed={cat === c.id}
-                  onClick={() => {
-                    setCat(c.id);
-                    setShown(PAGE);
-                  }}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 text-sm font-medium whitespace-nowrap transition hover:border-foreground aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-[#f1f2f4] dark:aria-pressed:border-accent dark:aria-pressed:bg-accent dark:aria-pressed:text-accent-ink"
-                >
-                  {c.label}
-                  <span className="text-xs opacity-60 tabular-nums">{n}</span>
-                </button>
-              );
-            })}
-          </div>
+      <div className="no-scrollbar -mx-[clamp(1rem,4vw,3rem)] mt-10 overflow-x-auto px-[clamp(1rem,4vw,3rem)]">
+        <div className="flex w-max gap-2" role="group" aria-label="Filter kategori">
+          {usedCats.map((c) => {
+            const n = shownProducts.filter((p) => c.id === 'semua' || p.category === c.id).length;
+            return (
+              <button
+                key={c.id}
+                type="button"
+                aria-pressed={cat === c.id}
+                onClick={() => {
+                  setCat(c.id);
+                  setShown(PAGE);
+                }}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 text-sm font-medium whitespace-nowrap transition hover:border-foreground aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-[#f1f2f4] dark:aria-pressed:border-accent dark:aria-pressed:bg-accent dark:aria-pressed:text-accent-ink"
+              >
+                {c.label}
+                <span className="text-xs opacity-60 tabular-nums">{n}</span>
+              </button>
+            );
+          })}
         </div>
-      )}
+      </div>
 
       <ul
-        className={`mt-8 grid grid-cols-1 gap-x-4 gap-y-9 min-[400px]:grid-cols-2 lg:grid-cols-3 ${ringkas ? '' : '2xl:grid-cols-4'}`}
+        className="mt-8 grid grid-cols-1 gap-x-4 gap-y-9 min-[400px]:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4"
         aria-live="polite"
       >
         {visible.map((p) => {
@@ -245,48 +255,36 @@ export function ProdukSection({ ringkas = false }: { ringkas?: boolean }) {
           );
         })}
       </ul>
-      {ringkas ? (
-        <div className="mt-12 flex justify-center">
-          <Link
-            href="/koleksi/"
-            className="inline-flex min-h-13 items-center gap-2 rounded-full bg-ink px-7 text-base font-semibold text-[#f1f2f4] transition hover:opacity-90 dark:bg-accent dark:text-accent-ink"
+      <div className="mt-12 flex flex-col items-center gap-3 text-center">
+        <p className="text-sm text-muted" aria-live="polite">
+          Menampilkan {visible.length} dari {list.length} model
+        </p>
+        <div aria-hidden="true" className="h-1 w-48 overflow-hidden rounded-full bg-surface-2">
+          <div
+            className="h-full rounded-full bg-accent transition-all duration-500"
+            style={{ width: `${(visible.length / Math.max(list.length, 1)) * 100}%` }}
+          />
+        </div>
+        {sisa > 0 ? (
+          <button
+            type="button"
+            onClick={() => setShown((n) => n + PAGE)}
+            className="mt-2 inline-flex min-h-13 items-center gap-2 rounded-full bg-ink px-7 text-base font-semibold text-[#f1f2f4] transition hover:opacity-90 dark:bg-accent dark:text-accent-ink"
           >
-            Lihat semua {products.length} model
-            <FontAwesomeIcon icon={faArrowRight} className="size-3.5" />
-          </Link>
-        </div>
-      ) : (
-        <div className="mt-12 flex flex-col items-center gap-3 text-center">
-          <p className="text-sm text-muted" aria-live="polite">
-            Menampilkan {visible.length} dari {list.length} model
-          </p>
-          <div aria-hidden="true" className="h-1 w-48 overflow-hidden rounded-full bg-surface-2">
-            <div
-              className="h-full rounded-full bg-accent transition-all duration-500"
-              style={{ width: `${(visible.length / Math.max(list.length, 1)) * 100}%` }}
-            />
-          </div>
-          {sisa > 0 ? (
-            <button
-              type="button"
-              onClick={() => setShown((n) => n + PAGE)}
-              className="mt-2 inline-flex min-h-13 items-center gap-2 rounded-full bg-ink px-7 text-base font-semibold text-[#f1f2f4] transition hover:opacity-90 dark:bg-accent dark:text-accent-ink"
+            Muat lebih banyak <span className="opacity-70">(+{Math.min(PAGE, sisa)})</span>
+          </button>
+        ) : (
+          list.length > PAGE && (
+            <a
+              href="#koleksi"
+              onClick={() => setShown(PAGE)}
+              className="mt-2 inline-flex min-h-12 items-center rounded-full border border-line px-6 text-sm font-semibold transition hover:border-foreground"
             >
-              Muat lebih banyak <span className="opacity-70">(+{Math.min(PAGE, sisa)})</span>
-            </button>
-          ) : (
-            list.length > PAGE && (
-              <a
-                href="#koleksi"
-                onClick={() => setShown(PAGE)}
-                className="mt-2 inline-flex min-h-12 items-center rounded-full border border-line px-6 text-sm font-semibold transition hover:border-foreground"
-              >
-                Tampilkan lebih sedikit
-              </a>
-            )
-          )}
-        </div>
-      )}
+              Tampilkan lebih sedikit
+            </a>
+          )
+        )}
+      </div>
       <ProdukModal key={openSlug ?? 'tutup'} p={current} onClose={close} />
     </section>
   );

@@ -862,49 +862,6 @@ export const workshop = [
   ),
 ].filter((w) => w.items.length);
 
-export const layanan = [
-  {
-    icon: 'makan',
-    title: 'Ruang makan & kafe',
-    text: 'Meja makan, kursi, kursi bar, sampai meja konter untuk rumah, kafe, dan kantor.',
-    img: foto('meja-bundar-kolom').thumb,
-  },
-  {
-    icon: 'kamar',
-    title: 'Kamar tidur',
-    text: 'Dipan, lemari pakaian, nakas, dan meja rias dari kayu jati atau kombinasi rotan.',
-    img: foto('dipan-tiang').thumb,
-  },
-  {
-    icon: 'ruang',
-    title: 'Ruang keluarga & teras',
-    text: 'Bufet, meja TV, sofa, kursi santai, dan kursi lounger untuk tepi kolam.',
-    img: foto('bufet-lengkung').thumb,
-  },
-  {
-    icon: 'hpl',
-    title: 'Interior HPL',
-    text: 'Meja TV, nakas, dan kabinet plywood multiplek dengan laminasi HPL.',
-    img: foto('meja-tv-hitam-emas').thumb,
-  },
-] as const;
-
-export const prinsip = [
-  {
-    title: 'Kayu jati perhutani',
-    text: 'Bahan utama kami kayu jati, bisa dipadukan dengan rotan atau marmer.',
-  },
-  { title: 'Bisa custom', text: 'Ukuran, bahan, dan warna mengikuti permintaan Anda.' },
-  {
-    title: 'Satuan atau proyek',
-    text: 'Untuk rumah, vila, kantor, bar, dan kafe. Pesan satu buah pun bisa.',
-  },
-  {
-    title: 'Dikirim dari Jepara',
-    text: 'Barang dibungkus rapat sebelum dikirim. Ongkirnya dihitung terpisah.',
-  },
-] as const;
-
 export const steps = [
   { title: 'Kirim model', text: 'Pilih dari koleksi atau kirim foto model yang Anda suka.' },
   {

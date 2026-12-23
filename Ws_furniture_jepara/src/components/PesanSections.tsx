@@ -111,7 +111,8 @@ const kontakTopics = [
   { id: 'ongkir', label: 'Tanya ongkir', ask: 'Saya ingin bertanya ongkir ke kota saya.' },
 ];
 
-export function KontakSection() {
+/** peta={false}: versi Beranda, tanpa peta */
+export function KontakSection({ peta = true }: { peta?: boolean }) {
   return (
     <section id="kontak" className="wrap pb-20 sm:pb-28">
       <div className="grid grid-cols-1 overflow-hidden rounded-xl bg-ink text-[#f1f2f4] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
@@ -189,19 +190,21 @@ export function KontakSection() {
           </div>
         </div>
       </div>
-      <figure className="reveal mt-6">
-        <iframe
-          src={site.mapsEmbed}
-          title="Peta Jepara, Jawa Tengah"
-          loading="lazy"
-          referrerPolicy="strict-origin-when-cross-origin"
-          className="h-80 w-full rounded-xl border border-line bg-surface-2 sm:h-96"
-        />
-        <figcaption className="mt-3 text-muted">
-          Kami berada di Jepara, Jawa Tengah. Tanyakan titik lokasinya lewat {kontak.name} sebelum
-          berkunjung.
-        </figcaption>
-      </figure>
+      {peta && (
+        <figure className="reveal mt-6">
+          <iframe
+            src={site.mapsEmbed}
+            title="Peta Jepara, Jawa Tengah"
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+            className="h-80 w-full rounded-xl border border-line bg-surface-2 sm:h-96"
+          />
+          <figcaption className="mt-3 text-muted">
+            Kami berada di Jepara, Jawa Tengah. Tanyakan titik lokasinya lewat {kontak.name} sebelum
+            berkunjung.
+          </figcaption>
+        </figure>
+      )}
     </section>
   );
 }

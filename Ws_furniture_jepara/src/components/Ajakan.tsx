@@ -1,4 +1,4 @@
-// Ajakan penutup di Beranda dan Koleksi, menuju WhatsApp atau halaman cara pesan
+// Ajakan penutup di Koleksi, menuju WhatsApp atau halaman cara pesan
 import Link from 'next/link';
 import { ContactIcon } from './icons';
 import { buildWhatsAppLink, generalMessage, kontak } from '@/lib/whatsapp';

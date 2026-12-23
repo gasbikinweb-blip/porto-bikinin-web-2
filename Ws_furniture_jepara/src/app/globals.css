@@ -4,14 +4,14 @@
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 /*
- * Palet WS Furniture Jepara (tema sama dengan Kitchen Set Majalengka): graphite dan kuning hangat di atas putih netral
+ * Palet WS Furniture Jepara (tema sama dengan Kitchen Set Majalengka): graphite dan kuning hangat di atas putih hangat
  * supaya warna kayu di foto tetap jujur.
  */
 :root {
   color-scheme: light;
-  --background: #f4f5f6;
+  --background: #f7f5f1;
   --surface: #ffffff;
-  --surface-2: #e5e7ea;
+  --surface-2: #e9e5dd;
   --foreground: #1b1e22;
   --muted: #565c64;
   --line: rgb(27 30 34 / 0.14);
@@ -268,4 +268,15 @@ details summary::-webkit-details-marker {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* Header di atas pembuka Beranda yang terang: teks selalu gelap di tema apa pun */
+header[data-clear] {
+  --foreground: #1b1e22;
+  --muted: rgb(27 30 34 / 0.8);
+  --line: rgb(27 30 34 / 0.3);
+  --accent-text: #7a4800;
+  --accent: #1b1e22;
+  --accent-ink: #ffffff;
+  color: #1b1e22;
 }

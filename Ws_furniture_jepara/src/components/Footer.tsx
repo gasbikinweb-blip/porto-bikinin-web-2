@@ -77,7 +77,7 @@ export function Footer() {
     <footer className="border-t border-[#f1f2f4]/10 bg-ink text-[#f1f2f4]">
       <div className="wrap grid gap-x-10 gap-y-12 pt-16 pb-14 sm:grid-cols-2 lg:grid-cols-4 lg:pt-20">
         <div>
-          <Logo light full />
+          <Logo full />
           <p className="mt-6 max-w-sm text-[0.95rem] leading-relaxed text-[#f1f2f4]/75">
             Furniture kayu jati custom dan interior HPL. Menerima pesanan satuan maupun proyek,
             dikirim dari Jepara.

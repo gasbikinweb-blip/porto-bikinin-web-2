@@ -1,12 +1,21 @@
-import { Ajakan } from '@/components/Ajakan';
+import { AturUkuran } from '@/components/AturUkuran';
 import { BandingSection } from '@/components/BandingSection';
-import { Hero } from '@/components/Hero';
 import { JsonLd } from '@/components/JsonLd';
-import { LayananSection } from '@/components/LayananSection';
-import { ProdukSection } from '@/components/ProdukSection';
+import { KontakSection } from '@/components/PesanSections';
+import { PenggarisSection } from '@/components/PenggarisSection';
+import { KoleksiModal } from '@/components/ProdukSection';
 import { TentangSection } from '@/components/TentangSection';
-import { site } from '@/data/ws';
+import { WorkshopSection } from '@/components/WorkshopSection';
+import { foto, products, site } from '@/data/ws';
 import { siteConfig } from '@/lib/config';
+
+// Model asli yang menjadi ukuran awal di gambar kerja
+const contoh = Object.fromEntries(
+  ['meja-makan-220-tebal', 'bufet-150', 'dipan-180', 'lemari-sepatu'].map((slug) => [
+    slug,
+    { nama: products.find((p) => p.slug === slug)!.name, foto: foto(slug).thumb },
+  ]),
+);
 
 export default function Home() {
   return (
@@ -19,6 +28,7 @@ export default function Home() {
           description: siteConfig.description,
           url: siteConfig.url,
           ...(siteConfig.waNumber ? { telephone: `+${siteConfig.waNumber}` } : {}),
+          logo: new URL('/logo.png', siteConfig.url).href,
           image: new URL('/og.jpg', siteConfig.url).href,
           address: {
             '@type': 'PostalAddress',
@@ -29,12 +39,14 @@ export default function Home() {
           sameAs: [site.instagram, site.facebook, site.threads, site.shopee],
         }}
       />
-      <Hero />
+      <AturUkuran contoh={contoh} />
+      <PenggarisSection />
       <TentangSection />
-      <ProdukSection ringkas />
-      <LayananSection />
+      <WorkshopSection />
       <BandingSection />
-      <Ajakan />
+      <div className="h-20 sm:h-28" />
+      <KontakSection peta={false} />
+      <KoleksiModal />
     </>
   );
 }

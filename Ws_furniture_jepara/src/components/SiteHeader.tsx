@@ -27,6 +27,7 @@ export function SiteHeader() {
 
   return (
     <header
+      data-clear={active === '/' && !solid ? '' : undefined}
       className={`fixed inset-x-0 top-0 z-30 border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ${solid ? 'border-line bg-background/85 shadow-sm shadow-black/5 backdrop-blur-md' : 'border-transparent bg-transparent'}`}
     >
       <div className="wrap flex h-[4.5rem] items-center justify-between gap-2 sm:gap-4">

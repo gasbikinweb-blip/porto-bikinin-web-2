@@ -18,10 +18,17 @@ npm run assets     # olah ulang foto, video, dan gambar share dari "assets Ws_fu
 
 - Semua isi: `src/data/ws.ts`. Pilihan foto per model: `scripts/ws-assets/build.py`. Nomor WhatsApp: `src/lib/config.ts`.
 - Bahan dan ukuran hanya ditulis bila disebut di caption. Chat pelanggan dan bukti transfer tidak dipakai.
-- TODO tanya pemilik: logo, alamat lengkap, jam buka, dan apakah semua foto boleh dipakai (sebagian tampak seperti foto studio/repost).
+- TODO tanya pemilik: file logo bersih (di logo kiriman masih ada sisa watermark samar), alamat lengkap, jam buka, dan apakah semua foto boleh dipakai (sebagian tampak seperti foto studio/repost).
 - Caption sofa 240 cm menyebut dua bahan (rangka kayu karet dan kayu jati), jadi bahannya tidak ditulis.
 
 ## Deploy
 
 Vercel: Root Directory `Ws_furniture_jepara`, nama project `porto-wsfurniturejepara`. Bila alamatnya lain, ubah `url` di
 `src/lib/config.ts` dan `public/robots.txt`.
+
+## Beranda
+
+- Pembuka `AturUkuran.tsx` + `src/lib/panggung.ts` (three.js): furnitur 3D yang ukurannya bisa ditarik. Ukuran awal = model asli di koleksi; batas di `pilihan` hanya batas gambar, ubah bila pemilik punya batas sendiri.
+- Tekstur kayu: `python scripts/ws-assets/serat.py`.
+- `PenggarisSection.tsx`: lebar foto sebanding dengan panjang barang (cm dari caption).
+- Logo: `python scripts/ws-assets/logo.py`, lalu `python scripts/ws-assets/og-koleksi.py` untuk gambar share.
