@@ -50,7 +50,7 @@ export function SiteHeader() {
         <ul className="wrap py-2">
           {navLinks.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} onClick={tutup} aria-current={active === l.href ? 'page' : undefined} className="font-display flex min-h-13 items-center text-xl font-semibold aria-[current=page]:text-accent-text">
+              <Link href={l.href} onClick={tutup} aria-current={active === l.href ? 'page' : undefined} className="font-display flex min-h-13 items-center text-xl aria-[current=page]:text-accent-text">
                 {l.label}
               </Link>
             </li>

@@ -25,6 +25,13 @@ node scripts/ikon.mjs    # ikon tab dan og.jpg
 - Nomor WA, alamat, peta: `src/lib/config.ts`.
 - Link langsung ke form: `/booking?unit=murah-700d&durasi=12`.
 
+## Desain
+
+Tema meja fotografer: foto cetak berbingkai putih, contact sheet yang dilingkari spidol, label harga gantung, dan nota sewa.
+Arah ini dari referensi Pinterest "Contact sheet art" dan "Photography zine". Judul Dela Gothic One, teks Zen Kaku Gothic New.
+Font disimpan di `src/fonts/` (huruf latin saja, lisensi SIL Open Font License). Jangan kembalikan ke `next/font/google`: ratusan potongan huruf Jepang ikut terunduh.
+Tulisan spidol (`.spidol`, `Coretan.tsx`) hanya dipakai di atas foto dan penanda nomor.
+
 ## Catatan
 
 - Form tidak menyimpan data dan tidak mengunci jadwal. Admin mengonfirmasi lewat WhatsApp.

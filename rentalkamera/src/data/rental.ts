@@ -90,14 +90,28 @@ export const hargaMulai = (g: Grup, d = 0) => Math.min(...items.filter((i) => i.
 
 // TODO: minta izin pemotret sebelum website dipakai resmi. Nama dari caption Instagram Re Rent.
 export const hasil = [
-  { src: '/hasil/xa10-1.webp', alt: 'Kabin kayu di tengah hutan pinus', kamera: 'Fujifilm X-A10', oleh: 'Razi', w: 800, h: 1067 },
-  { src: '/hasil/700d-1.webp', alt: 'Orang berjalan di jalan setapak dengan latar bukit', kamera: 'Canon 700D', oleh: 'adit.syahfiar', w: 800, h: 1067 },
-  { src: '/hasil/xa10-4.webp', alt: 'Tenda kemah di antara pohon pinus', kamera: 'Fujifilm X-A10', oleh: 'Razi', w: 800, h: 1067 },
-  { src: '/hasil/700d-2.webp', alt: 'Siluet ilalang saat matahari terbenam', kamera: 'Canon 700D', oleh: 'adit.syahfiar', w: 800, h: 1067 },
-  { src: '/hasil/xa10-3.webp', alt: 'Cahaya pagi masuk lewat jendela kaca ke meja kayu', kamera: 'Fujifilm X-A10', oleh: 'Razi', w: 800, h: 1067 },
-  { src: '/hasil/700d-3.webp', alt: 'Lereng hijau dengan sawah terasering', kamera: 'Canon 700D', oleh: 'adit.syahfiar', w: 800, h: 1067 },
-  { src: '/hasil/xa10-2.webp', alt: 'Area kemah di hutan pinus dengan cahaya sore', kamera: 'Fujifilm X-A10', oleh: 'Razi', w: 800, h: 1067 },
-  { src: '/hasil/700d-5.webp', alt: 'Rumah di bukit berkabut saat langit mendung', kamera: 'Canon 700D', oleh: 'adit.syahfiar', w: 800, h: 1067 },
+  {
+    kamera: 'Fujifilm X-A10',
+    oleh: 'Razi',
+    foto: [
+      ['/hasil/xa10-1.webp', 'Kabin kayu di tengah hutan pinus'],
+      ['/hasil/xa10-2.webp', 'Area kemah di hutan pinus dengan cahaya sore'],
+      ['/hasil/xa10-3.webp', 'Cahaya pagi masuk lewat jendela kaca ke meja kayu'],
+      ['/hasil/xa10-4.webp', 'Tenda kemah di antara pohon pinus'],
+      ['/hasil/xa10-5.webp', 'Hutan pinus terlihat dari jendela kafe'],
+    ],
+  },
+  {
+    kamera: 'Canon 700D',
+    oleh: 'adit.syahfiar',
+    foto: [
+      ['/hasil/700d-1.webp', 'Orang berjalan di jalan setapak dengan latar bukit'],
+      ['/hasil/700d-2.webp', 'Siluet ilalang saat matahari terbenam'],
+      ['/hasil/700d-3.webp', 'Lereng hijau dengan sawah terasering'],
+      ['/hasil/700d-4.webp', 'Pantai berpasir putih dengan rumah berwarna di tepinya'],
+      ['/hasil/700d-5.webp', 'Rumah di bukit berkabut saat langit mendung'],
+    ],
+  },
 ] as const;
 
 export const syarat = [

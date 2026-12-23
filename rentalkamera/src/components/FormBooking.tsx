@@ -3,6 +3,7 @@
 // Form booking: tidak menyimpan data apa pun. Semua isian disusun menjadi satu pesan WhatsApp ke admin.
 import Image from 'next/image';
 import { useState, useSyncExternalStore, type ReactNode } from 'react';
+import { Lingkar } from './Coretan';
 import { GambarAlat, WhatsAppIcon } from './icons';
 import { durasiJam, grup, identitasLain, identitasWajib, items, namaKamera, rupiah, type Item } from '@/data/rental';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
@@ -125,7 +126,7 @@ function Form({ mulai, hariIni }: { mulai: Isian; hariIni: string }) {
             {([['murah', 'Lensa kit, bisa zoom'], ['bokeh', 'Lensa fix, latar blur'], ['tanpa', 'Hanya lensa atau tripod']] as const).map(([p, k]) => (
               <label key={p} className="pilihan flex-col px-4 py-3 leading-snug">
                 <input type="radio" name="paket" className="sr-only" checked={v.paket === p} onChange={() => gantiPaket(p)} />
-                <span className="font-display text-lg font-bold">{p === 'tanpa' ? 'Tanpa kamera' : grup[p].nama}</span>
+                <span className="text-lg font-black">{p === 'tanpa' ? 'Tanpa kamera' : grup[p].nama}</span>
                 <span className="text-muted">{k}</span>
               </label>
             ))}
@@ -135,10 +136,11 @@ function Form({ mulai, hariIni }: { mulai: Isian; hariIni: string }) {
               {items.filter((i) => i.grup === v.paket).map((i, n) => (
                 <label key={i.id} className="pilihan flex-col items-center px-2 pt-3 pb-3 text-center leading-snug">
                   <input type="radio" name="unit" data-isian={n === 0 ? 'unit' : undefined} aria-describedby={galat.unit ? 'g-unit' : undefined} className="sr-only" checked={v.unit === i.id} onChange={() => ubah({ unit: i.id })} />
-                  <span className="grid h-24 w-full place-items-center rounded-md bg-surface-2 p-2">
-                    <Image src={`/unit/${i.kamera}.webp`} alt="" width={200} height={175} className="max-h-20 w-auto object-contain" />
+                  <span className="relative grid h-28 w-full max-w-40 place-items-center">
+                    <Image src={`/unit/${i.kamera}.webp`} alt="" width={200} height={175} className="max-h-22 w-auto object-contain" />
+                    <Lingkar className="inset-0 size-full text-accent-text" />
                   </span>
-                  <span className="font-display mt-2.5 font-bold">{namaKamera[i.kamera!]}</span>
+                  <span className="mt-1.5 font-black">{namaKamera[i.kamera!]}</span>
                   <span className="text-muted tabular-nums">{harian ? 'Harga dari admin' : rupiah(i.harga[d] ?? 0)}</span>
                 </label>
               ))}
@@ -211,12 +213,13 @@ function Form({ mulai, hariIni }: { mulai: Isian; hariIni: string }) {
         </Bagian>
       </div>
 
-      {/* Ringkasan berbentuk layar kamera */}
-      <div className="rounded-xl bg-ink p-6 text-[#e9f3f4] lg:sticky lg:top-24 sm:p-8">
-        <h2 className="font-display text-xl font-bold">Ringkasan booking</h2>
+      {/* Ringkasan berbentuk nota sewa, kertasnya putih di kedua mode */}
+      <div className="terang drop-shadow-lg lg:sticky lg:top-24">
+      <div className="nota p-6 !pb-11 sm:p-8">
+        <h2 className="font-display text-[1.3rem]">Ringkasan booking</h2>
         <div aria-live="polite">
           <ul className="mt-5 grid gap-3">
-            {barang.length === 0 && <li className="text-[#e9f3f4]/75">Belum ada alat yang dipilih.</li>}
+            {barang.length === 0 && <li className="text-muted">Belum ada alat yang dipilih.</li>}
             {barang.map((i) => (
               <li key={i.id} className="flex justify-between gap-4 leading-snug">
                 <span className="min-w-0">{i.nama}</span>
@@ -224,28 +227,29 @@ function Form({ mulai, hariIni }: { mulai: Isian; hariIni: string }) {
               </li>
             ))}
           </ul>
-          <dl className="mt-5 grid gap-3 border-t border-white/20 pt-5">
+          <dl className="mt-5 grid gap-3 border-t border-dashed border-foreground/40 pt-5">
             {[['Durasi', durasiTeks], ['Ambil', ambil ? waktuTeks(ambil) : 'Belum diisi'], ['Kembali', kembali && !Number.isNaN(kembali.getTime()) ? waktuTeks(kembali) : 'Mengikuti jam ambil']].map(([a, b]) => (
               <div key={a} className="flex justify-between gap-4 leading-snug">
-                <dt className="text-[#e9f3f4]/75">{a}</dt>
+                <dt className="text-muted">{a}</dt>
                 <dd className="text-right">{b}</dd>
               </div>
             ))}
           </dl>
-          <p className="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 border-t border-white/20 pt-5">
+          <p className="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 border-t border-dashed border-foreground/40 pt-5">
             <span className="text-lg">Total</span>
-            <strong className="font-display text-3xl text-[#a9f0dc] tabular-nums">{total === null ? 'Dari admin' : rupiah(total)}</strong>
+            <strong className="font-display text-[1.75rem] font-normal tabular-nums">{total === null ? 'Dari admin' : rupiah(total)}</strong>
           </p>
         </div>
         <button type="submit" className="tombol tombol-utama mt-6 w-full text-lg"><WhatsAppIcon className="size-6 shrink-0" />Kirim ke WhatsApp</button>
-        {Object.keys(galat).length > 0 && <p role="alert" className="mt-4 font-semibold text-[#ffb59c]">Masih ada isian yang perlu dilengkapi.</p>}
+        {Object.keys(galat).length > 0 && <p role="alert" className="mt-4 font-semibold text-accent-text">Masih ada isian yang perlu dilengkapi.</p>}
         {link && (
           <p role="status" className="mt-4 leading-relaxed">
             Tekan kirim di WhatsApp supaya pesannya sampai ke admin. Kalau WhatsApp tidak terbuka,{' '}
             <a href={link} target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4">buka dari sini</a>.
           </p>
         )}
-        <p className="mt-4 leading-relaxed text-[#e9f3f4]/80">Jadwal belum terkunci sampai admin membalas dan mengonfirmasi.</p>
+        <p className="mt-4 leading-relaxed text-muted">Jadwal belum terkunci sampai admin membalas dan mengonfirmasi.</p>
+      </div>
       </div>
     </form>
   );
@@ -254,7 +258,7 @@ function Form({ mulai, hariIni }: { mulai: Isian; hariIni: string }) {
 function Bagian({ judul, children }: { judul: string; children: ReactNode }) {
   return (
     <fieldset className="min-w-0">
-      <legend className="font-display mb-4 text-2xl font-bold">{judul}</legend>
+      <legend className="font-display mb-4 text-[1.4rem]">{judul}</legend>
       {children}
     </fieldset>
   );

@@ -1,29 +1,39 @@
 'use client';
 
-// Beranda: pengunjung memutar bukaan lensa. Latar foto ikut blur atau tajam, lalu paket dan harganya mengikuti.
-import Image from 'next/image';
+// Beranda: satu layar penuh adalah jendela bidik. Pengunjung memutar bukaan lensa, seluruh latar ikut blur atau tajam,
+// lalu paket dan harganya mengikuti. Saat halaman dibuka, cincinnya berputar sendiri sekali dari tajam ke blur.
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
+import { Panah } from './Coretan';
 import { Bilah } from './Iris';
 import { grup, hargaMulai, rupiah } from '@/data/rental';
 
 // Shutter mengikuti bukaan supaya terang fotonya tetap, seperti di kamera sungguhan
 const stop = [
-  { f: '1.8', shutter: '1/2000', kata: 'Latar blur halus, kameranya menonjol.' },
+  { f: '1.8', shutter: '1/2000', kata: 'Latar larut jadi bulatan cahaya. Pas untuk potret dan wisuda.' },
   { f: '2.8', shutter: '1/800', kata: 'Latar masih lembut, bentuk pohon mulai terlihat.' },
   { f: '4', shutter: '1/400', kata: 'Danau dan bukit mulai terbaca.' },
   { f: '5.6', shutter: '1/200', kata: 'Subjek dan suasananya sama-sama terlihat.' },
-  { f: '8', shutter: '1/100', kata: 'Hampir semua bagian tajam, pas untuk pemandangan.' },
-  { f: '11', shutter: '1/50', kata: 'Tajam dari depan sampai ke bukit di belakang.' },
+  { f: '8', shutter: '1/100', kata: 'Hampir semua tajam. Pas untuk liburan dan acara.' },
+  { f: '11', shutter: '1/50', kata: 'Tajam dari depan sampai bukit di belakang.' },
 ] as const;
-
+const AKHIR = stop.length - 1;
 const bukaan = (i: number) => 1 - i * 0.17;
+const LEBAR = '(min-width: 1024px), ((min-width: 640px) and (max-height: 520px))';
+const tataFoto = 'absolute top-[-20vw] left-[-10%] w-[126%] max-w-none lebar:inset-0 lebar:size-full lebar:object-cover lebar:object-right-bottom';
 
 export function Hero() {
-  const [i, setI] = useState(0);
+  const [i, setI] = useState<number>(AKHIR);
   const [siap, setSiap] = useState(false);
-  const [buka, setBuka] = useState(bukaan(0));
-  const terakhir = useRef(bukaan(0));
+  const [buka, setBuka] = useState(bukaan(AKHIR));
+  const terakhir = useRef(bukaan(AKHIR));
+  const disentuh = useRef(false);
+  const latar = useRef<HTMLDivElement>(null);
+
+  const pilih = (n: number) => {
+    disentuh.current = true;
+    setI(n);
+  };
 
   // Bilah lensa bergerak halus ke bukaan yang dipilih
   useEffect(() => {
@@ -45,95 +55,112 @@ export function Hero() {
   useEffect(() => {
     const muat = () => setSiap(true);
     if (document.readyState === 'complete') {
-      const id = setTimeout(muat, 200);
+      const id = setTimeout(muat, 100);
       return () => clearTimeout(id);
     }
     window.addEventListener('load', muat, { once: true });
     return () => window.removeEventListener('load', muat);
   }, []);
 
+  // Demo sekali: dari f/11 ke f/1.8, berhenti kalau pengunjung sudah menyentuh cincinnya
+  useEffect(() => {
+    if (!siap || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let batal = false;
+    let id: ReturnType<typeof setTimeout>;
+    const putar = (n: number) => {
+      if (batal || disentuh.current || n < 0) return;
+      setI(n);
+      id = setTimeout(putar, 230, n - 1);
+    };
+    const foto = Array.from(latar.current?.querySelectorAll('img') ?? []);
+    Promise.all(foto.map((x) => x.decode().catch(() => undefined))).then(() => {
+      if (!batal) id = setTimeout(putar, 700, AKHIR - 1);
+    });
+    return () => {
+      batal = true;
+      clearTimeout(id);
+    };
+  }, [siap]);
+
   const s = stop[i]!;
   // Lensa kit paling lebar f/3.5, jadi f/1.8 dan f/2.8 hanya bisa dengan lensa fix
   const g = i < 2 ? 'bokeh' : 'murah';
 
   return (
-    <section className="wrap grid items-start lg:items-center gap-x-12 gap-y-8 pt-6 pb-16 lebar:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] lebar:py-10 xl:gap-x-20">
-      <div className="min-w-0">
-        <h1 className="font-display text-[clamp(1.9rem,1.1rem+3.4vw,4.1rem)] leading-[1.04] font-bold text-balance">
+    <section className="relative isolate overflow-hidden bg-[#0a1f29] text-white [--background:#0a1f29]">
+      <div ref={latar} className="absolute inset-0 -z-10">
+        {stop.map((x, n) =>
+          n === AKHIR || siap ? (
+            <picture key={x.f}>
+              <source media={LEBAR} srcSet={`/hero/lebar-${x.f}.webp`} />
+              <img src={`/hero/latar-${x.f}.webp`} alt="" fetchPriority={n === AKHIR ? 'high' : 'auto'} className={`${tataFoto} transition-opacity duration-300`} style={{ opacity: n <= i ? 1 : 0 }} />
+            </picture>
+          ) : null,
+        )}
+        <picture>
+          <source media={LEBAR} srcSet="/hero/kamera-lebar.webp" />
+          <img src="/hero/kamera.webp" alt="Tangan memegang Canon 700D di tepi danau" fetchPriority="high" className={tataFoto} />
+        </picture>
+        <div className="absolute inset-0 bg-[linear-gradient(#0a1f29c4,#0a1f2980_30vw,transparent_46vw,transparent_76vw,#0a1f29_102vw)] lebar:bg-[linear-gradient(90deg,#0a1f29eb,#0a1f29d4_38%,transparent_66%)]" />
+      </div>
+
+      <div className="wrap flex flex-col pb-10 lebar:min-h-[min(calc(100dvh-4.5rem),60rem)] lebar:justify-center lebar:py-8">
+        <h1 className="font-display min-h-[95vw] pt-6 text-[clamp(1.75rem,1rem+2.9vw,3.6rem)] leading-[1.14] text-balance max-[330px]:text-[1.3rem] lebar:min-h-0 lebar:max-w-[45%] lebar:pt-0">
           Sewa kamera di Kulon Progo mulai {rupiah(hargaMulai('murah'))}
         </h1>
-        <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-          Canon dan Fujifilm, sudah dengan lensa, dua baterai, charger, memori, dan tas. Bingung pilih lensa? Putar cincinnya dan lihat bedanya di foto.
-        </p>
-        <div className="mt-7 flex flex-wrap gap-3 max-lg:hidden">
-          <Link href={`/booking?paket=${g}`} className="tombol tombol-utama">Booking {grup[g].nama}</Link>
-          <Link href="/kamera" className="tombol tombol-garis">Lihat semua harga</Link>
-        </div>
-      </div>
 
-      <div className="min-w-0 lebar:row-span-2">
-        <div className="relative mx-auto aspect-square w-full overflow-hidden rounded-xl bg-[#5d7480] lebar:aspect-auto lebar:h-[min(calc(100dvh-8rem),52rem)] lebar:min-h-72">
-          {stop.map((x, n) =>
-            n === 0 || siap ? (
-              <Image
-                key={x.f}
-                src={`/hero/latar-${x.f}.webp`}
-                alt=""
-                fill
-                priority={n === 0}
-                sizes="(min-width: 1024px) 48vw, 100vw"
-                className="object-cover object-[50%_62%] transition-opacity duration-300"
-                style={{ opacity: n <= i ? 1 : 0 }}
-              />
-            ) : null,
-          )}
-          <Image src="/hero/kamera.webp" alt="Tangan memegang Canon 700D di tepi danau" fill priority sizes="(min-width: 1024px) 48vw, 100vw" className="object-cover object-[50%_62%]" />
-          <span aria-hidden="true" className="bidik absolute inset-4 bottom-16 text-white/90 sm:inset-6 sm:bottom-18" />
-          <p aria-hidden="true" className="font-display absolute inset-x-0 bottom-0 flex justify-between gap-2 bg-ink px-5 py-3 text-[0.95rem] font-medium tracking-wide text-[#a9f0dc] tabular-nums sm:px-7">
-            <span>{s.shutter}</span>
-            <span>F{s.f}</span>
-            <span>ISO 100</span>
-            <span className="max-[420px]:hidden">EOS 700D</span>
-          </p>
-        </div>
-      </div>
-
-      <div className="min-w-0 self-start">
-        <div className="flex flex-wrap items-center gap-5 min-[280px]:flex-nowrap">
-          <svg viewBox="-51 -51 102 102" aria-hidden="true" className="size-24 shrink-0 sm:size-28">
-            <Bilah buka={buka} />
-          </svg>
-          <div aria-live="polite" className="min-w-0">
-            <p className="font-display text-2xl leading-tight font-bold">
-              {grup[g].nama}
-              <span className="block text-[1.05rem] font-medium text-muted">mulai {rupiah(hargaMulai(g))} per 6 jam</span>
-            </p>
-            <p className="mt-2 min-h-[2.8em] leading-snug">{s.kata}</p>
+        <div className="lebar:mt-7 lebar:max-w-[min(45%,38rem)]">
+          <div className="flex items-center gap-4 sm:gap-6">
+            <svg viewBox="-51 -51 102 102" aria-hidden="true" className="size-20 shrink-0 max-[279px]:hidden sm:size-32 [@media(max-height:520px)]:hidden">
+              <Bilah buka={buka} />
+            </svg>
+            <div role="group" aria-label="Pilih paket" className="grid min-w-0 flex-1 gap-2 min-[420px]:grid-cols-2">
+              {([['bokeh', 0], ['murah', 4]] as const).map(([p, n]) => (
+                <button
+                  key={p}
+                  type="button"
+                  aria-pressed={g === p}
+                  onClick={() => pilih(n)}
+                  className="rounded-xl border-2 border-white/45 px-3.5 py-2.5 text-left leading-snug transition-colors hover:border-white aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-accent-ink"
+                >
+                  <span className="block text-[1.15rem] font-black">{grup[p].nama}</span>
+                  <span className="block">{p === 'bokeh' ? 'Latar blur' : 'Tajam semua'}, {rupiah(hargaMulai(p))}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+          <p aria-live="polite" className="mt-4 min-h-[2.8em] text-lg leading-snug lebar:min-h-[1.4em]">{s.kata}</p>
+          <p aria-hidden="true" className="spidol mt-1 flex items-end gap-2 pl-2 text-[#ffd23f]"><Panah className="h-9 w-10 translate-y-2" />geser, latarnya ikut berubah</p>
+          <input
+            type="range"
+            min={0}
+            max={AKHIR}
+            step={1}
+            value={i}
+            onChange={(e) => pilih(Number(e.target.value))}
+            aria-label="Bukaan lensa"
+            aria-valuetext={`f/${s.f}, ${grup[g].nama}`}
+            className="cincin mt-3"
+          />
+          <div className="mt-1 flex justify-between">
+            {stop.map((x, n) => (
+              <button key={x.f} type="button" tabIndex={-1} onClick={() => pilih(n)} className={`min-h-11 w-[2.75rem] text-center font-bold tabular-nums ${n === i ? 'text-[#ffd23f] underline decoration-[3px] underline-offset-4' : 'text-white/85 hover:text-white'}`}>
+                <span className="sr-only">Bukaan f/</span>{x.f}
+              </button>
+            ))}
+          </div>
+          <div className="mt-4 grid gap-3 min-[420px]:grid-cols-2">
+            <Link href={`/booking?paket=${g}`} className="tombol tombol-utama">Booking {grup[g].nama}</Link>
+            <Link href="/kamera" className="tombol border-2 border-white hover:bg-white hover:text-accent-ink">Lihat semua harga</Link>
           </div>
         </div>
-        <input
-          type="range"
-          min={0}
-          max={5}
-          step={1}
-          value={i}
-          onChange={(e) => setI(Number(e.target.value))}
-          aria-label="Bukaan lensa"
-          aria-valuetext={`f/${s.f}, ${grup[g].nama}`}
-          className="cincin mt-5"
-        />
-        <div className="mt-1 flex justify-between">
-          {stop.map((x, n) => (
-            <button key={x.f} type="button" tabIndex={-1} onClick={() => setI(n)} className={`font-display min-h-11 w-[2.75rem] text-center tabular-nums ${n === i ? 'font-bold text-accent-text' : 'text-muted hover:text-foreground'}`}>
-              <span className="sr-only">Bukaan f/</span>{x.f}
-            </button>
-          ))}
-        </div>
-        <div className="mt-5 grid gap-3 min-[420px]:grid-cols-2 lg:hidden">
-          <Link href={`/booking?paket=${g}`} className="tombol tombol-utama">Booking {grup[g].nama}</Link>
-          <Link href="/kamera" className="tombol tombol-garis">Lihat semua harga</Link>
-        </div>
       </div>
+
+      <p aria-hidden="true" className="absolute right-[max(1.5rem,4vw)] bottom-5 hidden gap-6 rounded-lg bg-[#061219]/85 px-5 py-2.5 font-bold tracking-wide text-[#a9f0dc] tabular-nums lg:flex">
+        <span className="w-[4.2rem]">{s.shutter}</span>
+        <span className="w-[2.8rem]">F{s.f}</span>
+        <span>ISO 100</span>
+      </p>
     </section>
   );
 }

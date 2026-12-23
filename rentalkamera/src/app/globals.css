@@ -11,9 +11,10 @@
 }
 
 /* Palet diambil dari logo Re Rent: badan kamera biru petrol dan enam bilah lensa berwarna */
-:root {
+:root,
+.terang {
   color-scheme: light;
-  --background: #f1f6f6;
+  --background: #edf4f4;
   --surface: #ffffff;
   --surface-2: #dde8ea;
   --foreground: #0f2c3a;
@@ -106,18 +107,20 @@ body {
   padding-inline: clamp(1rem, 4vw, 3rem);
 }
 
-/* Judul: Saira sedikit dilebarkan, seperti angka di badan lensa */
+/* Judul: Dela Gothic One hanya punya satu ketebalan, jangan ditebalkan browser */
 .font-display {
-  font-stretch: 112%;
-  letter-spacing: -0.015em;
+  font-synthesis: none;
+  letter-spacing: -0.01em;
+  word-spacing: 0.14em;
 }
 .h-section {
   font-family: var(--font-judul);
-  font-stretch: 112%;
-  font-weight: 600;
-  font-size: clamp(1.6rem, 1.1rem + 2.1vw, 3rem);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  font-synthesis: none;
+  font-weight: 400;
+  font-size: clamp(1.5rem, 1.05rem + 1.9vw, 2.7rem);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  word-spacing: 0.14em;
   text-wrap: balance;
 }
 
@@ -127,7 +130,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  border-radius: 0.5rem;
+  border-radius: 0.9rem;
   padding: 0.6rem 1.4rem;
   text-align: center;
   font-weight: 700;
@@ -226,11 +229,79 @@ body {
   border-color: var(--accent-text);
   box-shadow: inset 0 0 0 1.5px var(--accent-text);
 }
+/* Kamera yang dipilih dilingkari spidol */
+.pilihan .coretan path {
+  stroke-dasharray: 1.02;
+  stroke-dashoffset: 1.02;
+  opacity: 0;
+}
+.pilihan:has(:checked) .coretan path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition: stroke-dashoffset 0.45s ease-out;
+}
 .pilihan:has(:focus-visible) {
   outline: 3px solid var(--cyan);
   outline-offset: 2px;
 }
 
+}
+
+/* Foto cetak: bingkai putih di mode terang maupun gelap */
+.cetak {
+  background: #fdfdfb;
+  color: #0d2430;
+  padding: 0.7rem 0.7rem 0;
+  box-shadow: 0 1px 2px rgb(6 18 25 / 0.3), 0 14px 30px -12px rgb(6 18 25 / 0.45);
+}
+.cetak figcaption {
+  padding: 0.55rem 0.3rem 0.75rem;
+}
+.spidol {
+  font-family: var(--font-tangan);
+  font-size: 1.55rem;
+  line-height: 1.05;
+}
+.coretan {
+  overflow: visible;
+  filter: url(#spidol);
+}
+/* Coretan digambar saat bagiannya masuk layar */
+.reveal-ready .reveal .coretan path {
+  stroke-dasharray: 1.02;
+  stroke-dashoffset: 1.02;
+}
+.reveal-ready .reveal.is-visible .coretan path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.8s ease-in-out 0.7s;
+}
+
+/* Label harga yang digantung */
+.label-harga {
+  position: relative;
+  background: #fdfdfb;
+  color: #0d2430;
+  padding: 1.35rem 0.5rem 0.6rem;
+  clip-path: polygon(22% 0, 78% 0, 100% 1.1rem, 100% 100%, 0 100%, 0 1.1rem);
+}
+.label-harga::before {
+  content: '';
+  position: absolute;
+  top: 0.4rem;
+  left: 50%;
+  width: 0.6rem;
+  height: 0.6rem;
+  translate: -50%;
+  border-radius: 50%;
+  background: #f0c33f;
+}
+
+/* Nota sewa dengan tepi bawah bergerigi */
+.nota {
+  background: #fdfdfb;
+  color: #0d2430;
+  padding-bottom: 2.4rem;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / 1.2rem 51% repeat-x, linear-gradient(#000 0 0) top / 100% 51% no-repeat;
 }
 
 /* Lubang pinggir rol film */

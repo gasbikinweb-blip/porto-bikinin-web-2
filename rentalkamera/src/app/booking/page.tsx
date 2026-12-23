@@ -23,7 +23,7 @@ export default function HalamanBooking() {
         }}
       />
       <div className="wrap pt-12 pb-16 sm:pt-16 sm:pb-24">
-        <h1 className="h-section text-[clamp(1.9rem,1.1rem+3vw,3.6rem)]">Booking kamera</h1>
+        <h1 className="h-section text-[clamp(1.75rem,1rem+2.7vw,3.3rem)]">Booking kamera</h1>
         <p className="mt-4 mb-10 max-w-2xl text-lg leading-relaxed text-muted">Isi form ini, lalu detailnya terkirim ke WhatsApp admin. Admin yang mengecek jadwal dan mengonfirmasi.</p>
         <FormBooking />
       </div>
@@ -32,9 +32,13 @@ export default function HalamanBooking() {
         <div className="wrap grid gap-12 py-16 sm:py-24 lebar:grid-cols-2 lebar:gap-16">
           <div>
             <h2 className="h-section">Syarat sewa</h2>
-            <ul className="mt-6 divide-y divide-line border-y border-line">
-              {syarat.map((s) => <li key={s} className="py-4 text-lg leading-relaxed">{s}</li>)}
-            </ul>
+            <ol className="mt-7 grid gap-6">
+              {syarat.map((s, n) => (
+                <li key={s} className="flex gap-4 text-lg leading-relaxed">
+                  <span aria-hidden="true" className="spidol w-7 shrink-0 !text-[2.4rem] text-accent-text">{n + 1}</span>{s}
+                </li>
+              ))}
+            </ol>
           </div>
           <div className="flex flex-col">
             <h2 className="h-section">Tempat ambil kamera</h2>

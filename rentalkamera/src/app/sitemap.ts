@@ -6,7 +6,7 @@ export const dynamic = 'force-static';
 
 const url = (path: string) => new URL(path, siteConfig.url).href;
 const gambar: Record<string, string[]> = {
-  '/': ['/foto/toko.webp', '/foto/unit-kami.webp', ...hasil.map((h) => h.src)],
+  '/': ['/foto/toko.webp', '/foto/unit-kami.webp', ...hasil.flatMap((h) => h.foto.map(([src]) => src))],
   '/kamera': Object.keys(namaKamera).map((k) => `/unit/${k}.webp`),
 };
 

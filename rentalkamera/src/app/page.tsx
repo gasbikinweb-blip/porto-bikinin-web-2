@@ -1,9 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { Lingkar } from '@/components/Coretan';
 import { Hero } from '@/components/Hero';
 import { JsonLd } from '@/components/JsonLd';
+import { CheckIcon } from '@/components/icons';
 import { RakKamera } from '@/components/RakKamera';
-import { hasil } from '@/data/rental';
+import { hasil, items, rupiah } from '@/data/rental';
 import { siteConfig } from '@/lib/config';
 
 const isiTas = [
@@ -15,11 +17,7 @@ const isiTas = [
   ['Tas kamera', 'aman dibawa naik motor'],
 ];
 
-const langkah = [
-  ['Isi form booking', 'Pilih kamera, tanggal, jam, dan durasi. Total harganya langsung terlihat.'],
-  ['Kirim ke WhatsApp', 'Detailnya sudah tersusun rapi. Admin mengecek jadwal lalu membalas.'],
-  ['Ambil di Nobon Cell', 'Bawa 2 identitas asli, isi formulir sewa, dan kamera siap dibawa.'],
-];
+const contoh = items.find((i) => i.id === 'bokeh-700d')!;
 
 export default function Beranda() {
   return (
@@ -42,84 +40,121 @@ export default function Beranda() {
       />
       <Hero />
 
-      <section className="bg-surface py-16 sm:py-24">
+      {/* Rak kamera: kuning dari logo, sama di mode terang dan gelap */}
+      <section className="terang bg-[#f0c33f] py-16 text-foreground sm:py-24">
         <div className="wrap">
           <div className="reveal mb-7 flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
             <h2 className="h-section">Enam kamera, pilih durasinya</h2>
-            <Link href="/kamera" className="flex min-h-11 items-center text-lg font-bold text-accent-text underline underline-offset-4">Harga lensa dan tripod</Link>
+            <Link href="/kamera" className="flex min-h-11 items-center text-lg font-bold underline decoration-2 underline-offset-4">Harga lensa dan tripod</Link>
           </div>
-          <div className="reveal"><RakKamera /></div>
+          <RakKamera />
         </div>
       </section>
 
-      <section className="wrap grid items-center gap-10 py-16 sm:py-24 lebar:grid-cols-2 lebar:gap-16">
-        <div className="reveal relative">
-          <Image src="/foto/isi-tas.webp" alt="Kamera, lensa, charger, dan tripod Re Rent yang ditata di meja" width={994} height={1033} sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-square w-full rounded-xl object-cover" />
-        </div>
+      <section className="wrap grid items-center gap-12 py-16 sm:py-24 lebar:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lebar:gap-20">
+        <figure className="cetak reveal -rotate-2">
+          <div className="relative">
+            <Image src="/foto/isi-tas.webp" alt="Kamera, lensa, charger, dan tripod Re Rent yang ditata di meja" width={994} height={1033} sizes="(min-width: 1024px) 50vw, 100vw" className="w-full" />
+            <Lingkar className="top-[59%] left-[23%] h-[21%] w-[20%] text-[#c2331a]" />
+            <Lingkar className="top-[63%] left-[38%] h-[29%] w-[27%] text-[#c2331a]" />
+            <span aria-hidden="true" className="spidol absolute top-[80%] left-[15%] -rotate-3 text-[clamp(1.1rem,4.6vw,2rem)] text-[#a92a13]">charger</span>
+            <span aria-hidden="true" className="spidol absolute top-[93%] left-[37%] rotate-1 text-[clamp(1.1rem,4.6vw,2rem)] text-[#a92a13]">kamera + lensa</span>
+          </div>
+          <figcaption className="spidol">tripod disewa terpisah ya</figcaption>
+        </figure>
         <div className="reveal">
           <h2 className="h-section">Satu tas, tinggal berangkat</h2>
           <p className="mt-4 max-w-lg text-lg leading-relaxed text-muted">Semua paket kamera sudah berisi ini. Tidak ada biaya tambahan untuk baterai atau memori.</p>
-          <dl className="mt-7 grid gap-x-8 sm:grid-cols-2">
+          <ul className="mt-7 grid gap-3">
             {isiTas.map(([a, b]) => (
-              <div key={a} className="border-t border-line py-4">
-                <dt className="font-display text-lg font-bold">{a}</dt>
-                <dd className="text-muted">{b}</dd>
+              <li key={a} className="flex items-start gap-3 text-lg leading-snug">
+                <CheckIcon className="mt-0.5 size-6 shrink-0 text-accent-text" />
+                <span><strong>{a}</strong> <span className="text-muted">{b}</span></span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Lembar contact sheet: selalu gelap di mode terang maupun gelap */}
+      <section className="overflow-hidden bg-ink py-16 text-[#e9f3f4] [--lubang:#e9f3f4] sm:py-24">
+        <div className="wrap mb-10">
+          <h2 className="h-section">Dipotret dengan kamera yang sama</h2>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[#e9f3f4]/80">Dua strip ini hasil Fujifilm X-A10 dan Canon 700D, dua kamera yang bisa Anda sewa di sini.</p>
+        </div>
+        <div tabIndex={0} role="region" aria-label="Contoh hasil foto" className="reveal -mx-3 overflow-x-auto py-5 [scrollbar-color:#e9f3f4_transparent]">
+          <div className="mx-auto grid w-max gap-4 px-6 lg:w-[min(100%,88rem)] lg:-rotate-[1.5deg]">
+            {hasil.map((strip, s) => (
+              <div key={strip.kamera} className={`bg-black ${s ? 'lg:translate-x-10' : ''}`}>
+                <div aria-hidden="true" className="perforasi mt-1.5" />
+                <ul className="grid grid-cols-5 gap-2.5 px-2.5">
+                  {strip.foto.map(([src, alt], n) => (
+                    <li key={src} className="relative w-[46vw] max-w-52 lg:w-auto lg:max-w-none">
+                      <Image src={src} alt={alt} width={800} height={1067} sizes="(min-width: 1024px) 18vw, 13rem" className="aspect-[3/4] w-full object-cover" />
+                      <span aria-hidden="true" className="absolute top-full left-1 text-[0.8rem] font-bold text-[#f5c98a] tabular-nums">{n + 1 + s * 5}A</span>
+                      {n === (s ? 1 : 0) && <Lingkar className="-top-[4%] -left-[5%] z-10 h-[108%] w-[110%] text-[#ffd23f]" />}
+                    </li>
+                  ))}
+                </ul>
+                <p className="flex items-center gap-x-6 px-3.5 pt-6 text-[#f5c98a]">
+                  <span className="text-[0.95rem] font-bold">{strip.kamera}</span>
+                  <span className="spidol text-[#ffd23f]">foto: {strip.oleh}</span>
+                </p>
+                <div aria-hidden="true" className="perforasi mb-1.5" />
               </div>
             ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* Rol film: selalu gelap di mode terang maupun gelap */}
-      <section className="bg-ink py-16 text-[#e9f3f4] [--lubang:#e9f3f4] sm:py-24">
-        <div className="wrap reveal mb-8">
-          <h2 className="h-section">Dipotret dengan kamera yang sama</h2>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[#e9f3f4]/80">Hasil Fujifilm X-A10 dan Canon 700D, dua kamera yang bisa Anda sewa di sini. Geser untuk melihat semuanya.</p>
-        </div>
-        <div tabIndex={0} role="region" aria-label="Contoh hasil foto, bisa digeser" className="overflow-x-auto bg-black [scrollbar-color:#e9f3f4_#000]">
-          <div className="w-max">
-            <div aria-hidden="true" className="perforasi mt-2" />
-            <ul className="flex gap-3 px-3 py-2">
-              {hasil.map((h, n) => (
-                <li key={h.src} className="w-[min(68vw,18rem)]">
-                  <Image src={h.src} alt={h.alt} width={h.w} height={h.h} sizes="18rem" className="aspect-[3/4] w-full object-cover" />
-                  <p className="flex justify-between gap-3 pt-2 text-[0.95rem] text-[#f5c98a]">
-                    <span>{h.kamera}<span className="block text-[#e9f3f4]/75">Foto: {h.oleh}</span></span>
-                    <span aria-hidden="true" className="font-display tabular-nums">{n + 1}A</span>
-                  </p>
-                </li>
-              ))}
-            </ul>
-            <div aria-hidden="true" className="perforasi mb-2" />
           </div>
         </div>
       </section>
 
-      <section className="wrap py-16 sm:py-24">
-        <h2 className="h-section reveal">Dari form sampai kamera di tangan</h2>
-        <ol data-stagger className="mt-10 grid gap-8 md:grid-cols-3 md:gap-10">
-          {langkah.map(([a, b], n) => (
-            <li key={a} className="reveal border-t-[6px] border-badan pt-5">
-              <h3 className="font-display text-xl font-bold">{n + 1}. {a}</h3>
-              <p className="mt-2 text-lg leading-relaxed text-muted">{b}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="bg-surface">
-        <div className="wrap grid items-center gap-10 py-16 sm:py-24 lebar:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lebar:gap-16">
-          <div className="reveal">
-            <h2 className="h-section">Cari papan Nobon Cell</h2>
-            <p className="mt-4 text-lg leading-relaxed text-muted">Kamera diambil dan dikembalikan di sini: pojok perempatan Nagung, Bendungan, Kulon Progo.</p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/booking" className="tombol tombol-utama">Booking kamera</Link>
-              <a href={siteConfig.rute} target="_blank" rel="noopener noreferrer" className="tombol tombol-garis">Buka rute di Maps<span className="sr-only"> (tab baru)</span></a>
+      <section className="wrap overflow-x-clip py-16 sm:py-24">
+        <h2 className="h-section max-w-3xl">Dari form sampai kamera di tangan</h2>
+        <ol className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)_minmax(0,1.25fr)] xl:gap-x-14">
+          <li className="reveal">
+            <Nomor n={1} judul="Isi form booking" />
+            <p className="mt-2 text-lg leading-relaxed text-muted">Totalnya langsung terlihat.</p>
+            <div className="nota mt-6 rotate-[-1.5deg] px-5 pt-5 text-lg drop-shadow-md">
+              <p className="font-black">{contoh.nama}</p>
+              <p className="mt-2 flex justify-between gap-3"><span>12 jam</span><span className="tabular-nums">{rupiah(contoh.harga[1])}</span></p>
+              <p className="mt-3 flex justify-between gap-3 border-t-2 border-dashed border-current/40 pt-3 font-black"><span>Total</span><span className="tabular-nums">{rupiah(contoh.harga[1])}</span></p>
             </div>
-          </div>
-          <Image src="/foto/toko.webp" alt="Tampak depan Nobon Cell dengan papan nama bertulisan ungu dan banner rental kamera" width={1045} height={1033} sizes="(min-width: 1024px) 50vw, 100vw" className="reveal aspect-[5/4] w-full rounded-xl object-cover object-bottom" />
+          </li>
+          <li className="reveal md:mt-14">
+            <Nomor n={2} judul="Kirim ke WhatsApp" />
+            <p className="mt-2 text-lg leading-relaxed text-muted">Pesannya sudah tersusun, admin tinggal cek jadwal.</p>
+            <div className="mt-6 rounded-2xl rounded-tr-sm bg-[#d5f5cd] px-5 py-4 leading-relaxed text-[#12301c] shadow-md">
+              <p>Halo Re Rent, saya mau booking:</p>
+              <p className="mt-2">Kamera: {contoh.nama}<br />Ambil: Sabtu, 09.00 WIB<br />Durasi: 12 jam<br />Kembali: Sabtu, 21.00 WIB</p>
+              <p className="mt-2">Apakah unitnya tersedia?</p>
+            </div>
+            <p className="mt-3 text-muted">Contoh pesan</p>
+          </li>
+          <li className="reveal md:mt-28">
+            <Nomor n={3} judul="Ambil di Nobon Cell" />
+            <p className="mt-2 text-lg leading-relaxed text-muted">Bawa 2 identitas asli ke pojok perempatan Nagung, Bendungan.</p>
+            <figure className="cetak mt-6 rotate-2">
+              <Image src="/foto/toko.webp" alt="Tampak depan Nobon Cell dengan papan nama bertulisan ungu dan banner rental kamera" width={1045} height={1033} sizes="(min-width: 768px) 36vw, 100vw" className="aspect-[5/4] w-full object-cover object-bottom" />
+              <figcaption className="spidol">cari papan yang ini</figcaption>
+            </figure>
+          </li>
+        </ol>
+        <div className="mt-14 flex flex-wrap gap-3">
+          <Link href="/booking" className="tombol tombol-utama text-lg">Booking kamera</Link>
+          <a href={siteConfig.rute} target="_blank" rel="noopener noreferrer" className="tombol tombol-garis">Buka rute di Maps<span className="sr-only"> (tab baru)</span></a>
         </div>
       </section>
     </>
+  );
+}
+
+function Nomor({ n, judul }: { n: number; judul: string }) {
+  return (
+    <h3 className="flex items-center gap-4 text-xl leading-tight font-black">
+      <span className="spidol relative grid size-12 shrink-0 place-items-center !text-[2rem] text-accent-text">
+        {n}
+        <Lingkar className="inset-0 size-full" />
+      </span>
+      {judul}
+    </h3>
   );
 }

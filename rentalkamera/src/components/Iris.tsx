@@ -29,8 +29,8 @@ export function Bilah({ buka, celah = 'var(--background)' }: { buka: number; cel
 
 export function Logo({ className = '' }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-3 ${className}`}>
-      <svg viewBox="0 0 132 116" className="h-11 w-auto shrink-0" aria-hidden="true">
+    <span className={`inline-flex items-center gap-3 max-[279px]:gap-1.5 ${className}`}>
+      <svg viewBox="0 0 132 116" className="h-11 w-auto shrink-0 max-[279px]:h-8" aria-hidden="true">
         <g fill="var(--badan)">
           <rect x="54" y="0" width="26" height="14" rx="4" />
           <rect x="12" y="12" width="14" height="10" rx="5" />
@@ -43,7 +43,7 @@ export function Logo({ className = '' }: { className?: string }) {
         </g>
       </svg>
       <span className="leading-none">
-        <span className="font-display block text-[1.15rem] font-extrabold tracking-wide whitespace-nowrap uppercase">Re Rent</span>
+        <span className="font-display block text-[1.15rem] max-[279px]:text-[0.8rem] whitespace-nowrap uppercase">Re Rent</span>
         <span className="mt-1 hidden text-[0.8rem] whitespace-nowrap min-[360px]:block">Rental kamera Kulon Progo</span>
       </span>
     </span>

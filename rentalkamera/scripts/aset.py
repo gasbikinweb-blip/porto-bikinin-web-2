@@ -40,7 +40,17 @@ def hero():
     area = asli[655:725, 60:975]
     tulisan[655:725, 60:975] = (area.min(axis=2) > 205).astype(np.uint8) * 255
     tulisan = cv2.dilate(tulisan, np.ones((9, 9), np.uint8))
-    bersih = cv2.inpaint(asli, tulisan, 5, cv2.INPAINT_TELEA)
+    # Ditambal gradasi tegak per kolom; inpaint biasa meninggalkan garis lurus di tengah tulisan
+    isi = asli.astype(np.float64)
+    baris = np.arange(h)
+    for x in np.flatnonzero(tulisan.any(axis=0)):
+        kena = tulisan[:, x] > 0
+        for c in range(3):
+            isi[kena, x, c] = np.interp(baris[kena], baris[~kena], asli[~kena, x, c])
+    isi = cv2.GaussianBlur(isi, (0, 0), 3)
+    tepi = cv2.GaussianBlur(tulisan, (0, 0), 1.5)[:, :, None] / 255
+    tepi = np.maximum(tepi, tulisan[:, :, None] / 255)
+    bersih = (asli * (1 - tepi) + isi * tepi).astype(np.uint8)
 
     # Garis luar kasar tangan + kamera, lalu dirapikan GrabCut
     garis = np.array([[0, 1690], [95, 1590], [205, 1440], [255, 1400], [325, 1385], [395, 1275], [388, 1115], [440, 975],
@@ -62,7 +72,11 @@ def hero():
     halus = cv2.GaussianBlur(cv2.erode(masker, k(3)), (0, 0), 1.3)
 
     depan = np.dstack([bersih[:, :, ::-1], halus])
-    simpan(Image.fromarray(depan), 'hero/kamera.webp', 1200, 78)
+    simpan(Image.fromarray(depan), 'hero/kamera.webp', 1200, 80)
+    # Versi layar lebar: kamera di kanan, latar disambung ke kiri untuk tempat tulisan. Dua file ini berukuran sama.
+    atas, bawah = 400, 1590
+    kosong = np.zeros((bawah - atas, w, 4), np.uint8)
+    simpan(Image.fromarray(np.hstack([kosong, depan[atas:bawah]])), 'hero/kamera-lebar.webp', 2880, 80)
 
     # Latar tanpa tangan & kamera, supaya warna gelapnya tidak bocor ke blur
     lubang = cv2.dilate(masker, k(31))
@@ -71,14 +85,30 @@ def hero():
     isi = cv2.resize(cv2.inpaint(kecil, lk, 7, cv2.INPAINT_TELEA), (w, h), interpolation=cv2.INTER_CUBIC)
     a = cv2.GaussianBlur(lubang, (0, 0), 4)[:, :, None] / 255
     latar = bersih * (1 - a) + isi * a
-    terang = (latar / 255) ** 2.6  # ruang terang supaya titik cahaya jadi bulatan bokeh
-    for f, r in (('1.8', 34), ('2.8', 21), ('4', 12), ('5.6', 6), ('8', 2), ('11', 0)):
-        g = latar
-        if r:
-            cakram = k(2 * r + 1).astype(np.float64)
-            g = 255 * cv2.filter2D(terang, -1, cakram / cakram.sum(), borderType=cv2.BORDER_REFLECT) ** (1 / 2.6)
-        g = Image.fromarray(np.clip(g, 0, 255).astype(np.uint8)[:, :, ::-1])
-        simpan(g, f'hero/latar-{f}.webp', 1200 if r < 5 else 900, 76 if r < 5 else 86)
+    terang = (latar / 255) ** 2.4  # ruang terang, seperti cahaya di sensor
+    # Kilau air dan celah daun dikuatkan supaya menjadi bulatan bokeh
+    lum = cv2.cvtColor(latar.astype(np.uint8), cv2.COLOR_BGR2GRAY).astype(np.float64) / 255
+    kilau = np.clip(lum - cv2.GaussianBlur(lum, (0, 0), 14) - 0.13, 0, 1) * (1 - a[:, :, 0])
+    sumber = terang * (1 + 26 * kilau[:, :, None])
+
+    def fokus(r):
+        if not r:
+            return np.clip(latar * 1.45 - cv2.GaussianBlur(latar, (0, 0), 2.2) * 0.45, 0, 255)
+        cakram = k(2 * r + 1).astype(np.float64)
+        g = cv2.filter2D(sumber if r > 15 else terang, -1, cakram / cakram.sum(), borderType=cv2.BORDER_REFLECT)
+        return 255 * np.clip(g, 0, 1) ** (1 / 2.4)
+
+    gambar = {r: fokus(r) for r in (60, 36, 20, 9, 3, 0)}
+    pudar = np.clip((np.arange(w) - (w - 170)) / 170, 0, 1)[None, :, None]  # sambungan kiri selalu sedikit blur
+    for f, r in (('1.8', 60), ('2.8', 36), ('4', 20), ('5.6', 9), ('8', 3), ('11', 0)):
+        g = gambar[r]
+        ke_rgb = lambda x: Image.fromarray(np.clip(x, 0, 255).astype(np.uint8)[:, :, ::-1])
+        mutu = 72 if r < 5 else 84
+        simpan(ke_rgb(g), f'hero/latar-{f}.webp', 1200 if r < 5 else 900, mutu)
+        kiri = g[:, ::-1]
+        if r < 20:
+            kiri = g[:, ::-1] * pudar + gambar[20][:, ::-1] * (1 - pudar)
+        simpan(ke_rgb(np.hstack([kiri, g])[atas:bawah]), f'hero/lebar-{f}.webp', 2400 if r < 5 else 1600, mutu)
 
 
 def unit():
