@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+.env*
+!.env.example
+npm-debug.log*
+.DS_Store
+.vercel
+.claude/
+
+# Bahan mentah Instagram @mebel_jepara_indah, hasil olahan ada di public/
+/assets mebel_jepara_indah/
+informasi.txt
+/AGENTS.md
