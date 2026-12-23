@@ -21,7 +21,7 @@ export const siteConfig = {
   description:
     'Sewa kamera Canon dan Fujifilm di Kulon Progo mulai Rp35.000 per 6 jam, lengkap dengan lensa, 2 baterai, charger, memori, dan tas. Booking lewat WhatsApp.',
   // TODO: ganti dengan domain asli
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://porto-rentalkamera.vercel.app',
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://porto-rerent-kulonprogo.vercel.app',
   waNumber,
   cfAnalyticsToken,
   waDisplay: '0813-4129-3090',
