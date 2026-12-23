@@ -1,0 +1,272 @@
+@import 'tailwindcss';
+
+/* Mode gelap mengikuti atribut data-theme di <html> (dipasang public/theme-init.js) */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* Dua kolom: layar lebar, atau HP yang dimiringkan */
+@custom-variant lebar {
+  @media (min-width: 1024px), ((min-width: 640px) and (max-height: 520px)) {
+    @slot;
+  }
+}
+
+/* Palet diambil dari logo Re Rent: badan kamera biru petrol dan enam bilah lensa berwarna */
+:root {
+  color-scheme: light;
+  --background: #f1f6f6;
+  --surface: #ffffff;
+  --surface-2: #dde8ea;
+  --foreground: #0f2c3a;
+  --muted: #48616d;
+  --line: rgb(15 44 58 / 0.16);
+  --accent: #f27550;
+  --accent-ink: #0d2430;
+  --accent-text: #b03f1c;
+  --badan: #154156;
+  --ink: #0d2734;
+  --coral: #f27550;
+  --teal: #00a996;
+  --cyan: #14a4da;
+  --biru: #0c69b0;
+  --ungu: #99599f;
+  --kuning: #e2b83c;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --background: #0a1b24;
+  --surface: #10272f;
+  --surface-2: #1d3c4a;
+  --foreground: #e9f3f4;
+  --muted: #a3bac3;
+  --line: rgb(233 243 244 / 0.17);
+  --accent-text: #ff9a78;
+  --badan: #d5e6ea;
+  --ink: #061219;
+  --biru: #3c93d8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
+  --color-badan: var(--badan);
+  --color-ink: var(--ink);
+  --color-coral: var(--coral);
+  --color-teal: var(--teal);
+  --color-kuning: var(--kuning);
+  --color-wa: #1f7a45;
+  --font-sans: var(--font-teks);
+  --font-display: var(--font-judul);
+}
+
+html {
+  font-size: 106.25%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+/* Layar sangat lebar (2K sampai 8K dan seterusnya): semua ukuran rem ikut layar */
+@media (min-width: 2125px) {
+  html {
+    font-size: max(106.25%, min(0.8vw, 1.42vh));
+  }
+}
+/* Layar sangat kecil (jam tangan): tata letak 240px dikecilkan utuh */
+@media (max-width: 240px) {
+  html {
+    font-size: 7vw;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+/* Di dalam layer supaya kelas Tailwind (hidden, min-h-*, dll.) tetap bisa menimpanya */
+@layer components {
+.wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 88rem;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+}
+
+/* Judul: Saira sedikit dilebarkan, seperti angka di badan lensa */
+.font-display {
+  font-stretch: 112%;
+  letter-spacing: -0.015em;
+}
+.h-section {
+  font-family: var(--font-judul);
+  font-stretch: 112%;
+  font-weight: 600;
+  font-size: clamp(1.6rem, 1.1rem + 2.1vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.tombol {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 0.5rem;
+  padding: 0.6rem 1.4rem;
+  text-align: center;
+  font-weight: 700;
+  line-height: 1.2;
+  transition: filter 0.2s, background-color 0.2s;
+}
+.tombol-utama {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.tombol-utama:hover {
+  filter: brightness(1.07);
+}
+.tombol-garis {
+  border: 1.5px solid var(--foreground);
+}
+.tombol-garis:hover {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+/* Sudut bingkai jendela bidik, sama seperti di logo */
+.bidik {
+  --s: 1.6rem;
+  --t: 3px;
+  background:
+    linear-gradient(currentColor 0 0) 0 0 / var(--s) var(--t),
+    linear-gradient(currentColor 0 0) 0 0 / var(--t) var(--s),
+    linear-gradient(currentColor 0 0) 100% 0 / var(--s) var(--t),
+    linear-gradient(currentColor 0 0) 100% 0 / var(--t) var(--s),
+    linear-gradient(currentColor 0 0) 0 100% / var(--s) var(--t),
+    linear-gradient(currentColor 0 0) 0 100% / var(--t) var(--s),
+    linear-gradient(currentColor 0 0) 100% 100% / var(--s) var(--t),
+    linear-gradient(currentColor 0 0) 100% 100% / var(--t) var(--s);
+  background-repeat: no-repeat;
+}
+
+/* Cincin bukaan lensa: input range biasa dengan gerigi seperti cincin lensa */
+.cincin {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 3.25rem;
+  cursor: grab;
+  border-radius: 0.5rem;
+  background:
+    linear-gradient(rgb(255 255 255 / 0.16), transparent 30%, transparent 65%, rgb(0 0 0 / 0.45)),
+    repeating-linear-gradient(90deg, #0b1a22 0 3px, #2c4552 3px 8px);
+}
+.cincin:active {
+  cursor: grabbing;
+}
+.cincin::-webkit-slider-thumb {
+  appearance: none;
+  width: 2.75rem;
+  height: 3.25rem;
+  border-radius: 0.5rem;
+  border: 4px solid var(--background);
+  background: linear-gradient(90deg, transparent 45%, var(--accent-ink) 45% 55%, transparent 55%) var(--accent);
+}
+.cincin::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 2.75rem;
+  height: 3.25rem;
+  border-radius: 0.5rem;
+  border: 4px solid var(--background);
+  background: linear-gradient(90deg, transparent 45%, var(--accent-ink) 45% 55%, transparent 55%) var(--accent);
+}
+
+/* Isian form */
+.isian {
+  width: 100%;
+  min-height: 3.25rem;
+  border-radius: 0.5rem;
+  border: 1.5px solid color-mix(in srgb, var(--foreground) 45%, transparent);
+  background: var(--surface);
+  padding: 0.6rem 0.9rem;
+  color: var(--foreground);
+}
+.isian[aria-invalid='true'] {
+  border-color: var(--accent-text);
+}
+.pilihan {
+  position: relative;
+  display: flex;
+  cursor: pointer;
+  border-radius: 0.5rem;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.pilihan:hover {
+  border-color: var(--muted);
+}
+.pilihan:has(:checked) {
+  border-color: var(--accent-text);
+  box-shadow: inset 0 0 0 1.5px var(--accent-text);
+}
+.pilihan:has(:focus-visible) {
+  outline: 3px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+}
+
+/* Lubang pinggir rol film */
+.perforasi {
+  height: 1.1rem;
+  background: repeating-linear-gradient(90deg, transparent 0 0.55rem, var(--lubang) 0.55rem 1.35rem, transparent 1.35rem 1.9rem) center / auto 0.65rem repeat-x;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .faq-plus {
+  transform: rotate(45deg);
+}
+
+@keyframes naik {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+.reveal-ready .reveal:not(.is-visible) {
+  opacity: 0;
+}
+.reveal.is-visible {
+  animation: naik 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
