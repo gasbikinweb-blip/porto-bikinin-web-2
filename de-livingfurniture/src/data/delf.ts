@@ -1,234 +1,356 @@
-// Konten website De Living Furniture. Sumber: caption & foto Instagram @de.livingfurniture (Sep 2025 – Des 2026).
-// Tidak ada harga, angka, atau testimoni karangan. Poster "Promo Hemat" (berisi harga promo) sengaja tidak dipakai.
+// Konten website De Living Furniture. Sumber: caption, foto, dan video Instagram @de.livingfurniture (Sep 2025 – Des 2026).
+// Tidak ada harga atau testimoni karangan. Bahan, finishing, dan ukuran hanya ditulis bila disebut di caption.
 import { highlights, posts, type HighlightItem, type Media } from './media.generated';
 
 export const site = {
   name: 'De Living Furniture',
-  short: 'DLF',
-  tagline: 'Custom furniture kayu jati',
   city: 'Jepara, Jawa Tengah',
   instagram: 'https://www.instagram.com/de.livingfurniture/',
   igHandle: '@de.livingfurniture',
   maps: 'https://www.google.com/maps/search/?api=1&query=Jepara%2C%20Jawa%20Tengah',
+  mapsEmbed: 'https://www.google.com/maps?q=Jepara%2C%20Jawa%20Tengah&z=12&hl=id&output=embed',
 } as const;
 
+/** Tiga halaman website */
 export const navLinks = [
-  { href: '#tentang', label: 'Tentang' },
-  { href: '#koleksi', label: 'Koleksi' },
-  { href: '#produksi', label: 'Produksi' },
-  { href: '#testimoni', label: 'Testimoni' },
-  { href: '#sorotan', label: 'Sorotan' },
-  { href: '#proses', label: 'Cara pesan' },
-  { href: '#kontak', label: 'Kontak' },
+  { href: '/', label: 'Beranda' },
+  { href: '/koleksi/', label: 'Koleksi' },
+  { href: '/pesan/', label: 'Cara pesan & kontak' },
 ] as const;
 
-export type Category = 'makan' | 'kursi' | 'tamu' | 'tidur' | 'simpan' | 'lainnya';
+export type Category = 'makan' | 'kursi' | 'bar' | 'tamu' | 'tidur' | 'simpan' | 'lain';
 
 export const categories: { id: Category | 'semua'; label: string }[] = [
   { id: 'semua', label: 'Semua' },
   { id: 'makan', label: 'Set meja makan' },
-  { id: 'kursi', label: 'Kursi' },
-  { id: 'tamu', label: 'Sofa & ruang tamu' },
-  { id: 'tidur', label: 'Kamar tidur' },
+  { id: 'kursi', label: 'Kursi makan & kafe' },
+  { id: 'bar', label: 'Kursi bar' },
   { id: 'simpan', label: 'Bufet, lemari & meja TV' },
-  { id: 'lainnya', label: 'Meja & lainnya' },
+  { id: 'tidur', label: 'Dipan & nakas' },
+  { id: 'tamu', label: 'Sofa & ruang tamu' },
+  { id: 'lain', label: 'Meja kecil & pintu' },
 ];
 
 type Spec = { label: string; value: string };
-
 export type Product = {
   slug: string;
   name: string;
   category: Category;
-  /** Ringkasan dari caption Instagram */
+  /** Baris kecil di kartu: ukuran atau ciri utama */
+  place: string;
   text: string;
   specs: Spec[];
-  codes: string[];
+  /** Ukurannya tertulis di Instagram */
+  berukuran: boolean;
 };
 
-const list: Product[] = [
-  {"slug": "set-meja-makan-jati", "name": "Set Meja Makan Jati", "category": "makan", "text": "Set meja makan kayu jati dengan kursi berjok, bisa custom ukuran meja, jumlah kursi, warna finishing, dan cover busa.", "specs": [{"label": "Material", "value": "Kayu jati"}, {"label": "Finishing", "value": "Natural / walnut (bisa request)"}, {"label": "Custom", "value": "Ukuran, jumlah kursi, jok"}], "codes": ["DSPazHJCdj-", "DS9MaxLiZIG", "DTDB9-FiVXZ", "DWWVUUiCV6A", "DW3h8exiTQ7", "Dfx7-F2TbmX"]},
-  {"slug": "set-meja-makan-200", "name": "Set Meja Makan 200 × 80", "category": "makan", "text": "Set meja makan jati ukuran besar untuk keluarga atau resto, kursi berjok kain oscar.", "specs": [{"label": "Material", "value": "Kayu jati, busa & kain jok oscar"}, {"label": "Finishing", "value": "Salak brown / custom"}, {"label": "Ukuran", "value": "Meja 200 × 80 × 75 cm, kursi standar"}], "codes": ["DW7uqa6ibHj"]},
-  {"slug": "set-meja-makan-180", "name": "Set Meja Makan 180 × 80", "category": "makan", "text": "Set meja makan jati dengan kursi berjok warna cerah, finishing walnut glossy.", "specs": [{"label": "Material", "value": "Kayu jati & kain jok oscar"}, {"label": "Finishing", "value": "Walnut glossy (bisa request)"}, {"label": "Ukuran", "value": "Meja 180 × 80 × 75 cm"}], "codes": ["DXRBLrIiany"]},
-  {"slug": "set-meja-makan-120", "name": "Set Meja Makan 120 × 80", "category": "makan", "text": "Set meja makan ringkas untuk rumah, resto, atau cafe dari kayu jati.", "specs": [{"label": "Material", "value": "Kayu jati, jok busa & kain oscar"}, {"label": "Finishing", "value": "Salak brown"}, {"label": "Ukuran", "value": "Meja 120 × 80 × 75 cm"}], "codes": ["DXi7nBsCcoj"]},
-  {"slug": "set-kursi-selly", "name": "Set Meja Makan Kursi Selly", "category": "makan", "text": "Set meja makan panjang dengan kursi Selly berjok busa, cocok untuk ruang makan besar maupun resto.", "specs": [{"label": "Material", "value": "Kayu jati solid & jok busa oscar"}, {"label": "Finishing", "value": "Walnut doff (bisa request)"}, {"label": "Ukuran", "value": "Meja 200 × 90 × 75 cm"}], "codes": ["DW7s89NCZ7E"]},
-  {"slug": "set-top-marmer", "name": "Set Meja Makan Top Marmer", "category": "makan", "text": "Meja makan berkaki jati dengan top marmer, dipadukan kursi berjok sesuai pilihan.", "specs": [{"label": "Material", "value": "Kayu jati solid & marmer"}, {"label": "Finishing", "value": "Walnut / natural (bisa request)"}, {"label": "Ukuran", "value": "Meja 120 × 80 × 75 cm atau 160 × 80 × 75 cm"}], "codes": ["DWu-mfSCYjW", "DXdhS9gCU06"]},
-  {"slug": "dining-chair-marmer", "name": "Dining Set Marmer Cream", "category": "makan", "text": "Produk baru: kursi makan lengkung berjok foam dengan meja top marmer cream.", "specs": [{"label": "Material", "value": "Kayu jati, marmer cream, foam"}, {"label": "Finishing", "value": "Warna by request"}, {"label": "Ukuran", "value": "By request"}], "codes": ["DgCC3knIyxi"]},
-  {"slug": "set-meja-bundar-rotan", "name": "Set Meja Bundar Kursi Rotan", "category": "makan", "text": "Meja makan bundar dengan kursi sandaran rotan, hangat untuk ruang makan kecil.", "specs": [{"label": "Material", "value": "Kayu jati"}, {"label": "Finishing", "value": "Walnut / custom"}, {"label": "Ukuran", "value": "Meja diameter 100 cm"}], "codes": ["DW73EODCQsP"]},
-  {"slug": "set-meja-bulat-salur", "name": "Set Meja Bulat Kaki Salur", "category": "makan", "text": "Meja makan top bulat dengan kaki bermotif salur, kursi bisa disesuaikan.", "specs": [{"label": "Material", "value": "Kayu jati"}, {"label": "Finishing", "value": "Bisa request"}], "codes": ["Dci6pGjJHvf"]},
-  {"slug": "set-meja-oval", "name": "Set Meja Makan Oval & Bundar", "category": "makan", "text": "Pilihan meja makan oval dan bundar dengan kursi berjok untuk ruang makan modern.", "specs": [{"label": "Material", "value": "Kayu jati"}, {"label": "Finishing", "value": "Bisa request"}], "codes": ["DWWVh5biQ_V", "DWWVoWHie_1", "DWlyOPqiS8l", "DWlyQBgCRq4"]},
-  {"slug": "set-meja-hitam", "name": "Set Meja Makan Nuansa Gelap", "category": "makan", "text": "Set meja makan dengan finishing gelap dan kursi berjok terang, tampil kontras dan elegan.", "specs": [{"label": "Material", "value": "Kayu jati"}, {"label": "Finishing", "value": "Hitam / gelap (bisa request)"}], "codes": ["DTDC7_XCQf9", "DTDCHXxCWmU", "DTDCautCUVS", "DTDCg7bCbew", "DTDCmhUiZE3"]},
-  {"slug": "living-dining-set", "name": "Dining Set dengan Bench", "category": "makan", "text": "Set meja makan jati dengan bangku panjang berjok, berbagai model bisa custom.", "specs": [{"label": "Material", "value": "Kayu jati & cover busa by request"}, {"label": "Finishing", "value": "By request"}, {"label": "Ukuran", "value": "By request"}], "codes": ["Df6yZOIo73o"]},
-  {"slug": "set-top-trembesi", "name": "Set Meja Top Trembesi Utuh", "category": "makan", "text": "Meja makan dengan top kayu trembesi utuh; kaki meja dan kursi dari kayu jati.", "specs": [{"label": "Material", "value": "Top trembesi, kaki & kursi jati"}, {"label": "Finishing", "value": "Natural"}], "codes": ["DglAIqLTsxF"]},
-  {"slug": "hiroshima-chair", "name": "Hiroshima Chair", "category": "kursi", "text": "Kursi jati solid berlengan melengkung untuk ruang makan, cafe, dan resto. Warna finishing dan cover busa bisa custom.", "specs": [{"label": "Material", "value": "Kayu jati solid"}, {"label": "Finishing", "value": "Salak brown (bisa request)"}], "codes": ["DSPaJVIiRqo", "DXdhI1jiQ2J", "DgM6POmG_T8"]},
-  {"slug": "hiroshima-rotan", "name": "Hiroshima Chair Rotan", "category": "kursi", "text": "Versi Hiroshima dengan sandaran rotan alami, cocok untuk kursi makan, cafe, dan resto.", "specs": [{"label": "Material", "value": "Kayu jati & rotan alami"}, {"label": "Finishing", "value": "Salak (bisa request)"}, {"label": "Ukuran", "value": "Standar"}], "codes": ["DXqid0LiYGC"]},
-  {"slug": "kursi-kevin", "name": "Kursi Kevin", "category": "kursi", "text": "Kursi jati dengan sandaran rotan alami dan jok kain, finishing hitam doff.", "specs": [{"label": "Material", "value": "Kayu jati, rotan alami, jok oscar"}, {"label": "Finishing", "value": "Hitam doff (bisa request)"}, {"label": "Ukuran", "value": "Standar"}], "codes": ["DXRA7rAieWl"]},
-  {"slug": "kursi-retro-rotan", "name": "Kursi Retro Rotan", "category": "kursi", "text": "Kursi retro kombinasi rotan alami untuk cafe, resto, hotel, atau villa.", "specs": [{"label": "Material", "value": "Kayu jati & rotan alami"}, {"label": "Finishing", "value": "Salak doff (bisa request)"}, {"label": "Jok", "value": "Kain kanvas (bisa request)"}], "codes": ["DTpKinliV5g", "DXOA9-vCdmd"]},
-  {"slug": "kursi-cafe-rotan", "name": "Kursi Cafe Rotan", "category": "kursi", "text": "Kursi rotan dan jati yang cocok untuk usaha cafe, resto, dan hotel.", "specs": [{"label": "Material", "value": "Rotan & kayu jati, busa"}, {"label": "Finishing", "value": "Natural melamin"}, {"label": "Ukuran", "value": "Standar"}], "codes": ["DXLPYI7CS7u", "Dci6EzMp5P1"]},
-  {"slug": "kursi-serba-guna-rotan", "name": "Kursi Serba Guna Rotan", "category": "kursi", "text": "Kursi lengan dengan anyaman rotan alami, ringan dan serba guna.", "specs": [{"label": "Material", "value": "Kayu jati & rotan alami"}, {"label": "Finishing", "value": "Salak doff"}], "codes": ["DXVV8QBE6An"]},
-  {"slug": "kursi-makan-rotan", "name": "Kursi Makan Rotan Jok Kanvas", "category": "kursi", "text": "Kursi makan jati dengan sandaran rotan alami dan dudukan foam kain kanvas.", "specs": [{"label": "Material", "value": "Kayu jati, rotan alami, foam"}, {"label": "Finishing", "value": "Natural (bisa request)"}, {"label": "Ukuran", "value": "Standar"}], "codes": ["DXtEBcvCT49"]},
-  {"slug": "kursi-makan-oscar", "name": "Kursi Makan Jok Oscar", "category": "kursi", "text": "Kursi makan, cafe, atau resto dari kayu jati dengan jok kain oscar.", "specs": [{"label": "Material", "value": "Kayu jati & kain jok oscar"}, {"label": "Finishing", "value": "Salak brown"}, {"label": "Ukuran", "value": "Standar"}], "codes": ["DW7tBBYiXXF"]},
-  {"slug": "kursi-cafe-bludru", "name": "Kursi Cafe Jok Bludru", "category": "kursi", "text": "Kursi cafe dan resto berjok busa bludru, warna kain bisa dipilih.", "specs": [{"label": "Material", "value": "Kayu jati & busa bludru"}, {"label": "Finishing", "value": "Natural (bisa request)"}], "codes": ["DXYVqfdCWvn"]},
-  {"slug": "kursi-black-doff", "name": "Kursi Makan Black Doff", "category": "kursi", "text": "Kursi makan jok busa dengan rangka finishing black doff.", "specs": [{"label": "Material", "value": "Kayu jati & jok busa"}, {"label": "Finishing", "value": "Black doff"}], "codes": ["DTpMbz-ie1y", "DchvFlIJOaL"]},
-  {"slug": "kursi-rangka-hitam", "name": "Kursi Makan Rangka Hitam", "category": "kursi", "text": "Kursi makan rangka hitam dengan jok krem yang empuk.", "specs": [{"label": "Material", "value": "Kayu jati"}, {"label": "Finishing", "value": "Hitam"}], "codes": ["DSO_FRFifi5", "DSO_mCeCfvk", "DSO_vV9CVnk"]},
-  {"slug": "kursi-berlengan", "name": "Kursi Makan Berlengan", "category": "kursi", "text": "Kursi makan berlengan dengan jok penuh, nyaman untuk duduk lama.", "specs": [{"label": "Material", "value": "Kayu jati & jok busa"}, {"label": "Finishing", "value": "Bisa request"}], "codes": ["DSOyY-RiXWM", "DTpJ25-iXvV", "DTpKTiTCSXo", "DXRLJ8LCYQ9"]},
-  {"slug": "kursi-jok-penuh", "name": "Kursi Makan Jok Penuh", "category": "kursi", "text": "Kursi makan dengan sandaran dan dudukan berjok penuh, tampil mewah.", "specs": [{"label": "Material", "value": "Kayu jati & jok busa"}, {"label": "Finishing", "value": "Bisa request"}], "codes": ["DXRL3ZaiVWJ", "DcgRQ44pai-"]},
-  {"slug": "kursi-kaki-silang", "name": "Kursi Makan Kaki Silang", "category": "kursi", "text": "Kursi makan jati dengan rangka kaki menyilang dan jok kain.", "specs": [{"label": "Material", "value": "Kayu jati"}, {"label": "Finishing", "value": "Natural"}], "codes": ["DTpMTYTCXGw"]},
-  {"slug": "armchair-jati", "name": "Armchair Jati", "category": "kursi", "text": "Kursi santai berlengan dengan jok krem, cocok untuk ruang tamu atau lobi.", "specs": [{"label": "Material", "value": "Kayu jati & jok busa"}, {"label": "Finishing", "value": "Natural"}], "codes": ["DSPZ2vHCXr6", "DSPakbhiRU5"]},
-  {"slug": "kursi-minimalis", "name": "Kursi Minimalis Jati", "category": "kursi", "text": "Kursi jati minimalis untuk cafe, hotel, villa, resto, maupun rumah.", "specs": [{"label": "Material", "value": "Kayu jati"}, {"label": "Finishing", "value": "Natural"}], "codes": ["DPJAF_QiQde"]},
-  {"slug": "kursi-bar", "name": "Kursi Bar & Stool", "category": "kursi", "text": "Kursi bar dan stool jati untuk meja bar, dapur, atau cafe.", "specs": [{"label": "Material", "value": "Kayu jati"}, {"label": "Finishing", "value": "Natural"}], "codes": ["DSOwL5TCfJ1", "DTpKBv4iWBj", "DTpMnWkiZvv"]},
-  {"slug": "kursi-stainless", "name": "Kursi Stainless", "category": "kursi", "text": "Kursi rangka stainless dengan sandaran rotan, fungsional untuk cafe dan kantor.", "specs": [{"label": "Material", "value": "Stainless, rotan, jok"}, {"label": "Finishing", "value": "Bisa request"}], "codes": ["DcqjMw8JKQL"]},
-  {"slug": "sofa-tamu", "name": "Sofa Tamu Custom", "category": "tamu", "text": "Sofa berangka kayu jati dengan busa empuk; ukuran, bentuk, dan warna kain bisa custom.", "specs": [{"label": "Material", "value": "Rangka jati, busa, kain bludru/fabric"}, {"label": "Model", "value": "2 seater, 3 seater, lengkung"}], "codes": ["DXLaVpLCUVg", "DdNFE_dzIGX", "DeV8oTbJIBr", "DeV8p-upLXh", "DeV8r3eJnip"]},
-  {"slug": "sofa-l", "name": "Sofa Tamu Bentuk L", "category": "tamu", "text": "Sofa sudut bentuk L untuk ruang keluarga, ukuran dan warna kain bisa custom.", "specs": [{"label": "Material", "value": "Rangka jati, busa, fabric"}, {"label": "Finishing", "value": "Bisa request"}], "codes": ["DXLau-dCZhm"]},
-  {"slug": "set-meja-tamu-rotan", "name": "Set Meja Tamu Rotan", "category": "tamu", "text": "Set kursi dan meja tamu jati kombinasi rotan asli.", "specs": [{"label": "Material", "value": "Kayu jati & rotan asli"}, {"label": "Finishing", "value": "Bisa request"}], "codes": ["Dchvmw-pCVS"]},
-  {"slug": "set-kursi-tamu-jati", "name": "Set Kursi Tamu Jati", "category": "tamu", "text": "Set kursi tamu minimalis kayu jati; warna, ukuran, formasi, dan cover busa bisa custom.", "specs": [{"label": "Material", "value": "Kayu jati & busa"}, {"label": "Finishing", "value": "Bisa request"}], "codes": ["DgSOF-Uo5eO", "DgkRPWYpNU_"]},
-  {"slug": "set-kursi-teras", "name": "Set Kursi Teras", "category": "tamu", "text": "Set kursi teras dengan meja samping dari kayu jati dan rotan asli.", "specs": [{"label": "Material", "value": "Kayu jati & rotan asli"}, {"label": "Finishing", "value": "Pilih sendiri"}], "codes": ["DgUEgSHI2AJ"]},
-  {"slug": "bench-laci", "name": "Bench Laci Serba Guna", "category": "tamu", "text": "Bangku berjok dengan laci penyimpanan, bisa di ruang tamu, kamar, atau teras.", "specs": [{"label": "Material", "value": "Kayu jati & kain jok oscar"}, {"label": "Finishing", "value": "Natural (bisa request)"}, {"label": "Ukuran", "value": "P 100 × L 30 × T 40 cm"}], "codes": ["DXLPeNNCUwh", "DeV8kq4pfQQ"]},
-  {"slug": "lounger-rotan", "name": "Lounger Rotan Sintetis", "category": "tamu", "text": "Kursi rebah untuk teras atau tepi kolam, anyaman rotan sintetis.", "specs": [{"label": "Material", "value": "Rotan sintetis & kayu jati"}, {"label": "Finishing", "value": "Natural"}, {"label": "Ukuran", "value": "170 × 60 cm"}], "codes": ["DXVWT7SE-VA"]},
-  {"slug": "dipan-rotan", "name": "Dipan Rotan & Nakas", "category": "tidur", "text": "Dipan minimalis kombinasi rotan dengan nakas rotan yang serasi.", "specs": [{"label": "Material", "value": "Kayu jati & rotan"}, {"label": "Finishing", "value": "Salak doff (bisa request)"}, {"label": "Ukuran", "value": "200 × 200 cm"}], "codes": ["DXK-NqNk0Rb"]},
-  {"slug": "dipan-jok-nakas", "name": "Dipan Jok Busa & Nakas", "category": "tidur", "text": "Dipan jati dengan sandaran berjok busa, lengkap dengan nakas.", "specs": [{"label": "Material", "value": "Kayu jati & jok busa"}, {"label": "Finishing", "value": "Salak glossy (bisa request)"}, {"label": "Ukuran", "value": "Dipan P 200 × L 180 cm"}], "codes": ["DXLNniMCXxT"]},
-  {"slug": "dipan-jok", "name": "Dipan Jok Mewah", "category": "tidur", "text": "Tempat tidur dengan sandaran berjok tinggi untuk kamar yang terasa mewah.", "specs": [{"label": "Material", "value": "Kayu jati, busa, kain oscar"}, {"label": "Finishing", "value": "Salak doff / black doff"}, {"label": "Ukuran", "value": "200 × 200 cm"}], "codes": ["DXRAKMqiUFX", "DXSpEleE66Q", "DchCd5fzFSY"]},
-  {"slug": "dipan-minimalis", "name": "Dipan Jati Minimalis", "category": "tidur", "text": "Dipan kayu jati minimalis yang bisa custom sesuai keinginan.", "specs": [{"label": "Material", "value": "Kayu jati"}, {"label": "Ukuran", "value": "200 × 200 cm"}], "codes": ["DdKu984Ti-i"]},
-  {"slug": "nakas-rotan", "name": "Nakas Rotan 2 Laci", "category": "tidur", "text": "Nakas jati dua laci dengan anyaman rotan alami di muka laci.", "specs": [{"label": "Material", "value": "Kayu jati & rotan"}, {"label": "Finishing", "value": "Salak doff / natural"}, {"label": "Ukuran", "value": "T 75 × L 35 × P 45 cm"}], "codes": ["DSO13A6CVhp", "DSO167SicMN", "DSO2AKDiUwS", "DWVJAxLieWr", "DXK9HadEy5g", "DXSrY61E84M"]},
-  {"slug": "nakas-minimalis", "name": "Nakas Minimalis", "category": "tidur", "text": "Nakas kecil berdesain minimalis untuk samping tempat tidur.", "specs": [{"label": "Material", "value": "Kayu jati"}, {"label": "Finishing", "value": "Bisa request"}], "codes": ["DTpJiaEiXck", "DTpKsx1ifpy"]},
-  {"slug": "meja-tv-rotan", "name": "Meja TV Rotan", "category": "simpan", "text": "Meja TV kayu jati kombinasi rotan alami, ukuran dan warna bisa custom.", "specs": [{"label": "Material", "value": "Kayu jati & rotan alami"}, {"label": "Finishing", "value": "Natural"}], "codes": ["DSPaZOjCdWr", "DWVJD8FiTDh", "Dcf_5xrJrvg", "DcgQB6NpVSw"]},
-  {"slug": "meja-tv-rendah", "name": "Meja TV Rendah", "category": "simpan", "text": "Meja TV rendah dengan laci dan rak terbuka.", "specs": [{"label": "Material", "value": "Kayu jati"}, {"label": "Finishing", "value": "Natural"}], "codes": ["DTDBxl9CQ7s", "DTDCStyia8O"]},
-  {"slug": "bufet-laci", "name": "Bufet Laci Minimalis", "category": "simpan", "text": "Bufet panjang dengan deretan laci, cocok untuk ruang keluarga atau ruang makan.", "specs": [{"label": "Material", "value": "Kayu jati"}, {"label": "Finishing", "value": "Natural"}], "codes": ["DSPBHj1Ca40", "DSPBo7JCc3U", "DSPBxHPiVMq", "DSzCj57CYvI"]},
-  {"slug": "bufet-rotan", "name": "Bufet & Lemari Pintu Rotan", "category": "simpan", "text": "Bufet dan lemari dengan pintu anyaman rotan yang memberi kesan hangat.", "specs": [{"label": "Material", "value": "Kayu jati & rotan"}, {"label": "Finishing", "value": "Natural"}], "codes": ["DSOyC1giWR3", "DSzCQJaiSsr", "DS9MmIiiRza", "DTDCwWkiarZ"]},
-  {"slug": "kabinet-salur", "name": "Kabinet Pintu Salur", "category": "simpan", "text": "Kabinet kecil dengan pintu bermotif salur untuk ruang tamu atau kamar.", "specs": [{"label": "Material", "value": "Kayu jati"}, {"label": "Finishing", "value": "Natural"}], "codes": ["DSO_9ZNCaJX", "DSPAcJsCWOj", "DSPAiTrCekI", "DS9MQeziUpQ"]},
-  {"slug": "buffet-salur", "name": "Buffet Salur 4 Laci", "category": "simpan", "text": "Buffet motif salur dengan empat laci untuk penyimpanan rapi.", "specs": [{"label": "Material", "value": "Kayu jati"}, {"label": "Finishing", "value": "Salak brown (bisa request)"}, {"label": "Ukuran", "value": "110 × 40 × 90 cm"}], "codes": ["DXiFb7pE5lo", "DgNRcmaTC4b"]},
-  {"slug": "cradenza-marmer", "name": "Bufet Cradenza Salur Top Marmer", "category": "simpan", "text": "Bufet cradenza bermotif salur dengan top marmer dan aksen logam.", "specs": [{"label": "Material", "value": "Kayu, marmer, stainless"}, {"label": "Finishing", "value": "White"}], "codes": ["DXVXlYbE4av", "DXVY2dQkx_a", "DXYUX61Cdq6"]},
-  {"slug": "lemari-salur", "name": "Lemari Jati Pintu Salur", "category": "simpan", "text": "Lemari pakaian atau buku dari kayu jati dengan pintu salur.", "specs": [{"label": "Material", "value": "Kayu jati"}, {"label": "Finishing", "value": "Natural"}], "codes": ["DXHInNhiUKM", "DXHIq__iYS8", "DXHIxGCiQXU", "DciV8zFpOie"]},
-  {"slug": "lemari-rak", "name": "Lemari Rak Minimalis", "category": "simpan", "text": "Rak tinggi terbuka dengan laci bawah untuk buku dan dekorasi.", "specs": [{"label": "Material", "value": "Kayu jati"}, {"label": "Finishing", "value": "Salak brown (bisa request)"}, {"label": "Ukuran", "value": "T 200 × L 20 × P 120 cm"}], "codes": ["DXK9wmCEzdK"]},
-  {"slug": "meja-console", "name": "Meja Console Top Marmer", "category": "lainnya", "text": "Meja console top marmer dengan kaki stainless finishing gold.", "specs": [{"label": "Material", "value": "Stainless & marmer"}, {"label": "Finishing", "value": "Gold"}], "codes": ["DXVYoZjk-R1"]},
-  {"slug": "meja-samping", "name": "Meja Samping Lunara & Luna", "category": "lainnya", "text": "Meja kecil dengan laci untuk teras, samping sofa, atau ruang keluarga.", "specs": [{"label": "Material", "value": "Kayu jati"}, {"label": "Finishing", "value": "Natural doff (bisa request)"}, {"label": "Ukuran", "value": "90 × 40 × 50 cm · Ø 50 × T 55 cm"}], "codes": ["DXbt76WiYpY", "DXf9_HZCY_z"]},
-  {"slug": "meja-cafe", "name": "Meja Cafe & Resto", "category": "lainnya", "text": "Meja bundar top jati dengan kaki besi untuk cafe atau resto.", "specs": [{"label": "Material", "value": "Kayu jati & besi"}, {"label": "Ukuran", "value": "Ø 70 × T 75 cm"}], "codes": ["DgSNvGFIyNa"]},
-  {"slug": "pintu-ukiran", "name": "Pintu Ukiran Motif Merak", "category": "lainnya", "text": "Pintu kayu jati dengan ukiran motif merak oleh perajin profesional. Gambar dan ukuran bisa request.", "specs": [{"label": "Material", "value": "Kayu jati"}, {"label": "Finishing", "value": "Natural (bisa request)"}], "codes": ["DXlWyrwCb1v"]},
-  {"slug": "proyek-usaha", "name": "Proyek Cafe, Resto & Hotel", "category": "lainnya", "text": "Contoh pengerjaan furniture dalam jumlah banyak untuk kebutuhan usaha: rumah, villa, cafe, resto, dan hotel.", "specs": [{"label": "Material", "value": "Kayu jati"}, {"label": "Custom", "value": "Desain, warna, ukuran"}], "codes": ["DXSmRX4E1FC", "DXqmmHWCVoF", "DatvYj5pOu7", "DbzbTEyJXCI"]},
-];
+// slug | nama | baris kecil | uraian | bahan | finishing | ukuran | "<kode post>:<nomor foto,...>" (tanpa nomor = semua)
+// Bagian yang tidak disebut di caption dikosongkan.
+const daftar: Record<Category, string> = {
+  makan: `
+set-selly-200 | Set meja 200 dan kursi Selly | Meja 200 x 90 cm | Meja panjang berkaki bingkai kayu dengan kursi Selly yang lengannya menyatu dengan sandaran. | Kayu jati solid, jok busa oscar | Walnut doff, bisa diganti | Meja 200 x 90 x 75 cm | DW7s89NCZ7E
+set-makan-200 | Set meja 200 kaki papan | Meja 200 x 80 cm | Meja makan besar dengan kaki papan lebar dan kursi berlengan yang joknya melingkar. | Kayu jati, busa, kain oscar | Salak brown, bisa diganti | Meja 200 x 80 x 75 cm | DW7uqa6ibHj
+set-makan-180-biru | Set meja 180 dan enam kursi jok biru | Meja 180 x 80 cm | Enam kursi berlengan dengan jok biru cerah mengelilingi meja jati berkaki ramping. | Kayu jati, kain oscar | Walnut glossy, bisa diganti | Meja 180 x 80 x 75 cm | DXRBLrIiany
+set-makan-120-rotan | Set meja 120 kursi punggung rotan | Meja 120 x 80 cm | Meja ringkas untuk empat orang. Punggung kursinya anyaman rotan yang melengkung. | Kayu jati, jok busa, kain oscar | Salak brown | Meja 120 x 80 x 75 cm | DXi7nBsCcoj
+set-marmer-120 | Set meja marmer 120 | Meja 120 x 80 cm | Daun meja marmer terang di atas rangka jati, dengan empat kursi bersandaran kayu. | Kayu jati solid, marmer | Walnut, bisa diganti | Meja 120 x 80 x 75 cm | DWu-mfSCYjW
+set-marmer-160 | Set meja marmer 160 kursi Selly | Meja 160 x 80 cm | Enam kursi Selly jok abu mengelilingi meja marmer putih berkaki jati. | Kayu jati, marmer, busa oscar | Natural, bisa diganti | Meja 160 x 80 x 75 cm | DXdhS9gCU06
+set-oval-marmer | Set meja oval marmer krem | Kaki salur gelap | Meja oval marmer krem di atas kaki salur gelap, dengan kursi busa yang punggungnya memeluk badan. | Kayu jati, marmer krem, foam | Sesuai permintaan | Sesuai permintaan | DgCC3knIyxi:1
+set-marmer-kaki-lengkung | Set meja marmer kaki menyatu | Meja persegi, 4 kursi | Daun marmer krem di atas rangka gelap yang kakinya menyambung ke palang bawah. | Kayu jati, marmer krem, foam | Sesuai permintaan | Sesuai permintaan | DgCC3knIyxi:2
+set-bangku-panjang | Set meja makan dan bangku panjang | Kursi dan bangku jok | Satu sisi memakai bangku panjang berjok, sisi lain memakai kursi. Hemat tempat kalau meja menempel dinding. | Kayu jati, jok busa | Sesuai permintaan | Sesuai permintaan | Df6yZOIo73o:1 DgCC3knIyxi:3
+set-kursi-daun | Set meja jati kursi sandaran bulat | Meja persegi, 4 kursi | Kursi bersandaran kayu bulat dengan dudukan jok terang dan meja jati bersudut halus. | Kayu jati, jok busa | Sesuai permintaan | Sesuai permintaan | Df6yZOIo73o:2
+set-oval-kursi-lengan | Set meja lonjong kursi lengan | Meja lonjong, 4 kursi | Meja lonjong warna jati terang dengan kursi berlengan yang kakinya membentuk huruf A. | Kayu jati, jok busa | Sesuai permintaan | Sesuai permintaan | Df6yZOIo73o:3
+set-sudut-bulat | Set meja sudut bulat | Meja persegi, 4 kursi | Sudut mejanya dibulatkan, aman untuk rumah dengan anak kecil. Kursinya bersandaran lengkung terbuka. | Kayu jati, jok busa | Sesuai permintaan | Sesuai permintaan | Df6yZOIo73o:4
+set-bundar-ropan | Set meja bundar kursi Ropan | Meja diameter 100 cm | Meja bundar untuk empat orang dengan kursi Ropan yang seluruhnya dari kayu. | Kayu jati | Walnut, bisa diganti | Meja diameter 100 cm | DW73EODCQsP
+set-bulat-salur | Set meja bulat kaki salur | Meja bulat, 4 kursi | Meja bulat hitam dengan satu kaki silinder bersalur dan empat kursi jok terang. | | | | Dci6pGjJHvf
+set-marmer-bundar-salur | Set meja bundar marmer | Kaki salur hitam | Daun marmer bundar di atas kaki salur hitam, dengan kursi berlengan jok abu. | | | | DWlyOPqiS8l
+set-oval-salur | Set meja oval kaki salur | Meja oval, kursi jok | Meja oval warna gelap di atas kaki lebar bersalur, dengan kursi kayu berjok. | | | | DWlyQBgCRq4
+set-oval-kaki-silang | Set meja oval kaki silang | Meja oval, 6 kursi | Meja oval berkaki silang gelap dengan kursi lengan melengkung untuk ruang makan keluarga. | | | | DWWVoWHie_1
+set-bundar-besar | Set meja bundar delapan kursi | Meja bundar besar | Meja bundar berdaun terang yang cukup untuk delapan kursi hitam. | | | | DWWVh5biQ_V
+set-rotan-bulat | Set meja kursi rotan bulat | Pilihan 4 atau 6 kursi | Punggung kursinya rotan berbingkai oval. Tersedia contoh warna gelap dan natural. | | | | DSPazHJCdj- DS9MaxLiZIG
+set-kaki-besi-hitam | Set meja hitam enam kursi | Meja persegi, 6 kursi | Meja hitam dengan kaki rangka silang dan enam kursi berlengan jok terang. | | | | DTDCmhUiZE3
+set-hitam-empat-kursi | Set meja hitam empat kursi | Meja persegi, 4 kursi | Meja hitam bersudut bulat yang kontras dengan kursi jok putih. | | | | DTDCg7bCbew
+set-rotan-gelap | Set meja gelap kursi rotan lengan | Meja persegi, 6 kursi | Meja cokelat tua dengan kursi berlengan yang punggungnya anyaman rotan. | | | | DTDC7_XCQf9
+set-trembesi | Set meja trembesi utuh | Papan utuh, kursi jati | Daun mejanya satu papan trembesi utuh yang tepinya mengikuti bentuk pohon. Kaki dan kursinya jati. | Trembesi utuh, kayu jati | | | DglAIqLTsxF
+`,
+  kursi: `
+kursi-jari-jari | Kursi sandaran jari-jari | Jok kain | Kursi ringan dengan sandaran jari-jari tegak dan dudukan jok kain. | Kayu jati | | | DPJAF_QiQde:1
+kursi-kaki-a | Kursi kaki A | Pilihan jok biru atau abu | Kaki depan dan belakangnya bertemu di lengan, membentuk huruf A. | Kayu jati | | | DPJAF_QiQde:2,7
+kursi-jeanneret-rotan | Kursi Jeanneret rotan | Dudukan dan punggung rotan | Kaki berbentuk V dengan dudukan dan punggung rotan. Ada juga versi tanpa lengan. | | | | DSPZ2vHCXr6 DPJAF_QiQde:6
+kursi-cafe-rotan | Kursi kafe punggung rotan | Dudukan kayu | Rangka jati tebal, dudukan kayu, dan punggung rotan. Dibuat untuk dipakai setiap hari di kafe. | Rotan, kayu jati | Natural melamin | Standar | DXLPYI7CS7u DPJAF_QiQde:8
+kursi-rangka-hitam | Kursi rangka hitam jok krem | Tanpa lengan | Rangka hitam yang membingkai jok krem sampai ke punggung. | | | | DSO_mCeCfvk DSO_FRFifi5
+kursi-hiroshima | Kursi Hiroshima | Dudukan kayu | Lengan dan sandarannya menyatu dalam satu lengkungan, dengan dudukan kayu solid. | Kayu jati solid | Salak brown, bisa diganti | | DXdhI1jiQ2J DXSmRX4E1FC:1
+kursi-hiroshima-jok | Kursi Hiroshima jok krem | Dudukan dan punggung jok | Bentuk Hiroshima dengan jok krem di dudukan dan sandaran, supaya betah duduk lama. | | Warna bisa diganti | | DgM6POmG_T8
+kursi-lengan-lengkung | Kursi lengan lengkung | Seluruhnya kayu | Lengannya melingkar dari depan ke belakang tanpa sudut, dudukannya kayu polos. | | | | DSPaJVIiRqo
+kursi-kevin | Kursi Kevin | Hitam doff, jok hijau | Punggung rotan melengkung ala kursi kafe lama, rangka hitam doff, dan jok bulat. | Kayu jati, rotan alami, kain oscar | Hitam doff, bisa diganti | Standar | DXRA7rAieWl DXSmRX4E1FC:2
+kursi-retro-rotan | Kursi retro punggung rotan | Jok bulat | Kursi klasik berkaki lengkung dengan punggung rotan. Contohnya warna natural dan cokelat tua. | | | | DTpKinliV5g DPJAF_QiQde:5
+kursi-retro-hijau | Kursi retro jok hijau | Rotan dan kain kanvas | Punggung rotan berbingkai cokelat dengan jok hijau tua. | Kayu jati, rotan alami, kain kanvas | Salak doff, bisa diganti | Standar | DXOA9-vCdmd
+kursi-serba-guna | Kursi serba guna rotan | Tanpa lengan | Kursi ramping bersandaran rotan, pernah dibuat dalam jumlah banyak dengan model seragam. | Kayu jati, rotan alami | Salak doff | | DXVV8QBE6An
+kursi-makan-rotan | Kursi lengan rotan jok kanvas | Lengan melingkar | Lengan melingkar dengan isian rotan dan dudukan jok kanvas. | Kayu jati, rotan alami, foam kanvas | Natural, bisa diganti | Standar | DXtEBcvCT49
+kursi-makan-oscar | Kursi lengan jok oscar | Jok putih | Kursi makan, kafe, atau resto dengan sandaran dan dudukan jok putih. | Kayu jati, kain oscar | Salak brown | Standar | DW7tBBYiXXF
+kursi-bludru | Kursi kafe jok bludru | Jok abu | Rangka jati terang bersandaran tanduk dengan jok bludru. | Kayu jati, busa bludru | Natural, bisa diganti | | DXYVqfdCWvn
+kursi-hitam-kancing | Kursi hitam jok berkancing | Sandaran tinggi | Sandaran tinggi berkancing dengan sisi melengkung, seluruhnya hitam. | Jok busa | Black doff | | DchvFlIJOaL
+kursi-bantal-putih | Kursi lengan bantalan putih | Rangka gelap | Sandarannya bantalan putih melintang di antara dua lengan kayu gelap. | | | | DTpMbz-ie1y
+kursi-lengan-merah | Kursi lengan jok cokelat | Rangka cokelat tua | Rangka cokelat tua dengan jok cokelat kemerahan, sandarannya kayu lengkung. | | | | DSOyY-RiXWM DXSmRX4E1FC:3
+kursi-lengan-abu | Kursi lengan jok abu | Dudukan lebar | Dudukan abu yang lebar, lengan pendek, dan sandaran kayu di tengah. | | | | DTpJ25-iXvV
+kursi-jok-krem | Kursi lengan jok krem | Dudukan dan punggung jok | Bantalan krem di dudukan dan punggung dengan rangka kayu gelap. | | | | DTpKTiTCSXo
+kursi-lapis-penuh | Kursi lengan lapis penuh | Jok sampai ke lengan | Lengan, punggung, dan dudukannya dilapis kain penuh. | | | | DXRLJ8LCYQ9 DXSmRX4E1FC:5
+kursi-jok-penuh | Kursi makan jok penuh | Tanpa lengan | Dudukan dan sandaran menyatu dalam lapisan kain terang di atas kaki hitam. | | | | DXRL3ZaiVWJ
+kursi-garis-tinggi | Kursi makan sandaran tinggi | Jok bergaris | Sandaran tinggi berlapis kain bergaris untuk ruang makan yang lebih formal. | Kayu jati, kain oscar | | | DcgRQ44pai-
+kursi-kaki-silang | Kursi kaki menyilang | Jok putih | Kaki sampingnya menyilang dan menyatu dengan lengan, dudukannya jok putih. | | | | DTpMTYTCXGw
+kursi-lengan-rotan | Kursi lengan punggung rotan | Warna gelap | Rangka gelap dengan punggung rotan lebar. Ada versi jok kain dan versi dudukan kayu. | Kayu jati, rotan alami | Salak, bisa diganti | Standar | DTDCHXxCWmU DXSmRX4E1FC:4 DXqid0LiYGC
+kursi-rotan-kaki-emas | Kursi rotan kaki emas | Ujung kaki warna emas | Rangka hitam, punggung rotan, dan ujung kaki berwarna emas. | | | | DTDCautCUVS
+kursi-kafe-hitam | Kursi kafe rotan hitam | Lengan melingkar | Rangka hitam bulat dengan isian rotan dan dudukan busa terang. | Kayu jati solid, rotan asli, busa | | | Dci6EzMp5P1
+kursi-stainless | Kursi stainless punggung rotan | Tanpa kaki belakang | Rangka pipa stainless yang melengkung tanpa kaki belakang, dengan punggung rotan. | Stainless | | | DcqjMw8JKQL
+`,
+  bar: `
+kursi-bar-rotan | Kursi bar punggung rotan | Jok krem | Kursi bar tinggi dengan punggung rotan dan pijakan kaki. | Kayu jati | | | DPJAF_QiQde:9
+kursi-bar-lengkung | Kursi bar sandaran lengkung | Jok putih | Sandaran kayunya melingkar rendah, dudukannya jok putih. | | | | DSOwL5TCfJ1
+kursi-bar-punggung | Kursi bar sandaran kayu | Pilihan jok krem atau biru | Tiang belakangnya menekuk ke depan menyangga sandaran kayu. | | | | DTpKBv4iWBj DPJAF_QiQde:3
+stool-jati | Stool jati dudukan lekuk | Tanpa sandaran | Dudukan kayunya dilekuk mengikuti badan, jadi tetap nyaman tanpa jok. | | | | DTpMnWkiZvv
+`,
+  simpan: `
+meja-tv-rotan | Meja TV dua pintu rotan | 2 pintu, 2 laci, 1 rak | Pintu rotan di kiri dan kanan, dua laci di tengah, dan rak terbuka untuk perangkat TV. | Kayu jati, rotan alami | Natural | Bisa disesuaikan | DSPaZOjCdWr DWVJD8FiTDh:1 Dcf_5xrJrvg
+meja-tv-satu-pintu | Meja TV satu pintu rotan | 1 pintu, 2 laci | Satu pintu rotan yang lebih tinggi di kiri, lalu rak panjang dan dua laci di kanan. | Kayu jati, rotan asli | | Bisa disesuaikan | DWVJD8FiTDh:2 DcgQB6NpVSw
+meja-tv-rendah | Meja TV rendah sudut rotan | Rak terbuka | Meja rendah dengan rak terbuka dan ujung melengkung berlapis rotan. | | | | DTDBxl9CQ7s
+bufet-enam-laci | Bufet enam laci | Kaki miring | Enam laci dalam bodi bersudut bulat. Contohnya finishing natural dan glossy. | | | | DSPBHj1Ca40 DSPBo7JCc3U DSzCj57CYvI
+bufet-rotan-tiga-laci | Bufet rotan tiga laci | 2 pintu, 3 laci | Tiga laci di tengah diapit dua pintu rotan. | | | | DSzCQJaiSsr
+bufet-rotan-oval | Bufet rotan oval empat laci | 2 pintu, 4 laci | Rotannya dibingkai oval di dua pintu, dengan empat laci di tengah. | | | | DS9MmIiiRza
+laci-rotan-hitam | Lemari laci rotan hitam | 6 laci | Enam laci bermuka rotan dalam bodi hitam berkaki miring. | | | | DSOyC1giWR3
+lemari-rak-sepatu | Lemari pintu rotan rak susun | 2 pintu, 2 laci | Dua laci di atas dan dua pintu rotan. Di dalamnya ada rak bersusun. | | | | DTDCwWkiarZ
+kabinet-kisi | Kabinet pintu kisi | 3 pintu, 2 laci | Dua pintu kisi kayu, dua laci kecil, dan satu pintu polos dalam satu bodi. | | | | DSPAcJsCWOj DSO_9ZNCaJX
+kabinet-salur | Kabinet dua pintu salur | 2 pintu | Dua pintu bersalur di bawah panel kayu polos, dengan rak di dalamnya. | | | | DS9MQeziUpQ
+kabinet-oval | Kabinet oval salur dan rotan | 1 pintu | Sisi membulat bersalur dengan satu pintu rotan di tengah. | | | | DTpJiaEiXck
+laci-salur | Buffet salur empat laci | 110 x 40 x 90 cm | Empat laci dengan muka salur yang membulat sampai ke samping. | Kayu jati | Salak brown, bisa diganti | 110 x 40 x 90 cm | DXiFb7pE5lo
+credenza-putih | Credenza putih top marmer | Pegangan bulat | Bodi putih bersalur dengan daun marmer dan pegangan bulat di tengah. | Marmer | Putih | Bisa disesuaikan | DXVXlYbE4av DXYUX61Cdq6
+credenza-emas | Credenza rangka emas | Daun marmer | Bodi salur warna terang dengan rangka emas dan tiga laci di tengah. | | | | DXVY2dQkx_a
+lemari-kisi | Lemari satu pintu kisi | 1 pintu, 1 laci | Lemari ramping berpintu kisi untuk pakaian atau buku, dengan laci di bawah. | Kayu jati | Natural | Bisa disesuaikan | DXHIq__iYS8 DXHInNhiUKM DciV8zFpOie
+lemari-rak | Rak buku dengan laci | 120 x 20 x 200 cm | Rak terbuka yang tinggi dengan laci di bagian bawah. | Kayu jati | Salak brown, bisa diganti | T 200 x L 20 x P 120 cm | DXK9wmCEzdK
+`,
+  tidur: `
+dipan-rotan | Dipan rotan dan nakas | 200 x 200 cm | Kepala dan kaki dipan memakai rotan berbingkai kayu, serasi dengan nakasnya. | Kayu jati, rotan | Salak doff, bisa diganti | 200 x 200 cm | DXK-NqNk0Rb:1,2
+dipan-jok-nakas | Dipan jok putih dan nakas | 180 x 200 cm | Kepala dipan dan sisinya berlapis jok putih dalam bingkai jati. | Kayu jati, jok busa | Salak glossy, bisa diganti | Dipan P 200 x L 180 cm | DXLNniMCXxT
+dipan-garis-putih | Dipan jok garis krem | 200 x 200 cm | Kepala dipan berjok dengan garis tegak, seluruh sisinya berlapis kain. | Kayu jati, kain oscar | Salak doff, bisa diganti | 200 x 200 cm | DXRAKMqiUFX
+dipan-abu | Dipan jok abu | 200 x 200 cm | Kepala dipan berjok tebal yang ujungnya melengkung ke depan. | Kain oscar | Black doff | 200 x 200 cm | DXSpEleE66Q
+dipan-kotak | Dipan jok kotak-kotak | Lapis kain abu | Kepala dipan berpola kotak dengan busa di sekeliling rangka. | Busa | | Bisa disesuaikan | DchCd5fzFSY
+dipan-laci | Dipan jati dengan laci | 200 x 200 cm | Kepala dipan bersalur dan laci besar di bawah kasur untuk menyimpan selimut. | Kayu jati | | 200 x 200 cm | DdKu984Ti-i
+nakas-rotan-panel | Nakas dua laci panel rotan | 2 laci | Nakas bersudut bulat dengan panel rotan di laci atas. | | | | DSO13A6CVhp
+nakas-rotan-oval | Nakas rotan oval | 2 laci | Dua laci dengan rotan berbingkai oval dan kaki miring. | | | | DWVJAxLieWr
+nakas-rotan-gelap | Nakas dua laci rotan | 2 laci | Muka kedua lacinya anyaman rotan dalam bodi cokelat tua. | Rotan alami | Natural, bisa diganti | Standar | DXSrY61E84M DXK-NqNk0Rb:3
+nakas-rak | Nakas laci dan rak | 1 laci, 1 rak | Nakas dengan ruang terbuka di atas dan laci di bawah. | | | | DTDCStyia8O
+nakas-laci-putih | Nakas tiga laci putih | 3 laci | Bodi cokelat tua dengan muka laci putih. | | | | DTpKsx1ifpy
+meja-rias-rotan | Meja rias rotan dan stool | Meja, 2 laci, stool | Meja dengan dua laci rotan dan rak kecil di tengah, lengkap dengan stool. | Kayu jati, rotan | Salak doff, bisa diganti | | DXK9HadEy5g
+`,
+  tamu: `
+armchair-putih | Kursi santai bantal putih | Rangka jati miring | Kursi santai berangka miring dengan bantalan putih tebal. | | | | DSPakbhiRU5
+sofa-modul | Sofa lengkung panjang | Kain bludru abu | Sofa panjang yang melengkung mengikuti ruangan, dengan sandaran rendah. | Rangka kayu jati, busa, bludru | | Bisa disesuaikan | DXLaVpLCUVg
+sofa-l | Sofa sudut bentuk L | Fabric | Sofa sudut yang ujungnya membulat untuk ruang keluarga. | Rangka kayu jati, busa, fabric | | Bisa disesuaikan | DXLau-dCZhm
+sofa-dua-dudukan-jati | Sofa dua dudukan sisi jati | 2 dudukan | Sisinya panel jati terbuka dengan bantalan tebal. | Kayu jati, busa, fabric | | Bisa disesuaikan | DdNFE_dzIGX
+sofa-tiga-dudukan | Sofa tiga dudukan | 3 dudukan | Sofa bersudut bulat dengan alas kayu dan deretan bantal. | Rangka kayu, busa, fabric | | Bisa disesuaikan | DeV8oTbJIBr
+sofa-lengkung | Sofa lengkung | Bentuk kacang | Sofa tanpa sudut yang cocok ditaruh di tengah ruangan. | Rangka kayu, busa, fabric | | Bisa disesuaikan | DeV8p-upLXh
+sofa-dua-dudukan | Sofa dua dudukan kain | 2 dudukan | Sofa kotak sederhana yang seluruhnya berlapis kain. | Rangka kayu, busa, fabric | | Bisa disesuaikan | DeV8r3eJnip
+set-tamu-rotan | Set kursi tamu rotan | Sofa, 2 kursi, meja | Sofa dan kursi tamu bersisi rotan dengan meja yang serasi. | Kayu jati, rotan asli, busa, fabric | Walnut | Bisa disesuaikan | Dchvmw-pCVS
+set-tamu-jati | Set kursi tamu jati | Sofa, kursi, meja | Rangka jati dengan jari-jari di sisinya. Formasinya bisa diubah. | Kayu jati | Bisa diganti | Bisa disesuaikan | DgSOF-Uo5eO
+set-teras | Set kursi teras | 2 kursi dan meja laci | Dua kursi bersandaran rotan dengan meja kecil berlaci di tengah. | Kayu jati, rotan asli | Bisa diganti | | DgUEgSHI2AJ
+lounger-rotan | Kursi rebah rotan sintetis | 170 x 60 cm | Kursi rebah beranyaman rotan sintetis untuk teras atau tepi kolam. | Rotan sintetis, kayu jati | Natural | 170 x 60 cm | DXVWT7SE-VA
+bench-laci | Bangku jok dengan laci | 100 x 30 x 40 cm | Bangku berjok yang bawahnya laci. Bisa ditaruh di kaki dipan atau dekat pintu masuk. | Kayu jati, kain oscar | Natural, bisa diganti | P 100 x L 30 x T 40 cm | DXLPeNNCUwh DeV8kq4pfQQ
+`,
+  lain: `
+console-marmer | Meja konsol kaki emas | Daun marmer | Daun marmer di atas kaki stainless emas yang melengkung seperti kipas. | Stainless, marmer | Emas | | DXVYoZjk-R1
+meja-lunara | Meja laci Lunara | 90 x 40 x 50 cm | Meja rendah bersudut bulat yang seluruh isinya satu laci besar. | Kayu jati | Natural doff, bisa diganti | 90 x 40 x 50 cm | DXbt76WiYpY
+meja-luna | Meja bundar Luna | Diameter 50 cm | Meja bundar kecil dengan laci melengkung untuk teras atau samping sofa. | | Natural, bisa diganti | Diameter 50, tinggi 55 cm | DXf9_HZCY_z
+meja-kafe | Meja kafe kaki besi | Diameter 70 cm | Meja bundar jati dengan satu kaki besi, ukuran pas untuk dua orang. | Kayu jati, besi | | Diameter 70, tinggi 75 cm | DgSNvGFIyNa
+pintu-merak | Pintu ukir burung merak | Ukiran tangan | Pintu jati dua daun dengan ukiran burung merak dan sulur. Gambarnya bisa Anda tentukan sendiri. | Kayu jati | Natural, bisa diganti | Bisa disesuaikan | DXlWyrwCb1v
+`,
+};
 
-// Post yang belum masuk produk mana pun tetap ditampilkan, kecuali poster promo berharga
-const skip = new Set(['DXBNHZDiW92']);
-const used = new Set(list.flatMap((p) => p.codes));
-const rest = Object.keys(posts).filter((c) => !used.has(c) && !skip.has(c));
-if (rest.length) {
-  list.push({ slug: 'koleksi-lainnya', name: 'Koleksi Lainnya', category: 'lainnya', text: 'Karya lain De Living Furniture.', specs: [{ label: 'Material', value: 'Kayu jati' }], codes: rest });
-}
+export type ProductFull = Product & { media: Media[]; link: string; date: string };
 
-export type ProductFull = Product & { media: (Media & { link: string })[]; link: string; date: string };
+const urutan = Object.entries(daftar) as [Category, string][];
+const semua = urutan.map(([category, teks]) =>
+  teks
+    .trim()
+    .split('\n')
+    .map((baris): ProductFull => {
+      const k = baris.split('|').map((x) => x.trim());
+      const [slug, name, place, text, bahan, finishing, ukuran, sumber] = k as [
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+      ];
+      if (k.length !== 8) throw new Error(`Baris produk tidak lengkap: ${slug}`);
+      const kiriman = sumber.split(/\s+/).map((x) => {
+        const [kode, nomor] = x.split(':');
+        const post = posts[kode!];
+        if (!post) throw new Error(`Post ${kode} untuk ${slug} tidak ada`);
+        const media = nomor
+          ? nomor.split(',').map((n) => {
+              const m = post.media[Number(n) - 1];
+              if (!m) throw new Error(`Foto ${kode}:${n} tidak ada`);
+              return m;
+            })
+          : post.media;
+        return { ...post, media };
+      });
+      const media = kiriman.flatMap((p) => p.media);
+      return {
+        slug,
+        name,
+        category,
+        place,
+        text,
+        berukuran: /\d/.test(ukuran),
+        specs: [
+          { label: 'Bahan', value: bahan },
+          { label: 'Finishing', value: finishing },
+          { label: 'Ukuran', value: ukuran },
+        ].filter((s) => s.value),
+        media: [
+          ...media.filter((m) => m.type === 'image'),
+          ...media.filter((m) => m.type === 'video'),
+        ],
+        link: kiriman[0]!.link,
+        date: kiriman
+          .map((p) => p.date)
+          .sort()
+          .at(-1)!,
+      };
+    }),
+);
 
-export const products: ProductFull[] = list.map((p) => {
-  const ps = p.codes.map((c) => posts[c]).filter((x): x is NonNullable<typeof x> => !!x);
-  const all = ps.flatMap((x) => x.media.map((m) => ({ ...m, link: x.link })));
-  const media = [...all.filter((m) => m.type === 'image'), ...all.filter((m) => m.type === 'video')];
-  const date = ps.map((x) => x.date).sort().at(-1) ?? '';
-  return { ...p, media, link: ps[0]?.link ?? site.instagram, date };
-});
+/** Tampil berselang-seling antar kategori, supaya layar pertama Koleksi tidak berisi satu jenis saja */
+export const products: ProductFull[] = semua
+  .flatMap((isi) => isi.map((p, i) => ({ p, posisi: (i + 0.5) / isi.length })))
+  .sort((a, b) => a.posisi - b.posisi)
+  .map((x) => x.p);
 
-// Penjelasan tiap sorotan Instagram. Kalimat umum yang menggambarkan isi foto/video, tanpa angka, nama,
-// atau klaim yang tidak bisa dibuktikan. TODO: minta pemilik mengecek.
-type Story = { slug: string; name: string; title: string; text: string; points: string[] };
-const stories: Story[] = [
-  {
-    slug: 'progres',
-    name: 'Proses produksi',
-    title: 'Dikerjakan pengrajin di Jepara',
-    text: 'Dokumentasi progres pesanan dari tahap rangka, penghalusan, finishing, sampai pemasangan jok atau anyaman rotan. Pelanggan bisa memantau perkembangan pesanannya.',
-    points: ['Pembuatan rangka dari kayu jati', 'Penghalusan & finishing sesuai pilihan warna', 'Pemasangan jok busa atau anyaman rotan'],
-  },
-  {
-    slug: 'packing',
-    name: 'Packing',
-    title: 'Dikemas rapi sebelum dikirim',
-    text: 'Setiap furniture dibungkus pelindung agar permukaan dan finishing tetap aman selama perjalanan.',
-    points: ['Dibungkus pelindung', 'Dicek sebelum dikemas'],
-  },
-  {
-    slug: 'shipping',
-    name: 'Pengiriman',
-    title: 'Dimuat dan dikirim ke alamat Anda',
-    text: 'Pesanan dimuat ke armada pengiriman lalu diantar ke tujuan. Detail ekspedisi dan ongkos kirim dibahas saat pemesanan.',
-    points: ['Pemuatan didokumentasikan', 'Ekspedisi dibahas lewat WhatsApp'],
-  },
-  {
-    slug: 'meja-makan',
-    name: 'Meja makan',
-    title: 'Inspirasi set meja makan',
-    text: 'Beragam set meja makan jati yang pernah kami kerjakan: dari meja persegi panjang, bundar, sampai top marmer.',
-    points: ['Ukuran meja & jumlah kursi bisa custom', 'Pilihan warna finishing & jok'],
-  },
-  {
-    slug: 'meja-tv-led',
-    name: 'Meja TV',
-    title: 'Meja TV untuk ruang keluarga',
-    text: 'Meja TV jati dengan rak dan laci, bisa dibuat sesuai lebar dinding dan ukuran TV Anda.',
-    points: ['Ukuran mengikuti ruangan', 'Kombinasi rotan atau polos'],
-  },
-  {
-    slug: 'rottan',
-    name: 'Rotan',
-    title: 'Sentuhan anyaman rotan',
-    text: 'Furniture jati kombinasi anyaman rotan yang ringan dipandang dan memberi kesan hangat di ruangan.',
-    points: ['Rotan alami atau sintetis', 'Untuk kursi, nakas, bufet, dan dipan'],
-  },
-  {
-    slug: 'stok',
-    name: 'Stok',
-    title: 'Stok siap',
-    text: 'Contoh produk stok di workshop. Tanyakan ketersediaan terbaru lewat WhatsApp.',
-    points: ['Ketersediaan berubah-ubah, tanyakan dulu'],
-  },
-];
+/** Foto ke-n dari sebuah produk */
+export const foto = (slug: string, n = 1) => {
+  const m = products.find((p) => p.slug === slug)?.media[n - 1];
+  if (!m) throw new Error(`Foto ${slug} #${n} tidak ada`);
+  return m;
+};
 
-const withItems = (st: Story) => ({ ...st, items: highlights[st.slug]?.items ?? [] });
+const story = (
+  slug: string,
+  name: string,
+  title: string,
+  text: string,
+  points: string[],
+  items: HighlightItem[],
+) => ({ slug, name, title, text, points, items });
+const sorotan = (slug: string, tanpa: number[] = []) =>
+  (highlights[slug]?.items ?? []).filter((_, i) => !tanpa.includes(i + 1));
+const video = (kode: string): HighlightItem[] =>
+  (posts[kode]?.media ?? [])
+    .filter((m) => m.type === 'video')
+    .map((m) => ({ ...m, poster: m.thumb }));
 
-/** Galeri produksi: progres, packing, pengiriman */
-export const workshop = ['progres', 'packing', 'shipping'].map((k) => stories.find((x) => x.slug === k)!).map(withItems).filter((s) => s.items.length);
-
-/** Sorotan lainnya */
-export const sorotan = stories
-  .filter((st) => !['progres', 'packing', 'shipping'].includes(st.slug))
-  .map(withItems)
-  .filter((st) => st.items.length);
-
-/** Testimoni & bukti pembayaran dari sorotan Instagram (dipublikasikan sendiri oleh De Living Furniture) */
-export const testimoni: HighlightItem[] = [...(highlights.testi?.items ?? []), ...(highlights.payment?.items ?? [])];
+/** Galeri dari sorotan Instagram. Bukti pembayaran tidak ditampilkan karena memuat nama dan rekening. */
+export const workshop = [
+  story(
+    'progres',
+    'Pengerjaan',
+    'Dari rangka mentah sampai siap kirim',
+    'Rangka dirakit, dihaluskan, diberi warna, lalu dipasangi jok atau anyaman rotan.',
+    ['Merakit rangka kayu jati', 'Menghaluskan dan memberi warna', 'Memasang jok dan rotan'],
+    sorotan('progres'),
+  ),
+  story(
+    'rotan',
+    'Rotan',
+    'Rotan dipasang satu per satu',
+    'Lembaran anyaman direntangkan ke bingkai kayu, dari kursi sampai kepala dipan.',
+    ['Anyaman untuk kursi dan dipan', 'Dipasang di workshop'],
+    sorotan('rottan'),
+  ),
+  story(
+    'proyek',
+    'Kafe & resto',
+    'Banyak kursi, satu model',
+    'Pesanan untuk kafe, resto, dan hotel dikerjakan bersamaan supaya bentuk dan warnanya seragam.',
+    ['Kursi dalam jumlah banyak', 'Rumah, vila, kafe, resto, dan hotel'],
+    ['DatvYj5pOu7', 'DbzbTEyJXCI', 'DXqmmHWCVoF'].flatMap(video),
+  ),
+  story(
+    'packing',
+    'Packing & kirim',
+    'Dibungkus dulu, baru dimuat',
+    'Sudut dan kaki furniture dilapisi pelindung sebelum dinaikkan ke kendaraan.',
+    ['Dibungkus pelindung', 'Dimuat di Jepara'],
+    [...sorotan('packing'), ...sorotan('shipping')],
+  ),
+].filter((w) => w.items.length);
 
 export const usaha = [
-  { icon: 'home', title: 'Rumah & villa', text: 'Set meja makan, sofa, dipan, hingga lemari untuk hunian.' },
-  { icon: 'cafe', title: 'Cafe & resto', text: 'Kursi dan meja dalam jumlah banyak dengan model seragam.' },
-  { icon: 'hotel', title: 'Hotel', text: 'Furniture kamar dan lobi sesuai konsep interior.' },
-  { icon: 'desain', title: 'Desain sendiri', text: 'Kirim foto atau gambar referensi, kami buatkan.' },
+  {
+    href: '/koleksi/',
+    slug: 'set-makan-200',
+    title: 'Rumah & vila',
+    text: 'Set meja makan, dipan, sofa, sampai lemari.',
+  },
+  {
+    href: '/koleksi/#kategori-kursi',
+    slug: 'kursi-serba-guna',
+    title: 'Kafe & resto',
+    text: 'Kursi dan meja seragam dalam jumlah banyak.',
+  },
+  {
+    href: '/koleksi/#kategori-tidur',
+    slug: 'dipan-garis-putih',
+    title: 'Hotel',
+    text: 'Dipan, nakas, dan kursi lobi satu konsep.',
+  },
+  {
+    href: '/pesan/',
+    slug: 'pintu-merak',
+    title: 'Desain sendiri',
+    text: 'Kirim foto atau gambarnya, kami buatkan.',
+  },
 ] as const;
 
 export const steps = [
-  { title: 'Kirim referensi', text: 'Pilih model dari koleksi atau kirim foto/desain furniture yang Anda inginkan.' },
-  { title: 'Konsultasi gratis', text: 'Diskusikan ukuran, warna finishing, dan cover busa lewat WhatsApp.' },
-  { title: 'Produksi', text: 'Dikerjakan dari kayu jati oleh pengrajin di Jepara, progres bisa dipantau.' },
-  { title: 'Packing', text: 'Produk dicek lalu dikemas dengan pelindung.' },
-  { title: 'Kirim', text: 'Dikirim ke alamat Anda, detail ekspedisi dibahas di awal.' },
+  {
+    title: 'Pilih atau susun',
+    text: 'Ambil model dari koleksi, atau susun kabinet sendiri di Beranda.',
+  },
+  { title: 'Konsultasi gratis', text: 'Bahas ukuran, warna finishing, dan jok lewat WhatsApp.' },
+  { title: 'Dikerjakan', text: 'Pesanan dibuat di Jepara dan Anda bisa menanyakan progresnya.' },
+  { title: 'Dibungkus', text: 'Barang dicek, lalu dibungkus pelindung.' },
+  { title: 'Dikirim', text: 'Barang berangkat dari Jepara ke alamat Anda.' },
 ] as const;
 
 export const faqs = [
   {
-    q: 'Apakah bisa custom desain, ukuran, dan warna?',
-    a: 'Bisa. Kami melayani custom desain, ukuran, warna finishing, dan cover busa. Kirim foto atau referensi furniture yang Anda inginkan lewat WhatsApp.',
+    q: 'Apa saja yang bisa diubah?',
+    a: 'Desain, ukuran, warna finishing, dan kain jok. Anda juga bisa mengirim foto atau gambar sendiri untuk dibuatkan.',
   },
-  { q: 'Apakah konsultasinya berbayar?', a: 'Tidak. Konsultasi dan diskusi desain gratis lewat WhatsApp.' },
+  {
+    q: 'Apakah hasilnya sama persis dengan gambar 3D?',
+    a: 'Gambar 3D membantu menentukan ukuran, susunan kolom, dan warnanya. Detail akhir, termasuk serat kayu dan pegangan, dibahas lagi lewat WhatsApp.',
+  },
   {
     q: 'Bahan apa yang dipakai?',
-    a: 'Sebagian besar produk memakai kayu jati, dikombinasikan dengan rotan alami atau sintetis, jok busa, marmer, atau stainless sesuai model.',
+    a: 'Kebanyakan kayu jati. Sesuai modelnya, dipadukan dengan rotan, jok busa, marmer, besi, atau stainless.',
   },
   {
-    q: 'Melayani pesanan untuk cafe, resto, atau hotel?',
-    a: 'Ya. Kami melayani kebutuhan rumah, villa, cafe, resto, dan hotel, termasuk pesanan dalam jumlah banyak.',
+    q: 'Bisa pesan untuk kafe, resto, atau hotel?',
+    a: 'Bisa, termasuk dalam jumlah banyak dengan model yang seragam.',
   },
   {
-    q: 'Berapa harga dan lama pengerjaan?',
-    a: 'Tergantung model, ukuran, material, dan jumlah. Kirim model yang Anda inginkan lewat WhatsApp untuk mendapatkan penawaran.',
+    q: 'Berapa harga dan lama pengerjaannya?',
+    a: 'Tergantung model, ukuran, bahan, dan jumlahnya. Kirim model yang Anda mau lewat WhatsApp untuk mendapat penawaran.',
   },
   {
-    q: 'Apakah ada garansi dan bisa kirim ke luar kota?',
-    a: 'Ada garansi kerusakan dengan syarat & ketentuan yang berlaku. Pengiriman dari Jepara ke berbagai kota; detail ekspedisi dan promo ongkir yang sedang berjalan bisa ditanyakan lewat WhatsApp.',
+    q: 'Apakah ada garansi?',
+    a: 'Ada garansi kerusakan dengan syarat dan ketentuan. Tanyakan rinciannya sebelum memesan.',
+  },
+  {
+    q: 'Apakah konsultasinya berbayar?',
+    a: 'Tidak. Konsultasi lewat WhatsApp gratis.',
   },
 ] as const;

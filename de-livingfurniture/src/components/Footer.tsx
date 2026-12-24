@@ -1,62 +1,109 @@
+import Link from 'next/link';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import {
+  faArrowUp,
+  faBed,
+  faBorderAll,
+  faRulerCombined,
+  faCircleQuestion,
+  faHouse,
+  faCube,
+  faIndustry,
+  faCouch,
+  faUtensils,
+  faListOl,
+  faPaperPlane,
+  faBoxArchive,
+  faDoorOpen,
+  faChair,
+  faMartiniGlass,
+  type IconDefinition,
+} from '@fortawesome/free-solid-svg-icons';
 import { InstagramIcon, PinIcon, WhatsAppIcon } from './icons';
 import { Logo } from './Logo';
-import { categories, navLinks, products, site } from '@/data/delf';
+import { hasWa } from '@/lib/whatsapp';
+import { categories, products, site } from '@/data/delf';
 import { siteConfig } from '@/lib/config';
 import { buildWhatsAppLink, generalMessage } from '@/lib/whatsapp';
 
-const head = 'font-display text-[1.35rem] font-medium text-[#f3ebe0]';
-const link = 'inline-flex min-h-10 min-w-11 items-center text-[0.95rem] text-[#f3ebe0]/75 transition-colors hover:text-[#c9a36a]';
+// Ikon di kiri setiap tautan footer
+const menu: { href: string; label: string; icon: IconDefinition }[] = [
+  { href: '/', label: 'Studio kabinet 3D', icon: faCube },
+  { href: '/#dinding', label: 'Cek muat dinding', icon: faRulerCombined },
+  { href: '/koleksi/', label: 'Koleksi', icon: faBorderAll },
+  { href: '/pesan/', label: 'Cara pesan', icon: faListOl },
+  { href: '/pesan/#proses', label: 'Workshop', icon: faIndustry },
+  { href: '/pesan/#faq', label: 'FAQ', icon: faCircleQuestion },
+  { href: '/pesan/#kontak', label: 'Kontak & lokasi', icon: faPaperPlane },
+];
+const catIcon: Record<string, IconDefinition> = {
+  makan: faUtensils,
+  kursi: faChair,
+  bar: faMartiniGlass,
+  simpan: faBoxArchive,
+  tidur: faBed,
+  tamu: faCouch,
+  lain: faDoorOpen,
+};
+const ico = 'size-4 shrink-0 text-[#dcb873]';
+
+const head = 'font-display text-[1.35rem] text-[#f0f3ef]';
+const link =
+  'inline-flex min-h-10 min-w-11 items-center gap-3 text-[0.95rem] text-[#f0f3ef]/75 transition-colors hover:text-[#dcb873]';
 
 export function Footer() {
-  const cats = categories.filter((c) => c.id !== 'semua' && products.some((p) => p.category === c.id));
+  const cats = categories.filter(
+    (c) => c.id !== 'semua' && products.some((p) => p.category === c.id),
+  );
   const contacts = [
-    { href: buildWhatsAppLink(generalMessage), label: siteConfig.waDisplay, Icon: WhatsAppIcon, ext: true },
+    ...(hasWa
+      ? [
+          {
+            href: buildWhatsAppLink(generalMessage),
+            label: siteConfig.waDisplay!,
+            Icon: WhatsAppIcon,
+            ext: true,
+          },
+        ]
+      : []),
     { href: site.instagram, label: site.igHandle, Icon: InstagramIcon, ext: true },
     { href: site.maps, label: site.city, Icon: PinIcon, ext: true },
   ];
 
   return (
-    <footer className="border-t border-[#f3ebe0]/10 bg-ink text-[#f3ebe0]">
+    <footer className="border-t border-[#f0f3ef]/10 bg-ink text-[#f0f3ef]">
       <div className="wrap grid gap-x-10 gap-y-12 pt-16 pb-14 sm:grid-cols-2 lg:grid-cols-4 lg:pt-20">
         <div>
-          <Logo className="w-44 sm:w-52" light full />
-          <p className="mt-6 max-w-sm text-[0.95rem] leading-relaxed text-[#f3ebe0]/75">
-            De Living Furniture: custom furniture kayu jati dari Jepara untuk rumah, villa, cafe, resto, dan hotel. Bebas custom desain, ukuran,
-            dan warna, konsultasi gratis via WhatsApp.
+          <Logo full />
+          <p className="mt-6 max-w-sm text-[0.95rem] leading-relaxed text-[#f0f3ef]/75">
+            Furniture custom dari Jepara untuk rumah, kafe, resto, dan hotel. Desain, ukuran, dan
+            warnanya mengikuti kebutuhan Anda.
           </p>
         </div>
 
         <nav aria-label="Menu footer">
           <p className={head}>Menu</p>
           <ul className="mt-5">
-            <li>
-              <a href="#beranda" className={link}>
-                Beranda
-              </a>
-            </li>
-            {navLinks.map((l) => (
+            {menu.map((l) => (
               <li key={l.href}>
-                <a href={l.href} className={link}>
+                <Link href={l.href} className={link}>
+                  <FontAwesomeIcon icon={l.icon} className={ico} />
                   {l.label}
-                </a>
+                </Link>
               </li>
             ))}
-            <li>
-              <a href="#faq" className={link}>
-                FAQ
-              </a>
-            </li>
           </ul>
         </nav>
 
         <nav aria-label="Kategori">
-          <p className={head}>Kategori</p>
+          <p className={head}>Koleksi</p>
           <ul className="mt-5">
             {cats.map((c) => (
               <li key={c.id}>
-                <a href="#koleksi" className={link}>
+                <Link href={`/koleksi/#kategori-${c.id}`} className={link}>
+                  <FontAwesomeIcon icon={catIcon[c.id] ?? faHouse} className={ico} />
                   {c.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -70,10 +117,10 @@ export function Footer() {
                 <a
                   href={href}
                   {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  className="group flex min-h-9 items-start gap-3 py-1.5 text-[0.95rem] leading-snug text-[#f3ebe0]/80 transition-colors hover:text-[#c9a36a]"
+                  className="group flex min-h-9 items-start gap-3 py-1.5 text-[0.95rem] leading-snug text-[#f0f3ef]/80 transition-colors hover:text-[#dcb873]"
                 >
-                  <Icon className="mt-0.5 size-[18px] shrink-0 text-[#c9a36a]" />
-                  <span className="min-w-0 break-words">{label}</span>
+                  <Icon className="mt-0.5 size-[18px] shrink-0 text-[#dcb873]" />
+                  <span className="min-w-0 [overflow-wrap:anywhere]">{label}</span>
                 </a>
               </li>
             ))}
@@ -81,11 +128,15 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-[#f3ebe0]/10">
-        <div className="wrap flex flex-col gap-2 py-6 text-sm text-[#f3ebe0]/60 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} De Living Furniture. Semua pemesanan dilayani melalui WhatsApp.</p>
-          <a href="#beranda" className="inline-flex min-h-10 items-center gap-2 hover:text-[#f3ebe0]">
-            Kembali ke atas <span aria-hidden="true">↑</span>
+      <div className="border-t border-[#f0f3ef]/10">
+        <div className="wrap flex flex-col gap-2 py-6 text-sm text-[#f0f3ef]/60 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} De Living Furniture</p>
+          <a
+            href="#konten"
+            className="inline-flex sm:mr-20 min-h-10 items-center gap-2 hover:text-[#f0f3ef]"
+          >
+            <FontAwesomeIcon icon={faArrowUp} className="size-3.5" />
+            Kembali ke atas
           </a>
         </div>
       </div>

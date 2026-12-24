@@ -2,7 +2,7 @@
 // File eksternal (bukan inline) supaya aman untuk CSP script-src 'self'.
 (function () {
   try {
-    var t = localStorage.getItem('delf-theme');
+    var t = localStorage.getItem('dlf-theme');
     if (t !== 'light' && t !== 'dark') {
       t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }

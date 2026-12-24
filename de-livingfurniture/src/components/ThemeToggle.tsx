@@ -7,7 +7,7 @@ export function ThemeToggle() {
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
     try {
-      localStorage.setItem('delf-theme', next);
+      localStorage.setItem('dlf-theme', next);
     } catch {
       // penyimpanan diblokir: tema tetap berganti untuk sesi ini
     }

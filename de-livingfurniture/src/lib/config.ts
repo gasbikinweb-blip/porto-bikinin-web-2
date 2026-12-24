@@ -19,9 +19,11 @@ if (!waNumber) {
 export const siteConfig = {
   name: process.env.NEXT_PUBLIC_SITE_NAME ?? 'De Living Furniture',
   description:
-    'De Living Furniture, custom furniture kayu jati dari Jepara: set meja makan, kursi cafe & resto, sofa, dipan, bufet, dan meja TV. Konsultasi gratis via WhatsApp.',
+    'Furniture jati custom dari Jepara. Susun sendiri meja TV, bufet, nakas, atau lemari dalam 3D, lihat 100 model lain, lalu konsultasi gratis lewat WhatsApp.',
   // TODO: ganti dengan domain asli
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://porto-de-livingfurniture.vercel.app',
   waNumber,
   waDisplay: '0858 7900 4798',
+  instagram: 'https://www.instagram.com/de.livingfurniture/',
+  igHandle: '@de.livingfurniture',
 } as const;

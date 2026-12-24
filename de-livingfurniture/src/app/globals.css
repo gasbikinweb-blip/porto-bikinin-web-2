@@ -4,42 +4,54 @@
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 /*
- * Palet De Living Furniture dari poster Instagram-nya: krem hangat, cokelat walnut tua, dan aksen kuningan.
- * Teks putih di atas tombol karamel (kontras >= 4.5:1).
+ * Palet De Living Furniture, diambil dari foto studionya: dinding plester pucat, dinding hijau, dan titik emas di logo.
  */
 :root {
   color-scheme: light;
-  --background: #f5f0e8;
-  --surface: #fbf8f2;
-  --surface-2: #ebe2d4;
-  --foreground: #2a1d14;
-  --muted: #6b5d50;
-  --line: rgb(42 29 20 / 0.13);
-  --accent: #8a5a2b;
-  --accent-ink: #ffffff;
-  --accent-text: #7c4f24;
-  --accent-soft: #efe0cc;
-  --gold: #c9a36a;
-  --ink: #2a1d14;
-  --ink-2: #3a2a1e;
+  --background: #eef1ed;
+  --surface: #fbfcfa;
+  --surface-2: #dfe4de;
+  --foreground: #15211c;
+  --muted: #4b5a53;
+  --line: rgb(21 33 28 / 0.17);
+  --accent-dasar: #1f6b51;
+  --accent-ink-dasar: #ffffff;
+  --accent-text: #1c6149;
+  --accent-soft: #cfe3d8;
+  --gold: #e3c07a;
+  --ink: #17382c;
+  --ink-2: #214a3b;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --background: #16100b;
-  --surface: #1f1710;
-  --surface-2: #2a2017;
-  --foreground: #f3ebe0;
-  --muted: #b3a796;
-  --line: rgb(243 235 224 / 0.12);
-  --accent: #d39a5e;
-  --accent-ink: #16100b;
-  --accent-text: #e0ac74;
-  --accent-soft: #2e2216;
-  --gold: #c9a36a;
-  --ink: #0f0a06;
-  --ink-2: #1f1710;
+  --background: #101814;
+  --surface: #19241f;
+  --surface-2: #24322b;
+  --foreground: #f0f3ef;
+  --muted: #a9b8b0;
+  --line: rgb(240 243 239 / 0.16);
+  --accent-dasar: #86d3b2;
+  --accent-ink-dasar: #0f211a;
+  --accent-text: #92d9ba;
+  --accent-soft: #1f3f32;
+  --gold: #e3c07a;
+  --ink: #0b1f17;
+  --ink-2: #173328;
 }
+/* Di bidang hijau tua tombol utamanya emas; kartu terang di dalamnya kembali hijau */
+:root,
+.bg-background {
+  --accent: var(--accent-dasar);
+  --accent-ink: var(--accent-ink-dasar);
+}
+.bg-ink {
+  --accent: #e3c07a;
+  --accent-ink: #15211c;
+}
+
+/* HP yang dipegang mendatar */
+@custom-variant rebah (@media (max-height: 500px) and (min-width: 540px) and (max-width: 1023px));
 
 @theme inline {
   --color-background: var(--background);
@@ -56,8 +68,8 @@
   --color-ink-2: var(--ink-2);
   --color-gold: var(--gold);
   --color-wa: #1f7a45;
-  --font-sans: var(--font-body);
-  --font-display: var(--font-heading);
+  --font-sans: var(--font-instrument);
+  --font-display: var(--font-funnel);
 }
 
 html {
@@ -66,6 +78,19 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 4.5rem;
   -webkit-text-size-adjust: 100%;
+}
+
+/* Layar sekecil jam tangan atau HP mini: huruf sedikit lebih kecil, kata panjang boleh dipenggal */
+@media (max-width: 260px) {
+  body * {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+}
+@media (max-width: 219px) {
+  html {
+    font-size: 82%;
+  }
 }
 
 /* Layar sangat lebar (2K, 4K, layar presentasi/bioskop): semua ukuran rem ikut membesar */
@@ -108,21 +133,21 @@ body {
   outline-offset: 3px;
 }
 
-/* Tanda "N" logo sebagai mask: warnanya mengikuti currentColor */
-.mark-mask {
-  background: currentColor;
-  mask: url('/brand/mark.png') center / contain no-repeat;
-  -webkit-mask: url('/brand/mark.png') center / contain no-repeat;
+/* Judul */
+.font-display,
+.h-section {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.tnum {
+  font-variant-numeric: tabular-nums;
 }
 
 .eyebrow {
-  font-size: 0.8rem;
+  font-size: 1rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--muted);
+  color: var(--accent-text);
 }
-
 .wrap {
   margin-inline: auto;
   width: 100%;
@@ -132,11 +157,10 @@ body {
 
 /* Judul section yang ikut membesar mulus dari HP kecil sampai layar besar */
 .h-section {
-  font-family: var(--font-heading);
-  font-weight: 500;
-  font-size: clamp(1.9rem, 1.1rem + 3.4vw, 4.25rem);
-  line-height: 1.02;
-  letter-spacing: -0.02em;
+  font-family: var(--font-funnel);
+  font-size: clamp(1.65rem, 1.05rem + 3.8vw, 4rem);
+  overflow-wrap: anywhere;
+  line-height: 1.06;
   text-wrap: balance;
 }
 
@@ -167,40 +191,6 @@ details summary::-webkit-details-marker {
   .zoom-img:hover img {
     transform: scale(1.04);
   }
-}
-
-/* Kolom foto hero yang bergerak terus (vertikal di layar lebar, horizontal di HP) */
-@keyframes scroll-up {
-  to {
-    transform: translateY(-50%);
-  }
-}
-@keyframes scroll-down {
-  from {
-    transform: translateY(-50%);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-@keyframes scroll-left {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.marquee-up {
-  animation: scroll-up 60s linear infinite;
-}
-.marquee-down {
-  animation: scroll-down 60s linear infinite;
-}
-.marquee-x {
-  animation: scroll-left 45s linear infinite;
-}
-.marquee-pause:hover .marquee-up,
-.marquee-pause:hover .marquee-down,
-.marquee-pause:hover .marquee-x {
-  animation-play-state: paused;
 }
 
 /* Progress bar story */
@@ -269,12 +259,4 @@ details summary::-webkit-details-marker {
     animation: none !important;
     transition: none !important;
   }
-}
-
-/* Header transparan di atas banner gelap: teks & garis dibuat terang di tema apa pun */
-header[data-clear] {
-  --foreground: #f3ebe0;
-  --muted: rgb(243 235 224 / 0.78);
-  --line: rgb(243 235 224 / 0.28);
-  color: #f3ebe0;
 }

@@ -1,3 +1,4 @@
+import { hasWa } from '@/lib/whatsapp';
 // Ikon SVG sederhana (garis), semua dekoratif kecuali diberi label oleh pemakai
 type P = { className?: string };
 
@@ -119,3 +120,7 @@ export const ServiceIcon = ({ name, className }: P & { name: string }) => {
     </svg>
   );
 };
+
+/** Ikon saluran kontak: WhatsApp bila nomor tersedia, selain itu Instagram */
+export const ContactIcon = (props: P) =>
+  hasWa ? <WhatsAppIcon {...props} /> : <InstagramIcon {...props} />;

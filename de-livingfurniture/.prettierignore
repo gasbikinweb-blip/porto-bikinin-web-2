@@ -5,3 +5,4 @@ package-lock.json
 Gambar
 *.jpeg
 assets-src
+src/data/media.generated.ts
