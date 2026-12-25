@@ -1306,6 +1306,59 @@ export const proyekMedia: Record<string, { date: string; link: string; media: Me
       },
     ],
   },
+  'desain-kamar-garis': {
+    date: '2026-09-22',
+    link: 'https://www.instagram.com/p/Ddk6G-eo8Vd/',
+    media: [
+      {
+        type: 'image',
+        src: '/proyek/desain-kamar-garis/01.webp',
+        thumb: '/proyek/desain-kamar-garis/01-thumb.webp',
+      },
+      {
+        type: 'image',
+        src: '/proyek/desain-kamar-garis/02.webp',
+        thumb: '/proyek/desain-kamar-garis/02-thumb.webp',
+      },
+      {
+        type: 'image',
+        src: '/proyek/desain-kamar-garis/03.webp',
+        thumb: '/proyek/desain-kamar-garis/03-thumb.webp',
+      },
+    ],
+  },
+  'desain-kamar-mandi': {
+    date: '2026-08-31',
+    link: 'https://www.instagram.com/p/DcsiZwwo63h/',
+    media: [
+      {
+        type: 'image',
+        src: '/proyek/desain-kamar-mandi/01.webp',
+        thumb: '/proyek/desain-kamar-mandi/01-thumb.webp',
+      },
+      {
+        type: 'image',
+        src: '/proyek/desain-kamar-mandi/02.webp',
+        thumb: '/proyek/desain-kamar-mandi/02-thumb.webp',
+      },
+      {
+        type: 'image',
+        src: '/proyek/desain-kamar-mandi/03.webp',
+        thumb: '/proyek/desain-kamar-mandi/03-thumb.webp',
+      },
+    ],
+  },
+  'desain-dapur-bersih': {
+    date: '2025-04-08',
+    link: 'https://www.instagram.com/p/DIJzTVvyVCu/',
+    media: [
+      {
+        type: 'image',
+        src: '/proyek/desain-dapur-bersih/01.webp',
+        thumb: '/proyek/desain-dapur-bersih/01-thumb.webp',
+      },
+    ],
+  },
 };
 
 export const prosesMedia: Record<string, HighlightItem[]> = {

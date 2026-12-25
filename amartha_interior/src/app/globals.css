@@ -276,3 +276,34 @@ details summary::-webkit-details-marker {
     transition: none !important;
   }
 }
+
+/* Kertas gambar kerja di pembuka Beranda */
+.hero-ruang {
+  background-color: #1a352a;
+  background-image:
+    linear-gradient(rgb(240 223 195 / 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(240 223 195 / 0.055) 1px, transparent 1px);
+  background-size: 2.5rem 2.5rem;
+}
+.gambar-cadangan {
+  clip-path: inset(0 calc(100% - var(--garis, 50%)) 0 0);
+}
+
+/* Layar jam dan HP lipat yang tertutup: kata panjang boleh patah supaya tidak ada yang keluar layar */
+@media (max-width: 239px) {
+  main *,
+  footer * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+}
+
+/* Header di atas gambar kerja Beranda selalu gelap, termasuk saat mode terang */
+.header-gambar {
+  --foreground: #eef1ec;
+  --muted: #b4c0b8;
+  --line: rgb(240 223 195 / 0.25);
+  --accent: #d8b07a;
+  --accent-ink: #17201b;
+}

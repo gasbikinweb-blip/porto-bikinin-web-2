@@ -2,6 +2,7 @@
 // Tidak ada harga, angka, atau testimoni karangan. Proyek dengan slug "desain-" tampak berupa visual 3D, jadi diberi label
 // "Konsep desain". TODO: minta pemilik mengecek label ini.
 import { prosesMedia, proyekMedia, type Media } from './media.generated';
+import { bagian } from './bagian';
 import { siteConfig } from '@/lib/config';
 
 export const site = {
@@ -14,16 +15,14 @@ export const site = {
   instagram: siteConfig.instagram,
   igHandle: siteConfig.igHandle,
   maps: 'https://www.google.com/maps/search/?api=1&query=Jl.%20Raya%20Gudo%20No.%201%2C%20Jombang',
+  mapsEmbed:
+    'https://www.google.com/maps?q=Jl.%20Raya%20Gudo%20No.%201%2C%20Jombang&z=14&hl=id&output=embed',
 } as const;
 
 export const navLinks = [
-  { href: '#tentang', label: 'Tentang' },
-  { href: '#proyek', label: 'Proyek' },
-  { href: '#layanan', label: 'Layanan' },
-  { href: '#hasil', label: 'Sebelum & sesudah' },
-  { href: '#proses', label: 'Workshop' },
-  { href: '#alur', label: 'Alur kerja' },
-  { href: '#kontak', label: 'Kontak' },
+  { href: '/', label: 'Beranda' },
+  { href: '/proyek/', label: 'Proyek' },
+  { href: '/kerja/', label: 'Cara kerja & kontak' },
 ] as const;
 
 export type Category = 'dapur' | 'kamar' | 'ruang' | 'usaha' | 'desain';
@@ -386,14 +385,82 @@ const list: Product[] = [
     text: 'Garis bersih, tekstur alami, dan warna hangat yang menyeimbangkan kenyamanan, fungsi, dan tampilan yang awet.',
     specs: s('Wall panel, lemari, meja rias', '', ['Gaya', 'Modern japandi']),
   },
+  {
+    slug: 'desain-kamar-garis',
+    name: 'Kamar abu bergaris',
+    category: 'desain',
+    place: 'Kamar tidur',
+    text: 'Dinding bergaris tegak di belakang tempat tidur, meja rias gantung, dan lemari yang menyatu dengan meja kerja.',
+    specs: s('Wall panel, meja rias, lemari', ''),
+  },
+  {
+    slug: 'desain-kamar-mandi',
+    name: 'Kamar mandi kecil',
+    category: 'desain',
+    place: 'Kamar mandi',
+    text: 'Warna terang, cermin lebar, dan sekat kaca transparan supaya kamar mandi kecil terasa lapang.',
+    specs: s('Kabinet wastafel & cermin', ''),
+  },
+  {
+    slug: 'desain-dapur-bersih',
+    name: 'Dapur bersih Bapak FJ',
+    category: 'desain',
+    place: 'Surabaya',
+    text: 'Dapur bersih satu dinding: kabinet atas serat kayu terang, kabinet bawah abu-abu, dan meja makan kecil di depannya.',
+    specs: s('Kitchen set & area makan', 'Surabaya'),
+  },
 ];
 
-export type ProductFull = Product & { media: Media[]; link: string; date: string };
-export const products: ProductFull[] = list.map((p) => {
+export type ProductFull = Product & {
+  media: Media[];
+  link: string;
+  date: string;
+  /** Proyek induk, untuk pekerjaan bagian */
+  induk?: { slug: string; name: string };
+};
+const proyek: ProductFull[] = list.map((p) => {
   const m = proyekMedia[p.slug];
   if (!m) throw new Error(`Media proyek "${p.slug}" belum ada. Jalankan npm run assets.`);
   return { ...p, ...m };
 });
+const detail: ProductFull[] = bagian.map((b) => {
+  const p = proyek.find((x) => x.slug === b.dari);
+  if (!p) throw new Error(`Proyek induk "${b.dari}" untuk "${b.slug}" tidak ada`);
+  const lokasi = p.specs.find((x) => x.label === 'Lokasi')?.value ?? '';
+  const ambil = b.foto.map((n) => {
+    const m = p.media[n - 1];
+    if (!m) throw new Error(`Foto ${b.dari} #${n} tidak ada`);
+    return m;
+  });
+  return {
+    slug: b.slug,
+    name: b.name,
+    category: b.category,
+    place: p.name.replace(/, .*/, ''),
+    text: b.text,
+    specs: s(b.lingkup, lokasi, b.extra),
+    media: [
+      { type: 'image', src: `/bagian/${b.slug}.webp`, thumb: `/bagian/${b.slug}-thumb.webp` },
+      ...ambil,
+    ],
+    link: p.link,
+    date: p.date,
+    induk: { slug: p.slug, name: p.name },
+  };
+});
+
+/** 100 pekerjaan: proyek utuh diselingi detailnya; konsep desain di akhir */
+export const products: ProductFull[] = (() => {
+  const utuh = proyek.filter((p) => p.category !== 'desain');
+  const hasil: ProductFull[] = utuh.slice(0, 12);
+  const antre = [utuh.slice(12), detail];
+  const langkah = Math.floor(detail.length / Math.max(1, antre[0]!.length));
+  // Detail diambil berselang supaya foto dari proyek yang sama tidak berdempetan
+  const acak = detail.map((_, i) => detail[(i * 23) % detail.length]!);
+  antre[0]!.forEach((p, i) => hasil.push(p, ...acak.slice(i * langkah, (i + 1) * langkah)));
+  hasil.push(...acak.slice(antre[0]!.length * langkah));
+  return [...hasil, ...proyek.filter((p) => p.category === 'desain')];
+})();
 
 /** Foto ke-n dari sebuah proyek */
 export const foto = (slug: string, n = 1) => {

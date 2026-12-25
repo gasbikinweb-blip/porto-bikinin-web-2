@@ -52,6 +52,9 @@ PROYEK = {
     'desain-kamar-oak': 'DbkpfM5Eqkk:2,1,3',
     'desain-kamar-kerja': 'DXdCOFSElei:1 DXdCKwzkkHd:1 DXdCVkjEgOG:1',
     'desain-kamar-gelap': 'Dc5T-4dI6pK:3,1,2',
+    'desain-kamar-garis': 'Ddk6G-eo8Vd:3,4,1',
+    'desain-kamar-mandi': 'DcsiZwwo63h:3,4,2',
+    'desain-dapur-bersih': 'DIJzTVvyVCu:1',
 }
 # <slug>: daftar "<awal nama sorotan>:<nomor file,...>"
 PROSES = {

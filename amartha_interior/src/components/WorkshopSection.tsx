@@ -23,8 +23,7 @@ export function WorkshopSection() {
       <div className="wrap py-20 sm:py-28">
         <div className="reveal grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-end">
           <div>
-            <p className="eyebrow !text-gold">Workshop</p>
-            <h2 className="h-section mt-4">Lihat cara kami mengerjakannya</h2>
+            <h2 className="h-section">Lihat cara kami mengerjakannya</h2>
           </div>
           <p className="text-[1.05rem] leading-relaxed text-[#eef1ec]/75">
             Cuplikan nyata dari workshop di Jombang sampai pemasangan di lokasi. Pilih tab, lalu

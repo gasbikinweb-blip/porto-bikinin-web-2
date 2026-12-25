@@ -5,7 +5,7 @@ di Jombang. Konten dari Instagram [@amartha_interior](https://www.instagram.com/
 
 ## Stack
 
-Next.js 16 (App Router, `output: 'export'`), TypeScript strict, Tailwind CSS v4, Font Awesome. Tanpa backend.
+Next.js 16 (App Router, `output: 'export'`), TypeScript strict, Tailwind CSS v4, Font Awesome, three.js (hanya di Beranda). Tanpa backend.
 
 ## Perintah
 
@@ -14,10 +14,22 @@ npm install
 npm run dev        # pengembangan
 npm run build      # hasil statis di out/
 npm run assets     # olah ulang foto & video dari "assets amartha_interior" ke public/
-python scripts/amartha-assets/og-proyek.py   # gambar share WhatsApp (jalankan ulang bila daftar proyek berubah)
+npm run bagian     # sampul 59 pekerjaan bagian (setelah npm run assets)
+npm run og         # gambar share WhatsApp (jalankan ulang bila daftar proyek berubah)
 ```
 
+## Halaman (paket bulan)
+
+- `/` Beranda: ruang 3D "Digambar dulu, baru dibuat" (`HeroRuang.tsx`, `lib/panggung.ts`, `lib/ruang.ts`), proyek pilihan, 3D vs hasil jadi, layanan.
+- `/proyek/` 100 pekerjaan: 41 proyek dan konsep dari `src/data/amartha.ts`, 59 bagian pekerjaan dari `src/data/bagian.ts`.
+- `/kerja/` tahapan, workshop, FAQ, kontak, peta.
+- `/p/<slug>/` halaman share tiap pekerjaan, langsung membuka pop-up di `/proyek/`.
+- Link pilihan 3D: `/#ruang=dapur.putih.oak` (ruang, warna 1, warna 2).
+
 ## Catatan konten
+
+- Pekerjaan bagian adalah detail dari proyek asli dengan fotonya sendiri, bukan proyek terpisah; pop-up-nya menunjuk proyek induk.
+- Ukuran di gambar 3D hanya contoh. Tata letaknya mengikuti foto proyek, bukan gambar kerja asli.
 
 - WhatsApp 0856-0478-7989 dari caption & poster 2025–2026 (caption 2024 memakai 0858-8888-3337, tidak dipakai).
 - Alamat Jl. Raya Gudo No. 1 Jombang dan jam buka Senin–Sabtu 08.00–16.00 dari sorotan "Workshop" di Instagram.

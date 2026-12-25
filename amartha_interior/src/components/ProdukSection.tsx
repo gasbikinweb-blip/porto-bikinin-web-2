@@ -1,22 +1,31 @@
 'use client';
 
-// Portofolio: filter kategori + grid proyek. Klik = modal galeri (foto dari Instagram) + keterangan
+// Proyek: pencarian, filter kategori, ada ukuran, dan pekerjaan yang disimpan. Klik = modal galeri (foto dari Instagram) + keterangan
 // + tanya dengan pratinjau pesan. Modal juga terbuka dari link #proyek-<slug>.
 import Image from 'next/image';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { DetailModal } from './DetailModal';
 import { WaComposer } from './WaComposer';
 import { categories, products, type Category, type ProductFull } from '@/data/amartha';
-import { produkUrl } from '@/lib/whatsapp';
+import { siteConfig } from '@/lib/config';
+import { ubahSimpanan, useSimpanan } from '@/lib/simpan';
+import { buildWhatsAppLink, kontak, produkUrl } from '@/lib/whatsapp';
+import { ContactIcon } from './icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowUpRightFromSquare, faArrowRight } from '@fortawesome/free-solid-svg-icons';
+import {
+  faArrowUpRightFromSquare,
+  faBookmark,
+  faBorderAll,
+  faMagnifyingGlass,
+  faXmark,
+} from '@fortawesome/free-solid-svg-icons';
 
 const catLabel = Object.fromEntries(categories.map((c) => [c.id, c.label])) as Record<
   Category,
   string
 >;
-// Tampil 8 proyek dulu, sisanya lewat tombol "Muat lebih banyak" supaya halaman tidak terlalu panjang
-const PAGE = 8;
+// Tampil 12 pekerjaan dulu, sisanya lewat tombol "Muat lebih banyak" supaya halaman tidak terlalu panjang
+const PAGE = 12;
 // Produk yang hanya berisi video memakai poster video sebagai sampul
 const shownProducts = products.filter((p) => p.media.length);
 
@@ -31,24 +40,59 @@ const topics = [
     ask: 'Saya ingin dibuatkan yang serupa. Bagaimana langkah awalnya?',
   },
   {
-    id: 'biaya',
+    id: 'harga',
     label: 'Perkiraan biaya',
     ask: 'Boleh info perkiraan biaya untuk pengerjaan seperti ini?',
   },
   {
     id: 'material',
-    label: 'Material & warna',
-    ask: 'Saya ingin tahu pilihan material dan warnanya.',
+    label: 'Bahan & warna',
+    ask: 'Saya ingin tahu pilihan bahan dan warnanya.',
   },
   { id: 'survey', label: 'Jadwal survey', ask: 'Saya ingin menjadwalkan survey lokasi.' },
 ] as const;
+
+const polos = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ');
+const kataCari = new Map(
+  shownProducts.map((p) => [
+    p.slug,
+    polos(
+      [p.name, p.place, catLabel[p.category], p.text, ...p.specs.map((s) => s.value)].join(' '),
+    ),
+  ]),
+);
+
+const tombolFilter =
+  'inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 max-[219px]:px-3 text-[0.92rem] font-medium whitespace-nowrap transition hover:border-foreground aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background';
+
+function TombolSimpan({ p, penuh = false }: { p: ProductFull; penuh?: boolean }) {
+  const ada = useSimpanan().includes(p.slug);
+  return (
+    <button
+      type="button"
+      aria-pressed={ada}
+      onClick={() => ubahSimpanan(p.slug)}
+      className={
+        penuh
+          ? 'inline-flex min-h-11 items-center gap-2 text-[0.95rem] font-semibold text-accent-text hover:underline'
+          : 'absolute top-2 right-2 z-10 grid size-11 place-items-center rounded-full border border-transparent bg-black/65 text-white transition hover:bg-black aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-accent-ink'
+      }
+    >
+      <FontAwesomeIcon icon={faBookmark} className="size-3.5" />
+      <span className={penuh ? '' : 'sr-only'}>
+        {ada ? 'Tersimpan' : 'Simpan'}
+        {!penuh && ` ${p.name}`}
+      </span>
+    </button>
+  );
+}
 
 function ProdukModal({ p, onClose }: { p: ProductFull | null; onClose: () => void }) {
   const images = (p?.media ?? []).map((m, i) => ({
     src: m.src,
     thumb: m.thumb,
     video: m.type === 'video',
-    badge: m.type === 'video' ? 'Video' : undefined,
+    badge: m.type === 'video' ? (m.audio ? 'Video bersuara' : 'Video') : undefined,
     alt: `${p?.name} – ${m.type === 'video' ? 'video' : 'foto'} ${i + 1}`,
   }));
   return (
@@ -73,18 +117,29 @@ function ProdukModal({ p, onClose }: { p: ProductFull | null; onClose: () => voi
               </div>
             ))}
           </dl>
-          <a
-            href={p.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent-text hover:underline"
-          >
-            Lihat di Instagram{' '}
-            <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="size-3.5" />
-            <span className="sr-only"> (tab baru)</span>
-          </a>
+          {p.induk && (
+            <a
+              href={`#proyek-${p.induk.slug}`}
+              className="mt-5 flex min-h-12 items-center justify-center rounded-md border border-foreground px-4 py-2 text-center font-semibold transition hover:bg-foreground hover:text-background"
+            >
+              Lihat proyek utuhnya: {p.induk.name}
+            </a>
+          )}
+          <div className="mt-3 flex flex-wrap gap-x-6">
+            <TombolSimpan p={p} penuh />
+            <a
+              href={p.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-2 text-[0.95rem] font-semibold text-accent-text hover:underline"
+            >
+              Lihat di Instagram{' '}
+              <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="size-3.5" />
+              <span className="sr-only"> (tab baru)</span>
+            </a>
+          </div>
           <WaComposer
-            intro={`saya melihat proyek "${p.name}" di website.`}
+            intro={`saya melihat "${p.name}" di website.`}
             topics={topics}
             link={produkUrl(p.slug)}
             preview={{
@@ -102,11 +157,51 @@ function ProdukModal({ p, onClose }: { p: ProductFull | null; onClose: () => voi
   );
 }
 
+/** Modal saja, untuk Beranda: terbuka dari tautan #proyek-<slug> */
+export function ProyekModal() {
+  const [slug, setSlug] = useState<string | null>(null);
+  useEffect(() => {
+    const baca = () => setSlug(location.hash.match(/^#proyek-(.+)$/)?.[1] ?? null);
+    baca();
+    window.addEventListener('hashchange', baca);
+    return () => window.removeEventListener('hashchange', baca);
+  }, []);
+  const tutup = useCallback(() => {
+    setSlug(null);
+    history.replaceState(null, '', location.pathname + location.search);
+  }, []);
+  const p = products.find((x) => x.slug === slug) ?? null;
+  return <ProdukModal key={slug ?? 'tutup'} p={p} onClose={tutup} />;
+}
+
+/** Halaman Proyek lengkap dengan filter */
 export function ProdukSection() {
   const [cat, setCat] = useState<Category | 'semua'>('semua');
   const [openSlug, setOpenSlug] = useState<string | null>(null);
   const [shown, setShown] = useState(PAGE);
-  const list = cat === 'semua' ? shownProducts : shownProducts.filter((p) => p.category === cat);
+  const [cari, setCari] = useState('');
+  const [utuh, setUtuh] = useState(false);
+  const [disimpan, setDisimpan] = useState(false);
+  const simpanan = useSimpanan();
+  // Tanpa kategori dulu, supaya angka di tiap kategori ikut pencarian
+  const cocok = useMemo(() => {
+    const kata = polos(cari).split(' ').filter(Boolean);
+    return shownProducts.filter(
+      (p) =>
+        (!utuh || !p.induk) &&
+        (!disimpan || simpanan.includes(p.slug)) &&
+        kata.every((k) => kataCari.get(p.slug)!.includes(k)),
+    );
+  }, [cari, utuh, disimpan, simpanan]);
+  const list = cat === 'semua' ? cocok : cocok.filter((p) => p.category === cat);
+  const hapusFilter = () => {
+    setCat('semua');
+    setCari('');
+    setUtuh(false);
+    setDisimpan(false);
+    setShown(PAGE);
+  };
+  const pekerjaanSimpanan = shownProducts.filter((p) => simpanan.includes(p.slug));
   const visible = list.slice(0, shown);
   const sisa = list.length - visible.length;
   const current = products.find((p) => p.slug === openSlug) ?? null;
@@ -115,6 +210,15 @@ export function ProdukSection() {
     const fromHash = () => {
       const m = location.hash.match(/^#proyek-(.+)$/);
       if (m && products.some((p) => p.slug === m[1])) setOpenSlug(m[1] ?? null);
+      if (location.hash === '#proyek-utuh') setUtuh(true);
+      // Tautan kategori di footer: /proyek/#kategori-kamar
+      const k = location.hash.match(/^#kategori-(.+)$/);
+      const c = categories.find((x) => x.id === k?.[1]);
+      if (c) {
+        setCat(c.id);
+        setShown(PAGE);
+        document.getElementById('proyek')?.scrollIntoView();
+      }
     };
     fromHash();
     window.addEventListener('hashchange', fromHash);
@@ -131,19 +235,64 @@ export function ProdukSection() {
     <section id="proyek" className="wrap py-20 sm:py-28">
       <div className="reveal grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-end">
         <div>
-          <p className="eyebrow">Proyek</p>
-          <h2 className="h-section mt-4 max-w-3xl">Yang sudah kami kerjakan</h2>
+          <h1 className="h-section max-w-3xl">{products.length} pekerjaan, satu workshop</h1>
         </div>
         <p className="leading-relaxed text-muted">
-          Tekan proyek untuk melihat semua foto, material, dan ceritanya. Yang berlabel konsep
-          desain masih berupa gambar 3D.
+          Tekan pekerjaan untuk melihat semua foto dan detailnya. Yang berlabel konsep desain masih
+          berupa gambar 3D.
         </p>
       </div>
 
-      <div className="no-scrollbar -mx-[clamp(1rem,4vw,3rem)] mt-10 overflow-x-auto px-[clamp(1rem,4vw,3rem)]">
+      <div className="mt-10 flex flex-wrap items-center gap-2">
+        <label className="relative min-w-0 flex-[1_1_16rem]">
+          <span className="sr-only">Cari proyek</span>
+          <FontAwesomeIcon
+            icon={faMagnifyingGlass}
+            className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted"
+          />
+          <input
+            type="search"
+            value={cari}
+            maxLength={60}
+            placeholder="Cari laci, kisi, Surabaya"
+            onChange={(e) => {
+              setCari(e.target.value);
+              setShown(PAGE);
+            }}
+            className="min-h-13 w-full rounded-full border border-line bg-surface pr-4 pl-11 text-[1rem] placeholder:text-muted"
+          />
+        </label>
+        <button
+          type="button"
+          aria-pressed={utuh}
+          onClick={() => {
+            setUtuh((v) => !v);
+            setShown(PAGE);
+          }}
+          className={tombolFilter}
+        >
+          <FontAwesomeIcon icon={faBorderAll} className="size-3.5" />
+          Proyek utuh
+        </button>
+        <button
+          type="button"
+          aria-pressed={disimpan}
+          onClick={() => {
+            setDisimpan((v) => !v);
+            setShown(PAGE);
+          }}
+          className={tombolFilter}
+        >
+          <FontAwesomeIcon icon={faBookmark} className="size-3.5" />
+          Disimpan
+          <span className="tabular-nums">{pekerjaanSimpanan.length}</span>
+        </button>
+      </div>
+
+      <div className="no-scrollbar -mx-[clamp(1rem,4vw,3rem)] mt-3 overflow-x-auto px-[clamp(1rem,4vw,3rem)]">
         <div className="flex w-max gap-2" role="group" aria-label="Filter kategori">
           {usedCats.map((c) => {
-            const n = shownProducts.filter((p) => c.id === 'semua' || p.category === c.id).length;
+            const n = cocok.filter((p) => c.id === 'semua' || p.category === c.id).length;
             return (
               <button
                 key={c.id}
@@ -153,18 +302,60 @@ export function ProdukSection() {
                   setCat(c.id);
                   setShown(PAGE);
                 }}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 text-sm font-medium whitespace-nowrap transition hover:border-foreground aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-[#eef1ec] dark:aria-pressed:border-accent dark:aria-pressed:bg-accent dark:aria-pressed:text-accent-ink"
+                className={tombolFilter}
               >
                 {c.label}
-                <span className="text-xs opacity-60 tabular-nums">{n}</span>
+                <span className="text-[0.85rem] tabular-nums opacity-80">{n}</span>
               </button>
             );
           })}
         </div>
       </div>
 
+      {disimpan && pekerjaanSimpanan.length > 0 && (
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-accent-soft p-4 sm:px-6">
+          <p className="min-w-0 leading-snug">
+            {pekerjaanSimpanan.length} pekerjaan Anda simpan. Tanyakan semuanya dalam satu pesan.
+          </p>
+          <a
+            href={buildWhatsAppLink(
+              [
+                `Halo ${siteConfig.name}, saya tertarik dengan pekerjaan ini:`,
+                ...pekerjaanSimpanan.map((p, i) => `${i + 1}. ${p.name}\n${produkUrl(p.slug)}`),
+                'Boleh info perkiraan biayanya?',
+              ].join('\n'),
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-accent px-5 font-semibold text-accent-ink transition hover:brightness-105"
+          >
+            <ContactIcon className="size-5 shrink-0" />
+            Tanya semuanya
+            <span className="sr-only"> lewat {kontak.name} (tab baru)</span>
+          </a>
+        </div>
+      )}
+      {list.length === 0 && (
+        <div className="mt-10 rounded-xl border border-line p-6 sm:p-10">
+          <p className="font-display text-[1.5rem] leading-tight">
+            {disimpan && !pekerjaanSimpanan.length
+              ? 'Belum ada yang disimpan'
+              : 'Pekerjaan tidak ditemukan'}
+          </p>
+          <p className="mt-2 text-muted">
+            {disimpan && !pekerjaanSimpanan.length
+              ? 'Tekan tanda buku di samping nama pekerjaan untuk menyimpannya.'
+              : 'Coba kata lain, atau kirim foto pekerjaan yang Anda cari lewat WhatsApp.'}
+          </p>
+          <button type="button" onClick={hapusFilter} className={`${tombolFilter} mt-5`}>
+            <FontAwesomeIcon icon={faXmark} className="size-3.5" />
+            Tampilkan semua pekerjaan
+          </button>
+        </div>
+      )}
+
       <ul
-        className="mt-8 grid grid-cols-1 gap-x-4 gap-y-9 min-[400px]:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4"
+        className="mt-8 grid grid-cols-1 gap-x-3 gap-y-7 min-[340px]:grid-cols-2 sm:gap-x-4 sm:gap-y-9 lg:grid-cols-3 2xl:grid-cols-4"
         aria-live="polite"
       >
         {visible.map((p) => {
@@ -179,7 +370,7 @@ export function ProdukSection() {
                   src={cover.thumb}
                   alt=""
                   fill
-                  sizes="(min-width: 1536px) 22vw, (min-width: 1024px) 30vw, (min-width: 400px) 48vw, 92vw"
+                  sizes="(min-width: 1536px) 22vw, (min-width: 1024px) 30vw, (min-width: 340px) 48vw, 92vw"
                   className="object-cover transition duration-700 group-hover:scale-105"
                 />
                 {/* Foto kedua muncul saat hover */}
@@ -192,48 +383,48 @@ export function ProdukSection() {
                     className="object-cover opacity-0 transition duration-700 group-hover:opacity-100"
                   />
                 )}
-                <span className="absolute top-3 left-3 flex flex-wrap gap-1.5 text-[11px] font-medium text-white">
-                  <span className="rounded-full bg-black/55 px-2.5 py-1 backdrop-blur">
-                    {p.media.length - nVideo} foto
-                  </span>
+                <span className="absolute top-3 right-14 left-3 flex flex-wrap gap-1.5 text-[0.8rem] font-medium text-white">
+                  {p.media.length > nVideo && p.media.length > 1 && (
+                    <span className="max-sm:hidden rounded-full bg-black/65 px-2.5 py-1">
+                      {p.media.length - nVideo} foto
+                    </span>
+                  )}
                   {nVideo > 0 && (
-                    <span className="rounded-full bg-black/55 px-2.5 py-1 backdrop-blur">
+                    <span className="max-sm:hidden rounded-full bg-black/65 px-2.5 py-1">
                       {nVideo} video
                     </span>
                   )}
                 </span>
               </div>
-              <div className="mt-3.5 flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <h3 className="font-display text-[1.2rem] leading-snug">
-                    <button
-                      type="button"
-                      onClick={() => setOpenSlug(p.slug)}
-                      className="text-left after:absolute after:inset-0 after:content-['']"
-                    >
-                      {p.name}
-                    </button>
-                  </h3>
-                  <p className="mt-1 text-sm text-muted">
-                    {p.category === 'desain' ? `Gambar 3D · ${p.place}` : p.place}
-                  </p>
-                </div>
-                <span
-                  aria-hidden="true"
-                  className="mt-1 grid size-9 shrink-0 place-items-center rounded-full border border-line transition group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink"
-                >
-                  <FontAwesomeIcon icon={faArrowRight} className="size-3.5 -rotate-45" />
-                </span>
+              <div className="mt-3 min-w-0">
+                <h3 className="font-display text-[clamp(1.05rem,0.95rem+0.4vw,1.3rem)] leading-snug [overflow-wrap:anywhere]">
+                  <button
+                    type="button"
+                    onClick={() => setOpenSlug(p.slug)}
+                    className="text-left after:absolute after:inset-0 after:content-['']"
+                  >
+                    {p.name}
+                  </button>
+                </h3>
+                <p className="mt-1 text-[0.95rem] text-muted">
+                  {p.category === 'desain' ? `Konsep desain · ${p.place}` : p.place}
+                </p>
               </div>
+              <TombolSimpan p={p} />
             </li>
           );
         })}
       </ul>
-      <div className="mt-12 flex flex-col items-center gap-3 text-center">
+      <div
+        className={`mt-12 flex flex-col items-center gap-3 text-center ${list.length ? '' : 'hidden'}`}
+      >
         <p className="text-sm text-muted" aria-live="polite">
-          Menampilkan {visible.length} dari {list.length} proyek
+          Menampilkan {visible.length} dari {list.length} pekerjaan
         </p>
-        <div aria-hidden="true" className="h-1 w-48 overflow-hidden rounded-full bg-surface-2">
+        <div
+          aria-hidden="true"
+          className="h-1 w-48 max-w-full overflow-hidden rounded-full bg-surface-2"
+        >
           <div
             className="h-full rounded-full bg-accent transition-all duration-500"
             style={{ width: `${(visible.length / Math.max(list.length, 1)) * 100}%` }}

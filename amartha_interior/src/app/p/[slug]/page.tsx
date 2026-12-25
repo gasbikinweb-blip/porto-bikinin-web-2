@@ -1,5 +1,5 @@
 // Halaman share per proyek: /p/<slug>/. Isinya meta Open Graph (judul, ringkasan, foto proyek) supaya link yang dikirim
-// lewat WhatsApp tampil sebagai kartu bergambar. Pengunjung langsung diarahkan ke pop-up proyek di beranda.
+// lewat WhatsApp tampil sebagai kartu bergambar. Pengunjung langsung diarahkan ke pop-up proyek di halaman Proyek.
 import type { Metadata } from 'next';
 import { products } from '@/data/amartha';
 import { siteConfig } from '@/lib/config';
@@ -49,7 +49,7 @@ export async function generateMetadata({
 
 export default async function ProyekShare({ params }: { params: Promise<{ slug: string }> }) {
   const p = await find(params);
-  const target = `/#proyek-${p.slug}`;
+  const target = `/proyek/#proyek-${p.slug}`;
   return (
     <main className="wrap grid min-h-dvh place-content-center py-20 text-center">
       <meta httpEquiv="refresh" content={`0;url=${target}`} />

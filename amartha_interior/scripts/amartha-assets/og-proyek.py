@@ -2,6 +2,7 @@
 #   public/og/proyek/<slug>.jpg (sampul = foto pertama proyek), public/og.jpg (halaman utama), dan ikon tab src/app/icon.png
 # Jalankan: python scripts/amartha-assets/og-proyek.py (butuh font Segoe UI dari Windows)
 import os, re
+from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageOps, ImageDraw, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 src = open(os.path.join(ROOT, 'src', 'data', 'amartha.ts'), encoding='utf8').read()
@@ -33,9 +34,13 @@ def kartu(cover, judul, sub, dst):
     d.text((64, 530), sub, font=font(24), fill=(216, 176, 122))
     im.save(dst, quality=82, optimize=True, progressive=True)
 P = re.findall(r"slug: '([^']+)',\s+name: '([^']+)',\s+category: '([^']+)',\s+place: '([^']+)'", src)
-for slug, name, cat, place in P:
-    kartu(os.path.join(ROOT, 'public', 'proyek', slug, '01.webp'), name, ('Konsep desain' if cat == 'desain' else 'Amartha Interior') + '  ·  ' + place, os.path.join(out, slug + '.jpg'))
+tugas = [(os.path.join(ROOT, 'public', 'proyek', slug, '01.webp'), name, ('Konsep desain' if cat == 'desain' else 'Amartha Interior') + '  ·  ' + place, os.path.join(out, slug + '.jpg')) for slug, name, cat, place in P]
+induk = {slug: re.sub(r', .*', '', name) for slug, name, _, _ in P}
+isi = open(os.path.join(ROOT, 'src', 'data', 'bagian.ts'), encoding='utf8').read()
+for slug, name, dari in re.findall(r"slug: '([^']+)',\s+name: '([^']+)',\s+category: '[^']+',\s+dari: '([^']+)'", isi):
+    tugas.append((os.path.join(ROOT, 'public', 'bagian', slug + '.webp'), name, 'Amartha Interior  ·  ' + induk[dari], os.path.join(out, slug + '.jpg')))
+with ThreadPoolExecutor(6) as ex: list(ex.map(lambda t: kartu(*t), tugas))
 kartu(os.path.join(ROOT, 'public', 'proyek', 'ic-house-dapur', '01.webp'), 'Kitchen set & interior custom', 'Amartha Interior  ·  Jombang, Jawa Timur', os.path.join(ROOT, 'public', 'og.jpg'))
 for n, s in (('icon', 96), ('apple-icon', 180)):
     ic = Image.new('RGB', (s, s), (48, 48, 48)); m = logo(round(s * .76), (255, 255, 255)); ic.paste(m, ((s - m.width) // 2, (s - m.height) // 2), m); ic.save(os.path.join(ROOT, 'src', 'app', n + '.png'))
-print(len(P), 'gambar share')
+print(len(tugas), 'gambar share')

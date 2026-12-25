@@ -74,8 +74,7 @@ export function TentangSection() {
 
         {/* Teks */}
         <div className="reveal order-1 lg:order-2">
-          <p className="eyebrow">Tentang kami</p>
-          <h2 className="h-section mt-4">Digambar, dibuat, dan dipasang oleh satu tim</h2>
+          <h2 className="h-section">Digambar, dibuat, dan dipasang oleh satu tim</h2>
           <div className="mt-6 space-y-4 text-[1.08rem] leading-relaxed text-muted">
             <p>
               Amartha Interior mengerjakan interior dan furnitur custom dari workshop kami sendiri
@@ -114,7 +113,7 @@ export function TentangSection() {
 
           <div className="mt-8 flex flex-wrap gap-3">
             <a
-              href="#proyek"
+              href="/proyek/"
               className="inline-flex min-h-13 items-center rounded-full bg-ink px-6 text-base font-semibold text-[#eef1ec] transition hover:opacity-90 dark:bg-accent dark:text-accent-ink"
             >
               Lihat proyek kami

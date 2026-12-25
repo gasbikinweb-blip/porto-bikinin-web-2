@@ -1,21 +1,18 @@
+import Link from 'next/link';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faArrowUp,
   faBed,
   faBorderAll,
-  faCircleInfo,
   faCircleQuestion,
   faClock,
   faCubes,
   faEnvelope,
   faHouse,
-  faIndustry,
   faKitchenSet,
-  faLeftRight,
   faListOl,
   faMugHot,
   faPaperPlane,
-  faScrewdriverWrench,
   faTv,
   type IconDefinition,
 } from '@fortawesome/free-solid-svg-icons';
@@ -32,15 +29,11 @@ const MailIcon = ({ className }: { className?: string }) => (
 
 // Ikon di kiri setiap tautan footer
 const navIcon: Record<string, IconDefinition> = {
-  '#beranda': faHouse,
-  '#tentang': faCircleInfo,
-  '#proyek': faBorderAll,
-  '#layanan': faScrewdriverWrench,
-  '#proses': faIndustry,
-  '#hasil': faLeftRight,
-  '#alur': faListOl,
-  '#faq': faCircleQuestion,
-  '#kontak': faPaperPlane,
+  '/': faHouse,
+  '/proyek/': faBorderAll,
+  '/kerja/': faListOl,
+  '/kerja/#faq': faCircleQuestion,
+  '/kerja/#kontak': faPaperPlane,
 };
 const catIcon: Record<string, IconDefinition> = {
   dapur: faKitchenSet,
@@ -90,15 +83,15 @@ export function Footer() {
           <p className={head}>Menu</p>
           <ul className="mt-5">
             {[
-              { href: '#beranda', label: 'Beranda' },
               ...navLinks,
-              { href: '#faq', label: 'FAQ' },
+              { href: '/kerja/#faq', label: 'Pertanyaan umum' },
+              { href: '/kerja/#kontak', label: 'Peta & kontak' },
             ].map((l) => (
               <li key={l.href}>
-                <a href={l.href} className={link}>
+                <Link href={l.href} className={link}>
                   <FontAwesomeIcon icon={navIcon[l.href] ?? faHouse} className={ico} />
                   {l.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -109,7 +102,7 @@ export function Footer() {
           <ul className="mt-5">
             {cats.map((c) => (
               <li key={c.id}>
-                <a href="#proyek" className={link}>
+                <a href={`/proyek/#kategori-${c.id}`} className={link}>
                   <FontAwesomeIcon icon={catIcon[c.id] ?? faHouse} className={ico} />
                   {c.label}
                 </a>
@@ -148,7 +141,7 @@ export function Footer() {
         <div className="wrap flex flex-col gap-2 py-6 text-sm text-[#eef1ec]/60 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Amartha Interior. Custom interior & furniture.</p>
           <a
-            href="#beranda"
+            href="#"
             className="inline-flex sm:mr-20 min-h-10 items-center gap-2 hover:text-[#eef1ec]"
           >
             <FontAwesomeIcon icon={faArrowUp} className="size-3.5" />

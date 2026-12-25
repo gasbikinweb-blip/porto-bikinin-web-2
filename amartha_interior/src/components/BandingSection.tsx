@@ -19,8 +19,7 @@ export function BandingSection() {
     <section id="hasil" className="bg-surface-2/70">
       <div className="wrap grid grid-cols-1 gap-10 py-20 sm:py-28 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-16">
         <div className="reveal min-w-0">
-          <p className="eyebrow">Sebelum & sesudah</p>
-          <h2 className="h-section mt-4">Geser, lihat bedanya</h2>
+          <h2 className="h-section">Geser, lihat bedanya</h2>
           <p className="mt-5 text-[1.05rem] leading-relaxed text-muted">
             Foto asli dari proyek kami: gambar 3D dengan hasil jadinya, dan kondisi ruang sebelum
             serta sesudah dikerjakan.
