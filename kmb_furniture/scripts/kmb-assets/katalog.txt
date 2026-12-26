@@ -1,0 +1,108 @@
+# kategori | slug | nama | foto (berkas[:detik relatif video][@atas,kiri,bawah,kanan]; + = spasi, pertama = sampul) | video | keterangan
+sofa | sofa-selonjor-krem | Sofa Selonjor Krem | 2026-04-22_DXbtCtADNKF/01.jpg@.172,0,1,1 | 2026-04-22_DXbuDszDCKd/01.mp4 | Sofa L dengan bagian selonjor, dipasangkan meja tamu berlaci rotan.
+sofa | sofa-sudut-navy-corak | Sofa Sudut Navy Bantal Corak | 2025-10-17_DP4S1-rEkZ8/01.jpg@.172,0,1,1 | 2025-10-17_DP4VFrNEol3/01.mp4 | Sofa sudut warna navy dengan bantal bercorak dan meja kaca hitam.
+sofa | sofa-sudut-abu | Sofa Sudut Abu | 2025-11-30_DRp6wPak_pW/01.jpg@.172,0,1,1 | 2025-11-30_DRp7rU4k4NH/01.mp4 | Sofa sudut kain abu, tampil dengan meja kaki besi.
+sofa | sofa-rata-tangan-mocca | Sofa Sandaran Rata Mocca | 2026-01-11_DTXGCq6kVZC/01.jpg@.172,0,1,1 | 2026-01-11_DTXGJN8kfgI/01.mp4 | Sofa mocca dengan sandaran serata lengan, lengkap dengan stool.
+sofa | sofa-sudut-abu-tua | Sofa Sudut Abu Tua | 2026-01-11_DTXGX1zkemJ/01.jpg@.172,0,1,1 | 2026-01-11_DTXGt_kkVrD/01.mp4 | Sofa sudut abu tua dengan sepasang stool bulat dan meja tamu jati.
+sofa | sofa-lengkung-mocca | Sofa Lengkung Mocca | 2026-01-11_DTXHC-lkY8U/01.jpg@.172,0,1,1 2026-01-11_DTXHC-lkY8U/02.jpg@.172,0,1,1 2026-01-11_DTXHC-lkY8U/03.jpg@.172,0,1,1 | 2026-01-11_DTXHTofkaIE/01.mp4 | Sandaran melengkung menyatu dengan lengan, plus bagian selonjor.
+sofa | sofa-sudut-kaki-kayu | Sofa Sudut Kaki Kayu | 2026-01-11_DTXIfpaEZo2/01.jpg@.172,0,1,1 | 2026-01-11_DTXJOZ9kVaO/01.mp4 | Sofa sudut abu dengan lengan membulat dan kaki kayu.
+sofa | sofa-dua-dudukan-bench | Sofa Dua Dudukan dan Bench | 2026-01-11_DTXJjemkQtC/01.jpg@.172,0,1,1 | 2026-01-11_DTXLoOnkZok/01.mp4 | Sofa dua dudukan ditambah bench, bisa ditata seperti sofa L.
+sofa | sofa-l-zaitun-laci | Sofa L Zaitun Berlaci | 2026-01-15_DThsqLQERut/01.jpg@.172,0,1,1 2026-01-15_DThsqLQERut/02.jpg@.172,0,1,1 | 2026-01-15_DThs4QqEaUf/01.mp4 | Rangka jati dengan aksen rotan dan laci di bawah dudukan.
+sofa | sofa-l-sandaran-kayu | Sofa L Lengan Kayu | 2026-01-15_DThu3uAEamW/01.jpg@.172,0,1,1 2026-01-15_DThu3uAEamW/02.jpg@.172,0,1,1 |  | Sofa L abu dengan lengan kayu dan meja tamu bergaya retro.
+sofa | sofa-cinema | Sofa Cinema | 2026-04-22_DXb3IDaDNUG/01.jpg@.172,0,1,1 | 2026-04-22_DXb3iPijCIb/01.mp4 | Sofa bioskop merah bersusun dengan tempat gelas di lengan.
+sofa | sofa-3-2-cokelat | Sofa 3-2 Cokelat Tua | 2026-04-22_DXb5R_JEcYA/01.jpg@.172,0,1,1 | sorotan_Shipping+IV_18376631833125817/61.mp4 | Set tiga dan dua dudukan warna cokelat tua.
+sofa | sofa-l-krem-salur | Sofa L Krem Garis Tegak | 2026-04-22_DXb5YDQEX_X/01.jpg@.172,0,1,1 | sorotan_Shipping+V_18096826268201401/04.mp4 | Sandaran bergaris tegak dengan bantal bermotif.
+sofa | set-sofa-krem-meja-bulat | Set Sofa Krem dan Stool | 2026-04-22_DXb5cZ7kVfG/01.jpg@.172,0,1,1 | 2026-04-22_DXb7BgSkWMZ/01.mp4 | Sofa panjang, kursi tunggal, dan stool, mengelilingi meja bulat.
+sofa | sofa-hana-selonjor | Sofa Hana Selonjor | 2026-04-22_DXb5fS_kXF3/01.jpg@.172,0,1,1 | 2026-04-22_DXb55fJkQtj/01.mp4 | Sofa selonjor abu dengan dudukan lebar, model Hana.
+sofa | sofa-navy-kancing | Sofa Navy Kancing | 2026-04-22_DXbqQoiFACP/01.jpg@.172,0,1,1 2026-04-22_DXbqQoiFACP/02.jpg@.172,0,1,1 | 2026-04-22_DXbq17XDCH1/01.mp4 | Bludru navy dengan sandaran berkancing dan bagian selonjor.
+sofa | sofa-jati-tiga-laci | Sofa Jati Tiga Laci | 2026-04-22_DXbv_M6FAFi/01.jpg@.172,0,1,1 2026-04-22_DXbv_M6FAFi/02.jpg@.172,0,1,1 | 2026-04-22_DXbwV_cDLZr/01.mp4 | Rangka jati dengan tiga laci di bawah dudukan.
+sofa | sofa-custom-cokelat | Sofa Tiga Dudukan Cokelat | 2026-04-22_DXbxSZKDBmZ/01.jpg@.172,0,1,1 | sorotan_Shipping+IV_18376631833125817/57.mp4 | Sofa pesanan khusus dengan sandaran bergaris tegak.
+sofa | sofa-sudut-bata | Sofa Sudut Bata | 2026-04-22_DXbyYSJjLFw/01.jpg@.172,0,1,1 |  | Sofa sudut warna bata dengan kaki kayu dan empat bantal.
+sofa | sofa-cokelat-dua-bagian | Sofa Cokelat Dua Bagian | 2026-04-22_DXbyfbjjJGF/01.jpg@.2,0,.78,1 | sorotan_Shipping+IV_18376631833125817/71.mp4 | Sofa panjang dan bagian selonjor yang terpisah.
+sofa | sofa-sudut-sandaran-kepala | Sofa Sudut Sandaran Kepala | 2026-04-22_DXbykdBDA-Y/01.jpg@.172,0,1,1 |  | Sofa sudut berkancing dengan bantalan kepala di atas sandaran.
+sofa | set-sofa-321-abu | Set Sofa 3-2-1 Abu | 2026-07-05_DaYQdAKsv_2/01.jpg@.172,.27,1,1 |  | Satu set ruang tamu lengkap dengan meja jati berlaci.
+sofa | sofa-rotan-laci | Sofa Kayu Rotan Berlaci | 2026-07-05_DaYRwzWMCRl/01.jpg@.172,0,1,1 | 2026-07-05_DaYXlUYyfmu/01.mp4 | Kayu jati dan rotan, dengan laci penyimpanan di bawahnya.
+sofa | sofa-kayu-jati | Sofa Kayu Jati Tiga Dudukan | 2025-10-09_DPlOn0YEZZd/01.jpg@.172,0,1,1 | 2025-10-09_DPlPIVgEYOP/01.mp4 | Rangka jati berlengan lengkung dengan dudukan abu.
+sofa | sofa-lengkung-putih | Sofa Lengkung Krem Muda | 2026-09-18_DdbdFGAsU_X/01.mp4:0.7@0,0,.84,1 | 2026-09-18_DdbdFGAsU_X/01.mp4 | Sofa dua dudukan dan kursi tunggal yang serba membulat.
+sofa | sofa-sudut-midili | Sofa Sudut Bludru Midili | 2026-10-28_DfCq1bLM3Vp/01.mp4:.2 | 2026-10-28_DfCq1bLM3Vp/01.mp4 | Sofa sudut minimalis dengan kain bludru Midili.
+sofa | sofa-kayu-corduroy | Sofa Kayu 3-2 Corduroy | 2026-10-28_DfCqctaMzcU/01.mp4:0.25 | 2026-10-28_DfCqctaMzcU/01.mp4 | Kayu dan rotan dengan kain corduroy, set tiga dan dua dudukan.
+sofa | sofa-sudut-jumbo | Sofa Sudut Jumbo dan Bench | 2026-10-28_DfCruqJMeLD/01.mp4:0.65 | 2026-10-28_DfCruqJMeLD/01.mp4 | Ukuran jumbo dengan kain Kimmy dan bench tambahan.
+sofa | sofa-mini-l | Sofa Minimalis dan Bench | 2026-10-28_DfCsDIzMPPi/01.mp4:0.25 | 2026-10-28_DfCsDIzMPPi/01.mp4 | Untuk ruang tamu mungil: bench-nya bisa ditata jadi L.
+sofa | sofa-l-kimmy | Sofa L Kimmy Abu | 2026-10-28_DfCtFYMs3Sf/01.mp4:.1 | 2026-10-28_DfCtFYMs3Sf/01.mp4 | Kain Kimmy abu, dipasangkan meja bulat kayu.
+sofa | sofa-hijau-bludru | Sofa Hijau Emerald | 2026-12-13_Dg5JEAZsjzi/01.mp4:.2 | 2026-12-13_Dg5JEAZsjzi/01.mp4 | Sofa hijau pekat dengan bantal krem, difoto di toko kami.
+sofa | sofa-l-rangka-kayu | Sofa L Rangka Kayu | 2026-08-05_DboLzBWSspa/01.mp4:.25@.12,0,.87,1 | 2026-08-05_DboLzBWSspa/01.mp4 | Sofa L rangka kayu dengan meja tamu senada.
+kursi | kursi-teras-hitam | Set Kursi Teras Hitam | 2025-11-30_DRp8rTsk_HH/01.jpg@.172,0,1,1 2025-11-30_DRp8rTsk_HH/03.jpg@.172,0,1,1 2025-11-30_DRp8rTsk_HH/02.jpg@.172,0,1,1 | 2025-11-30_DRp9rMUE9b6/01.mp4 | Jati dan rotan hitam doff, dengan meja bulat bersirip.
+kursi | kursi-teras-rotan | Kursi Teras Jati Rotan | 2026-07-05_DaYTVNdMt--/01.jpg@.172,0,1,1 | 2026-07-05_DaYcwWhSSi5/01.mp4 | Sandaran anyaman rotan natural di rangka hitam doff.
+kursi | kursi-jadul | Set Kursi Jadul Lengan Lengkung | 2026-04-22_DXbsB_oDFsD/01.jpg@.172,0,1,1 | 2026-04-22_DXbsmR3DF1K/01.mp4 | Kursi tamu gaya lama dengan lengan kayu melingkar.
+kursi | kursi-teras-single | Kursi Teras Tunggal Jati | 2026-04-22_DXbuLylDOj9/01.jpg@.172,0,1,1 | 2026-04-22_DXbudYMjKg_/01.mp4 | Kursi santai jati dengan dudukan dan sandaran empuk.
+kursi | kursi-hongkong | Kursi Lengan Lingkar | 2026-04-22_DXbyr_xDCF3/01.jpg@.172,0,1,1 | sorotan_Service+Sofa_18052967935541441/19.mp4 | Lengan kayu melingkar dengan kain motif, diperbaiki sampai seperti baru.
+kursi | kursi-makan-lengkung | Kursi Makan Sandaran Lengkung | 2026-07-05_DaYSIXRskFL/01.jpg@.172,0,1,1 | 2026-07-05_DaYaY3pyPY4/01.mp4 | Kursi makan jati dengan sandaran yang memeluk punggung.
+kursi | kursi-hiroshima | Kursi Makan Hiroshima | sorotan_Detail_18155140108288043/20.jpg@.44,0,.92,1 |  | Kursi makan berlengan dengan dudukan terang.
+kursi | set-teras-rotan-bulat | Set Teras Sandaran Rotan | sorotan_SALE_17912728029137439/02.jpg@.5,0,1,1 | 2025-10-17_DP4ZJmIEkVB/01.mp4 | Dua kursi bersandaran rotan dan satu meja bulat.
+kursi | kursi-makan-bludru | Kursi Makan Bludru Biru | sorotan_Shipping+V_18096826268201401/36.mp4:0.75@.31,0,1,1 | sorotan_Shipping+V_18096826268201401/36.mp4 | Kursi makan berjok bludru biru, pesanan empat buah.
+kursi | kursi-bludru-hijau | Kursi Tamu Bludru Hijau | sorotan_Detail_18155140108288043/15.mp4:.2 | sorotan_Detail_18155140108288043/15.mp4 | Lengan kayu beraksen rotan dengan jok hijau.
+kursi | bench-storage-oval | Bench Storage Oval | sorotan_Shipping+III_18078875158511941/96.jpg@.0,0,.47,1 sorotan_Shipping+III_18078875158511941/96.jpg@.52,0,1,1 | 2025-10-17_DP4WpWBEpjQ/01.mp4 | Bench oval, dudukannya bisa dibuka untuk menyimpan barang.
+kursi | bangku-laci-rotan | Bangku Laci Rotan | 2025-10-17_DP4YO1yEpH1/01.mp4:.75@.12,0,1,1 | 2025-10-17_DP4YO1yEpH1/01.mp4 | Bangku berjok dengan satu laci bermuka rotan.
+kursi | kursi-pojok-teras | Kursi Pojok Teras | sorotan_Shipping+V_18096826268201401/11.mp4:0.2@.32,0,.74,1 | sorotan_Shipping+V_18096826268201401/11.mp4 | Kursi pojok kayu dengan meja bulat bersalur.
+meja | meja-tamu-marmer | Meja Tamu Bulat Motif Marmer | 2025-09-24_DO9_siAEha4/01.jpg@.172,0,1,1 2025-09-24_DO9_siAEha4/02.jpg@.172,0,1,1 2025-09-24_DO9_siAEha4/03.jpg@.172,0,1,1 | 2025-09-24_DO-AsU1kmJ6/01.mp4 | Dua meja bulat beda tinggi dengan permukaan motif marmer.
+meja | meja-makan-enam-kursi | Set Meja Makan Enam Kursi | 2025-10-23_DQHpFPzEopf/01.jpg@.172,0,1,1 2025-10-23_DQHpFPzEopf/02.jpg@.172,0,1,1 2025-10-23_DQHpFPzEopf/03.jpg@.172,0,1,1 | 2025-10-23_DQHqPWVkksa/01.mp4 | Meja makan jati dengan enam kursi bersandaran rotan.
+meja | meja-makan-lengkung | Meja Makan Sudut Lengkung | 2025-11-09_DQ1luEUEjak/01.jpg@.172,0,1,1 | 2025-11-09_DQ1l1MtEjXA/01.mp4 | Meja makan bersudut membulat dengan kursi sandaran rotan.
+meja | meja-salur-bulat | Meja Bulat Salur Bertumpuk | 2026-04-22_DXbrOJ-DKrm/01.jpg@.172,0,1,1 sorotan_Shipping+IV_18376631833125817/44.jpg@.0,0,.33,1 | 2026-04-22_DXbr1mRjPaC/01.mp4 | Sepasang meja bulat, salah satunya berlaci dengan sisi bersalur.
+meja | meja-makan-oval-salur | Meja Makan Oval Kaki Salur | 2026-04-22_DXbuvGyFFVg/01.jpg@.172,0,1,1 2026-04-22_DXbuvGyFFVg/02.jpg@.172,0,1,1 | 2026-04-22_DXbvdekDGUR/01.mp4 | Meja oval berkaki salur dengan empat kursi berjok.
+meja | meja-admin-kantor | Meja Admin Kantor HPL | 2026-04-22_DXb1XKolJWR/02.jpg@.172,0,1,1 2026-04-22_DXb1XKolJWR/01.jpg@.172,0,1,1 | 2026-04-22_DXb2JkJDJ7q/01.mp4 | Meja kantor bentuk L dan lemari kabinet dari HPL.
+meja | meja-teras-jati | Meja Teras Full Jati | sorotan_Detail_18155140108288043/04.mp4:.8@.2,0,1,1 | sorotan_Detail_18155140108288043/04.mp4 | Meja teras bulat berkaki tiga, seluruhnya kayu jati.
+meja | set-meja-makan-bulat | Set Meja Makan Bulat | sorotan_Shipping+II_18088281346413656/96.jpg@.3,0,.95,1 |  | Meja bulat dengan empat kursi berlengan.
+meja | meja-makan-jumbo | Meja Makan Jumbo | sorotan_Shipping+III_18078875158511941/29.jpg@.55,0,1,1 sorotan_Shipping+III_18078875158511941/29.jpg@0,0,.47,1 |  | Meja makan panjang dengan bangku sofa di dua sisinya.
+meja | meja-kasir-rak | Meja Kasir dan Rak | sorotan_Shipping+V_18096826268201401/17.mp4:0.75@.3,0,1,1 |  | Meja kasir berlaci dengan rak bersusun di bawahnya.
+lemari | bufet-rustic | Bufet Jati Rustic | 2025-10-09_DPlR1aIET_r/01.jpg@.172,0,1,1 | 2025-10-09_DPlSjZokWMQ/01.mp4 | Finishing rustic yang menonjolkan serat, panjang 200 cm.
+lemari | bufet-pintu-geser | Bufet Jati Pintu Geser | 2025-10-22_DQHizLFkjwz/01.jpg@.172,0,1,1 | 2025-09-24_DO95qZ7Eiue/01.mp4 | Dua pintu geser dan tiga laci dengan warna cokelat merah.
+lemari | bufet-retro-bulat | Bufet Retro Rotan Bulat | 2026-04-22_DXby23MDJ9B/01.jpg@.172,0,1,1 | sorotan_Shipping+IV_18376631833125817/70.mp4 | Bufet TV bersudut lengkung dengan jendela rotan bulat.
+lemari | bufet-retro-rotan | Bufet Jati Retro Rotan | 2026-07-05_DaYSgx5MzIa/01.jpg@.172,0,1,1 |  | Cocok untuk meja TV atau bufet ruang tamu.
+lemari | bufet-duco-200 | Bufet Retro Duco 200 cm | 2026-07-05_DaYbxK6Sf5Q/01.mp4:.2 | 2026-07-05_DaYbxK6Sf5Q/01.mp4 | Perpaduan warna kayu natural dan cat duco putih.
+lemari | rak-sepatu-rotan | Rak Sepatu Jati Rotan | 2026-08-09_DbzDzqMyxmg/01.jpg@.0,0,.36,1 | 2026-09-08_DdBS6e8sve1/01.mp4 | Ukuran 120 x 41 x 100 cm, dengan pintu rotan dan lima laci.
+lemari | bufet-minimalis-200 | Bufet Jati Minimalis | 2026-08-09_DbzEPI0SDSo/01.jpg@.0,0,.4,1 2026-08-09_DbzEPI0SDSo/01.jpg@.73,0,1,1 |  | Kayu jati ukuran 200 x 50 x 80 cm.
+lemari | almari-rotan-3-pintu | Almari Rotan 3 Pintu | 2026-08-09_DbzEe4ESDA3/01.jpg@.24,0,.79,1 |  | Ukuran 125 x 52 x 190 cm, dengan pintu berpanel rotan.
+lemari | meja-tv-minimalis | Meja TV Minimalis | 2026-08-18_DcK8TXxsPP2/01.jpg@.28,.08,.86,.8 |  | Ukuran 150 x 50 x 63 cm, dengan laci dan rak terbuka.
+lemari | nakas-homestay | Nakas Homestay | 2026-08-05_DboMnCMSEnV/01.jpg | 2026-08-05_DboN0GbSxqZ/01.mp4 | Dipesan untuk kamar homestay, satu laci dan satu rak terbuka.
+lemari | nakas-retro-jati | Nakas Retro Dua Laci | 2025-10-17_DP4S_bYEqAr/01.mp4:.8 | 2025-10-17_DP4S_bYEqAr/01.mp4 | Nakas jati bersudut lengkung dengan kaki miring.
+lemari | bufet-setengah-oval | Bufet Setengah Oval | sorotan_Shipping+III_18078875158511941/11.jpg@.0,0,.48,1 sorotan_Shipping+III_18078875158511941/11.jpg@.52,0,1,1 | sorotan_Detail_18155140108288043/21.mp4 | Kedua ujungnya melengkung, dengan pintu rotan dan laci.
+lemari | nakas-putih-kayu | Nakas Putih Tiga Laci | sorotan_Shipping+III_18078875158511941/23.jpg@.3,0,.83,1 |  | Badan putih dengan muka atas dan gagang warna kayu.
+lemari | lemari-putih-laci | Lemari Putih Pintu dan Laci | sorotan_Shipping+III_18078875158511941/74.jpg@0,0,.49,1 sorotan_Shipping+III_18078875158511941/74.jpg@.51,0,1,1 |  | Lemari pakaian putih dengan dua pintu dan susunan laci.
+lemari | lemari-piala | Lemari Piala | sorotan_Shipping+III_18078875158511941/32.jpg@.1,.0,.98,.56 |  | Rak kaca bersusun untuk memajang piala.
+lemari | kabinet-tv-putih | Kabinet TV Putih | sorotan_Shipping+III_18078875158511941/48.jpg |  | Rak TV tinggi dengan pintu kaca dan laci di bawah.
+lemari | bufet-gantung | Bufet Gantung | sorotan_Shipping+III_18078875158511941/70.jpg@0,0,.43,1 sorotan_Shipping+III_18078875158511941/70.jpg@.55,0,.98,1 | sorotan_Shipping+III_18078875158511941/71.mp4 | Bufet yang menempel di dinding dengan ujung membulat.
+lemari | rak-pajangan-putih | Rak Pajangan Zigzag | 2026-10-28_DfCsphEslvs/01.mp4:0.75 | 2026-10-28_DfCsphEslvs/01.mp4 | Rak putih yang susunannya berselang-seling.
+lemari | lemari-cermin | Lemari Dua Pintu Cermin | sorotan_Shipping+II_18088281346413656/85.jpg@0,0,.7,1 |  | Lemari pakaian kayu dengan cermin di pintunya.
+lemari | credenza-rotan | Bufet Laci Rotan | sorotan_Detail_18155140108288043/22.mp4:.75 | sorotan_Detail_18155140108288043/22.mp4 | Pintu rotan dan susunan laci dengan gagang hitam.
+lemari | lemari-dinding | Lemari Dinding dan PVC Salur | sorotan_Shipping+V_18096826268201401/42.mp4:.7 | sorotan_Shipping+V_18096826268201401/41.mp4 | Lemari setinggi dinding dengan panel salur di sisinya.
+lemari | kitchen-set | Kitchen Set | sorotan_Shipping+V_18096826268201401/38.mp4:.2 sorotan_Shipping+V_18096826268201401/38.mp4:.8 | sorotan_Shipping+V_18096826268201401/37.mp4 | Kabinet atas dan bawah untuk dapur kecil bentuk L.
+lemari | walk-in-closet | Rak Dinding Berlampu | 2026-01-11_DTXHueUEcns/01.jpg@.17,0,1,1 | 2026-01-11_DTXH-WhkfVr/01.mp4 | Rak sepenuh dinding dengan lampu di setiap susunnya.
+lemari | backdrop-tv | Backdrop TV | 2026-04-22_DXbwxxBjNX4/01.jpg@.172,0,1,1 | 2026-04-22_DXbxFy4DPD9/01.mp4 | Panel kayu dan rak pajangan dengan lampu tersembunyi.
+tidur | dipan-jok-laci | Dipan Jok dan Dua Laci | 2025-10-22_DQHnnjDknQY/01.jpg@.172,0,1,1 | 2025-10-23_DQHn09PktwW/01.mp4 | Sandaran berjok merah tua dengan dua laci di kaki dipan.
+tidur | dipan-hitam-laci | Dipan Sandaran Kayu Berlaci | 2026-04-22_DXbyx7MDFHK/01.jpg@.172,0,1,1 | sorotan_Shipping+IV_18376631833125817/64.mp4 | Warna gelap dengan laci di sisi samping.
+tidur | dipan-lesehan-tiga-laci | Dipan Lesehan Tiga Laci | 2026-07-05_DaYQ9jusH0E/01.jpg@.172,0,1,1 | 2026-07-05_DaYZVbzSV50/01.mp4 | Dipan rendah dengan tiga laci penyimpanan.
+tidur | dipan-kayu-jati | Dipan Kayu Jati | 2026-07-05_DaYRdXOGO2e/01.jpg@.172,0,.86,1 2026-07-05_DaYRdXOGO2e/02.jpg@.172,0,1,1 |  | Tersedia ukuran 90, 120, 160, dan 180 cm.
+tidur | dipan-lesehan-sirap | Dipan Lesehan Full Sirap | 2026-07-05_DaYS372GA7Q/01.jpg@.172,0,1,1 2026-07-05_DaYS372GA7Q/02.jpg@.172,0,1,1 |  | Alasnya penuh papan sirap, rendah dan kokoh.
+tidur | box-bayi | Box Bayi | sorotan_Detail_18155140108288043/06.jpg@.27,0,.97,1 |  | Tempat tidur bayi putih dengan pagar di empat sisi.
+tidur | dipan-jok-krem | Dipan Sandaran Jok Krem | sorotan_Detail_18155140108288043/07.jpg@.31,0,.9,1 |  | Rangka kayu dengan sandaran berjok krem berkancing.
+tidur | dipan-160 | Dipan Jati 160 x 200 | sorotan_Shipping+III_18078875158511941/12.jpg@.0,0,.48,1 sorotan_Shipping+III_18078875158511941/12.jpg@.56,0,1,1 |  | Dua pilihan model sandaran untuk ukuran 160 x 200 cm.
+tidur | dipan-sandaran-rotan | Dipan Sandaran Rotan | sorotan_Shipping+IV_18376631833125817/09.jpg@.2,0,1,1 |  | Sandaran kepala dari anyaman rotan berbingkai kayu.
+tidur | dipan-tingkat | Dipan Tingkat dengan Tangga | 2026-04-22_DXbz91nDNa7/01.mp4:.2 sorotan_Shipping+IV_18376631833125817/74.mp4:.2 | 2026-04-22_DXbz91nDNa7/01.mp4 | Tempat tidur atas dengan tangga dan pagar kayu.
+tidur | dipan-minimalis | Dipan Minimalis Kamar Kos | 2026-07-05_DaYVVu0yTyL/01.mp4:.25 | 2026-07-05_DaYVVu0yTyL/01.mp4 | Dipan sederhana untuk kamar yang bersih dan lega.
+tidur | dipan-jok-penuh | Dipan Jok Sandaran Lebar | sorotan_Shipping+V_18096826268201401/32.mp4:.3@.14,0,.86,1 | sorotan_Shipping+V_18096826268201401/32.mp4 | Dipan berlapis jok dengan sandaran lebar bergaris tegak.
+interior | set-rias-cermin-abstrak | Set Rias Cermin Abstrak | 2025-09-24_DO97cZPEv7m/01.jpg@.172,0,1,1 | 2025-09-24_DO98EPEkiRV/01.mp4 | Cermin berbentuk bebas, meja gantung berlaci, dan stool.
+interior | cermin-lampu | Cermin Lampu dan Meja Gantung | 2025-10-09_DPlUP8ykuAu/01.jpg@.172,0,1,1 | 2025-10-09_DPlUd9UkkX9/01.mp4 | Cermin berlampu dengan meja gantung bermuka rotan.
+interior | cermin-bulat-lampu | Cermin Bulat Lampu | 2025-10-09_DPlUyhJEhnN/01.jpg@.172,0,1,1 | 2025-10-09_DPlVDx3kqa4/01.mp4 | Cermin bulat berlampu dengan meja tiga laci.
+interior | standing-mirror | Standing Mirror Abstrak | 2026-07-05_DaYUIaTMIEK/01.jpg@.172,0,1,1 | 2026-05-02_DX0IAWSyAEi/01.mp4 | Cermin berdiri berlekuk, ada warna kayu dan krem.
+interior | meja-rias-stool | Meja Rias dan Stool | sorotan_Shipping+III_18078875158511941/89.mp4:.5@.14,0,.94,1 |  | Meja rias bercermin tinggi dengan rak samping dan stool kuning.
+interior | partisi-ruangan | Partisi Ruangan | sorotan_Shipping+II_18088281346413656/98.jpg@.16,0,.92,1 |  | Penyekat ruangan dari bilah tegak dengan rak pajangan.
+interior | backdrop-kantor | Backdrop Kantor | 2026-07-05_DaYUrC-swt6/01.mp4:.3 2026-07-05_DaYUrC-swt6/01.mp4:.7 | 2026-07-05_DaYUrC-swt6/01.mp4 | Panel HPL dan PVC salur, lengkap dengan glassboard dan meja gantung.
+interior | playground | Set Playground Anak | sorotan_Set+Playground_18078076159774114/04.mp4:0.8@.13,0,.84,1 |  | Area bermain dalam ruangan dengan rumah-rumahan dan perosotan.
+interior | pintu-jati | Pintu Jati | sorotan_KUSEN+PINTU_18014932951730281/11.jpg@.16,0,.97,1 |  | Pintu jati dengan panel tengah beralur tegak.
+proses | proses-321 | Bufet disemprot finishing | | sorotan_proses+plituran_18064237726399764/07.mp4 |
+proses | proses-315 | Pewarnaan dengan semprot | | sorotan_proses+plituran_18064237726399764/01.mp4 |
+proses | proses-316 | Kursi diberi lapisan dasar | | sorotan_proses+plituran_18064237726399764/02.mp4 |
+proses | proses-101 | Perbaikan rangka kursi | | sorotan_Service+Sofa_18052967935541441/19.mp4 |
+kirim | kirim-209 | Sofa naik ke mobil | | sorotan_Shipping+IV_18376631833125817/27.mp4 |
+kirim | kirim-227 | Sofa dibungkus plastik lalu dikirim | | sorotan_Shipping+IV_18376631833125817/50.mp4 |
+kirim | kirim-168 | Lemari digotong ke rumah pembeli | | sorotan_Shipping+II_18088281346413656/43.mp4 |

@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.env
+.env*.local
+npm-debug.log*
+.DS_Store
+.vercel
+.claude/
+
+# Bahan mentah dari Instagram (661 MB). Hasil olahan ada di public/.
+assets kmb_furniture/
+informasi.txt

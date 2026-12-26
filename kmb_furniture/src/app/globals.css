@@ -1,0 +1,314 @@
+@import 'tailwindcss';
+
+/*
+ * Palet dari papan nama KMB Furniture: huruf hijau dan pita kuning emas, di atas hijau botol seperti bludru.
+ * Hijau tua = bawaan, hijau sage = pilihan pengunjung (atribut data-theme di <html>, lihat public/theme-init.js).
+ * Kelas .theme-dark memaksa palet hijau tua di area tertentu (teks di atas foto).
+ */
+:root,
+.theme-dark {
+  color-scheme: dark;
+  --background: #11342a;
+  --surface: #194336;
+  --surface-2: #235443;
+  --foreground: #f5f0dc;
+  --muted: #b6ccb8;
+  --accent: #f2b632;
+  --accent-strong: #ffd062;
+  --sage: #b2e064;
+  --line: rgb(245 240 220 / 0.2);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --background: #cfdcbc;
+  --surface: #bfd0a8;
+  --surface-2: #abc090;
+  --foreground: #14301f;
+  --muted: #3a5340;
+  --accent: #1a5636;
+  --accent-strong: #124227;
+  --sage: #1a5636;
+  --line: rgb(20 48 31 / 0.24);
+}
+.theme-dark {
+  color: var(--foreground);
+}
+
+/* Transisi halus saat ganti tema (hanya warna) */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition:
+    background-color 0.5s ease,
+    border-color 0.5s ease,
+    color 0.5s ease !important;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-sage: var(--sage);
+  --color-line: var(--line);
+  --color-emas: #f2b632;
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-heading);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--background);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 3px;
+}
+
+/* ---------- Animasi ---------- */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes wa-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(37 211 102 / 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 18px rgb(37 211 102 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(37 211 102 / 0);
+  }
+}
+
+/* Animasi masuk saat halaman dibuka (hero) */
+.animate-in {
+  animation: fade-up 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+.animate-wa-pulse {
+  animation: wa-pulse 2.4s ease-out infinite;
+}
+
+/*
+ * Muncul saat di-scroll (dipicu RevealObserver).
+ * Varian: .reveal (naik), + .reveal-left / .reveal-right / .reveal-zoom / .reveal-blur.
+ * Memakai animation (bukan transition) agar tidak bentrok dengan efek hover.
+ */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+  }
+}
+@keyframes reveal-left {
+  from {
+    opacity: 0;
+    transform: translateX(-72px);
+  }
+}
+@keyframes reveal-right {
+  from {
+    opacity: 0;
+    transform: translateX(72px);
+  }
+}
+@keyframes reveal-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+}
+@keyframes reveal-blur {
+  from {
+    opacity: 0;
+    filter: blur(14px);
+    transform: translateY(24px);
+  }
+}
+
+.reveal-ready .reveal:not(.is-visible) {
+  opacity: 0;
+}
+.reveal.is-visible {
+  animation: reveal-up 0.95s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) backwards;
+}
+.reveal.reveal-left.is-visible {
+  animation-name: reveal-left;
+}
+.reveal.reveal-right.is-visible {
+  animation-name: reveal-right;
+}
+.reveal.reveal-zoom.is-visible {
+  animation-name: reveal-zoom;
+}
+.reveal.reveal-blur.is-visible {
+  animation-name: reveal-blur;
+}
+
+/* Gambar yang tersingkap seperti tirai */
+@keyframes curtain {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.reveal.reveal-curtain.is-visible {
+  animation-name: curtain;
+  animation-duration: 1.3s;
+}
+
+/* Hormati pengguna yang meminta gerakan minimal */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Layar sangat lebar (monitor besar & TV): naikkan ukuran dasar supaya layout berbasis rem
+   ikut membesar proporsional, bukan tampak kecil di tengah layar. */
+@media (min-width: 1920px) {
+  html {
+    font-size: 17px;
+  }
+}
+@media (min-width: 2400px) {
+  html {
+    font-size: 19px;
+  }
+}
+@media (min-width: 3200px) {
+  html {
+    font-size: 24px;
+  }
+}
+
+.wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 92rem;
+  padding-inline: clamp(0.75rem, 4vw, 2.5rem);
+}
+
+/* Pita kain dengan jahitan di tepi: penggeser tahap dan contoh kain */
+.pita {
+  background-image:
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.09) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.12) 0 1px, transparent 1px 4px),
+    linear-gradient(rgb(255 255 255 / 0.16), transparent 45%, rgb(0 0 0 / 0.2));
+  box-shadow: 0 6px 14px -8px rgb(0 0 0 / 0.6);
+}
+.pita::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1.5px dashed rgb(255 250 230 / 0.6);
+  border-radius: inherit;
+  pointer-events: none;
+}
+/* Kancing jok sebagai pegangan penggeser */
+.geser-pita {
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+}
+.geser-pita:focus-visible {
+  outline: none;
+}
+.geser-pita::-webkit-slider-thumb {
+  appearance: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 3px solid #f5f0dc;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #ffdf8b, #f2b632 42%, #b87b12);
+  box-shadow: 0 5px 12px rgb(0 0 0 / 0.45);
+}
+.geser-pita::-moz-range-thumb {
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 3px solid #f5f0dc;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #ffdf8b, #f2b632 42%, #b87b12);
+}
+.geser-pita:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid var(--foreground);
+  outline-offset: 2px;
+}
+.geser-pita:focus-visible::-moz-range-thumb {
+  outline: 3px solid var(--foreground);
+  outline-offset: 2px;
+}
+input[type='range'].ukuran {
+  accent-color: var(--accent);
+  height: 2.75rem;
+  width: 100%;
+  cursor: pointer;
+}
+
+/* Foto dan video bersudut bantal, dengan jahitan tipis di dalam tepinya */
+.bantal {
+  border-radius: clamp(1rem, 0.7rem + 1.2vw, 1.75rem);
+}
+.bantal::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1.5px dashed rgb(255 250 230 / 0.55);
+  border-radius: calc(clamp(1rem, 0.7rem + 1.2vw, 1.75rem) - 6px);
+  pointer-events: none;
+}
+
+/* Cahaya lampu di belakang panggung 3D */
+.panggung {
+  background: radial-gradient(60% 55% at 38% 52%, var(--surface-2), transparent 75%);
+}
+
+.logo-muda,
+:root[data-theme='light'] .logo-tua {
+  display: none;
+}
+:root[data-theme='light'] .logo-muda {
+  display: block;
+}
+/* Hijau terang di logo digelapkan sedikit supaya terbaca di atas hijau muda */
+:root[data-theme='light'] :is(.logo-kepala, .logo-muda):not(.theme-dark *) {
+  filter: brightness(0.66) saturate(1.35);
+}
