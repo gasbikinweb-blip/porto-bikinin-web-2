@@ -1,9 +1,9 @@
 import {
-  AjakanSection,
-  BengkelSection,
+  KatalogSection,
   KirimSection,
-  PilihanSection,
+  PesanSection,
   ReparasiSection,
+  VideoSection,
 } from '@/components/BerandaSections';
 import { HeroFoto } from '@/components/HeroFoto';
 import { HeroRancang } from '@/components/HeroRancang';
@@ -34,11 +34,11 @@ export default function BerandaPage() {
       />
       <HeroFoto />
       <HeroRancang />
-      <PilihanSection />
+      <KatalogSection />
       <ReparasiSection />
-      <BengkelSection />
+      <VideoSection />
+      <PesanSection />
       <KirimSection />
-      <AjakanSection />
     </>
   );
 }

@@ -2,12 +2,13 @@
 
 Website katalog statis (Next.js static export). Semua pemesanan lewat WhatsApp, tanpa backend.
 
-| Halaman      | Isi                                                                                                              |
-| ------------ | ---------------------------------------------------------------------------------------------------------------- |
-| `/`          | Foto pembuka berganti, rancang sofa dan bufet 3D, produk pilihan, servis sofa, video workshop, tujuan pengiriman |
-| `/katalog/`  | 100 produk: kategori, pencarian, simpanan, dan video Instagram                                                   |
-| `/pesan/`    | Cara pesan, penyusun pesan WhatsApp, tanya jawab, kontak dan peta                                                |
-| `/p/<slug>/` | Halaman share per produk supaya link di WhatsApp tampil bergambar                                                |
+Paket Bintang Kecil: satu halaman, 35 produk, menu menggulir ke bagiannya.
+
+Bagian di `/`: foto pembuka, rancang 3D, katalog, servis sofa, video, cara pesan, pengiriman, kontak.
+`/p/<slug>/` hanya pengalih supaya link produk di WhatsApp tampil bergambar.
+
+Naik ke paket Bulan: daftar 100 produknya ada di `scripts/kmb-assets/katalog-bulan.txt`, dan versi 3 halamannya di
+riwayat git (commit `de94a1a`).
 
 ## Menjalankan
 
@@ -32,4 +33,4 @@ Foto dan video mentah ada di `assets kmb_furniture/` dan tidak ikut ke git.
 
 Vercel memakai `vercel.json` (Root Directory: `kmb_furniture`). Header keamanan untuk hosting lain ada di `public/_headers`.
 
-- Foto pembuka Beranda: `python scripts/kmb-assets/hero.py`, teks dan urutannya di `src/components/HeroFoto.tsx`.
+- Foto pembuka: `python scripts/kmb-assets/hero.py`, teks dan urutannya di `src/components/HeroFoto.tsx`.

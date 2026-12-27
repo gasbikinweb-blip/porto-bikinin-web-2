@@ -5,7 +5,6 @@ import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
-  faBookmark,
   faChevronLeft,
   faChevronRight,
   faShareNodes,
@@ -16,7 +15,6 @@ import { PratinjauChat } from './PratinjauChat';
 import { fotoProduk, getCategory, getProduct, products, type Product } from '@/data/products';
 import { stories } from '@/data/stories';
 import { siteConfig } from '@/lib/config';
-import { ubahSimpanan, useSimpanan } from '@/lib/simpan';
 import { buildWhatsAppLink, productMessage, productUrl } from '@/lib/whatsapp';
 
 const AWALAN = '#produk-';
@@ -33,7 +31,6 @@ export function ProductModal() {
   const [p, setP] = useState<Product | null>(null);
   const [foto, setFoto] = useState(0);
   const [kabar, setKabar] = useState('');
-  const simpanan = useSimpanan();
 
   useEffect(() => {
     const baca = () => {
@@ -93,9 +90,8 @@ export function ProductModal() {
     }
   };
 
-  const video = p ? stories.filter((s) => s.slug === p.slug) : [];
+  const video = p && stories.find((s) => s.slug === p.slug);
   const ukuran = p?.photos[foto] ?? p?.photos[0];
-  const simpan = !!p && simpanan.includes(p.slug);
 
   return (
     <dialog
@@ -169,6 +165,18 @@ export function ProductModal() {
                   ))}
                 </div>
               )}
+              {video && (
+                <video
+                  key={video.slug}
+                  src={`/video/${video.slug}.mp4`}
+                  poster={`/video/${video.slug}.webp`}
+                  controls
+                  playsInline
+                  preload="none"
+                  aria-label={`Video ${video.title}`}
+                  className="mx-auto mt-4 aspect-[9/16] w-full max-w-56 rounded-xl bg-black object-cover"
+                />
+              )}
             </div>
             <div className="min-w-0">
               <p className="text-[0.95rem] text-muted">{getCategory(p.category).name}</p>
@@ -179,12 +187,9 @@ export function ProductModal() {
                 {p.name}
               </h2>
               <p className="mt-3 text-[1.05rem] leading-relaxed">{p.text}</p>
-              <dl className="mt-5 grid gap-x-5 gap-y-2.5 border-y border-line py-4 min-[360px]:grid-cols-[auto_minmax(0,1fr)]">
-                <dt className="text-muted">Ukuran</dt>
-                <dd>Bisa disesuaikan dengan ruangan Anda</dd>
-                <dt className="text-muted">Harga</dt>
-                <dd>Tanya lewat WhatsApp, tergantung ukuran dan bahan</dd>
-              </dl>
+              <p className="mt-2 leading-relaxed text-muted">
+                Ukuran bisa disesuaikan. Harga ditanyakan lewat WhatsApp.
+              </p>
               <div className="mt-5 flex flex-wrap gap-2">
                 <a
                   href={buildWhatsAppLink(productMessage(p))}
@@ -196,15 +201,6 @@ export function ProductModal() {
                   Tanya harga
                   <span className="sr-only"> lewat WhatsApp (tab baru)</span>
                 </a>
-                <button
-                  type="button"
-                  aria-pressed={simpan}
-                  onClick={() => ubahSimpanan(p.slug)}
-                  className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-line px-4 font-semibold transition hover:border-foreground aria-pressed:border-accent aria-pressed:text-accent-strong"
-                >
-                  <FontAwesomeIcon icon={faBookmark} className="size-4" />
-                  {simpan ? 'Tersimpan' : 'Simpan'}
-                </button>
                 <button
                   type="button"
                   onClick={bagikan}
@@ -223,22 +219,6 @@ export function ProductModal() {
                 pesan={productMessage(p)}
                 kartu={{ gambar: `/og/${p.slug}.jpg`, judul: `${p.name} | ${siteConfig.name}` }}
               />
-              {video.length > 0 && (
-                <div className="mt-5 grid grid-cols-2 gap-3 max-[359px]:grid-cols-1">
-                  {video.map((s, i) => (
-                    <video
-                      key={s.slug}
-                      src={`/video/${s.slug}.mp4`}
-                      poster={`/video/${s.slug}.webp`}
-                      controls
-                      playsInline
-                      preload="none"
-                      aria-label={`Video ${i + 1}: ${s.title}`}
-                      className="aspect-[9/16] w-full rounded-xl bg-black object-cover"
-                    />
-                  ))}
-                </div>
-              )}
             </div>
           </div>
         </div>

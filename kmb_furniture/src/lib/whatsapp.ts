@@ -19,11 +19,3 @@ export const productMessage = (p: Product) =>
     '',
     productUrl(p.slug),
   ].join('\n');
-
-export const listMessage = (list: readonly Product[]) =>
-  [
-    `Halo ${siteConfig.name}, saya menyimpan beberapa produk dari website:`,
-    ...list.map((p, i) => `${i + 1}. ${p.name}\n${productUrl(p.slug)}`),
-    '',
-    'Boleh dibantu harganya?',
-  ].join('\n');

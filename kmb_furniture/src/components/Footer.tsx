@@ -1,5 +1,5 @@
-import Link from 'next/link';
-import { categories } from '@/data/products';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faLocationDot } from '@fortawesome/free-solid-svg-icons';
 import { siteConfig } from '@/lib/config';
 import { buildWhatsAppLink, generalMessage } from '@/lib/whatsapp';
 import { InstagramIcon, ThreadsIcon, WhatsAppIcon } from './icons';
@@ -21,8 +21,8 @@ const tautan =
 
 export function Footer() {
   return (
-    <footer className="border-t border-line">
-      <div className="wrap grid gap-9 py-12 sm:grid-cols-2 lg:grid-cols-[minmax(0,5fr)_repeat(3,minmax(0,3fr))]">
+    <footer id="kontak" className="scroll-mt-16 border-t border-line sm:scroll-mt-20">
+      <div className="wrap grid gap-9 py-12 sm:grid-cols-2 lg:grid-cols-[minmax(0,6fr)_repeat(2,minmax(0,3fr))]">
         <div className="min-w-0">
           <Logo penuh />
           <p className="mt-4 max-w-[40ch] leading-relaxed text-muted">{siteConfig.address}</p>
@@ -32,28 +32,17 @@ export function Footer() {
             rel="noopener noreferrer"
             className={`${tautan} font-semibold`}
           >
-            Buka di Google Maps
+            <FontAwesomeIcon icon={faLocationDot} className="size-4.5 shrink-0" />
+            Lihat lokasi di Google Maps
             <span className="sr-only"> (tab baru)</span>
           </a>
         </div>
         <nav aria-label="Menu bawah">
           <ul>
             {navLinks.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} className={tautan}>
+              <li key={l.id}>
+                <a href={`/#${l.id}`} className={tautan}>
                   {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <nav aria-label="Kategori">
-          <ul>
-            {categories.map((c) => (
-              <li key={c.slug}>
-                {/* Muat ulang penuh supaya kategorinya terbaca walau sudah di halaman Katalog */}
-                <a href={`/katalog/?kategori=${c.slug}`} className={tautan}>
-                  {c.name}
                 </a>
               </li>
             ))}

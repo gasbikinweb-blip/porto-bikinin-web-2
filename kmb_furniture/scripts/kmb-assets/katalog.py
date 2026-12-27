@@ -1,4 +1,4 @@
-# Menyusun katalog 100 produk dari katalog.txt.
+# Menyusun katalog 35 produk dari katalog.txt.
 #   foto : public/produk/<slug>.webp (besar) dan <slug>-k.webp (kartu)     video: public/video/<slug>.mp4 + poster .webp
 #   data : src/data/products.ts dan src/data/stories.ts
 # Jalankan dari folder project: python scripts/kmb-assets/katalog.py [foto] [video]  (tanpa argumen: data saja)
@@ -68,7 +68,7 @@ def main():
             vid.append((v, slug, cat, nama))
         if fs:
             baris.append((slug, nama, cat, ket, fs))
-    assert len(baris) == len({b[0] for b in baris}) == len({b[1] for b in baris}) == 100, len(baris)
+    assert len(baris) == len({b[0] for b in baris}) == len({b[1] for b in baris}) == 35, len(baris)
     if 'foto' in sys.argv:
         os.makedirs('public/produk', exist_ok=True)
         with ThreadPoolExecutor(6) as ex:
@@ -76,12 +76,18 @@ def main():
     if 'video' in sys.argv:
         os.makedirs('public/video', exist_ok=True)
         with ThreadPoolExecutor(4) as ex:
-            list(ex.map(video, [v[:2] for v in vid]))
+            list(ex.map(video, [v[:2] for v in vid if not os.path.exists(f'public/video/{v[1]}.mp4')]))
+    # Buang foto dan video produk yang tidak lagi ada di katalog.txt
+    pakai = {x + a for _, _, _, _, fs in baris for x in fs for a in ('.webp', '-k.webp')} | {f'public/video/{v[1]}{a}' for v in vid for a in ('.webp', '.mp4')}
+    for d in ('public/produk', 'public/video'):
+        for f in os.listdir(d):
+            if f'{d}/{f}' not in pakai:
+                os.remove(f'{d}/{f}')
     ukur = lambda x: str(list(Image.open(x + '.webp').size))
     rows = '\n'.join(f"  {{ slug: {q(s)}, name: {q(n)}, category: {q(c)}, text: {q(k)}, photos: [{', '.join(map(ukur, fs))}] }},"
                      for s, n, c, k, fs in baris)
     kat = '\n'.join(f'  {{ slug: {q(a)}, name: {q(b)}, text: {q(c)} }},' for a, b, c in CATS)
-    open('src/data/products.ts', 'w', encoding='utf8', newline='\n').write(f"""// 100 produk KMB Furniture. Dibuat oleh scripts/kmb-assets/katalog.py; ubah isinya di katalog.txt, bukan di sini.
+    open('src/data/products.ts', 'w', encoding='utf8', newline='\n').write(f"""// 35 produk KMB Furniture. Dibuat oleh scripts/kmb-assets/katalog.py; ubah isinya di katalog.txt, bukan di sini.
 // Foto: /produk/<slug>.webp (besar) dan /produk/<slug>-k.webp (kartu).
 export type CategorySlug = {' | '.join(q(c[0]) for c in CATS)};
 export type Category = {{ slug: CategorySlug; name: string; text: string }};
@@ -117,7 +123,7 @@ import type {{ CategorySlug }} from './products';
 
 export type Story = {{
   slug: string;
-  category: CategorySlug | 'proses' | 'kirim';
+  category: CategorySlug | 'proses' | 'kirim' | 'toko';
   title: string;
   /** true = video punya suara */
   sound: boolean;

@@ -40,7 +40,4 @@ export const siteConfig = {
   city: 'Banyuwangi',
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=Jl.+Ikan+Paus+Karangrejo+Banyuwangi+SDN+2+Karangrejo',
-  // Embed Google Maps dari klien; butuh frame-src https://www.google.com di CSP
-  mapsEmbed:
-    'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3948.836422373156!2d114.3805!3d-8.2192!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd1452af7d34121%3A0xca3c480e62ada005!2sJl.%20Ikan%20Paus%2C%20Karangrejo%2C%20Kec.%20Banyuwangi%2C%20Kabupaten%20Banyuwangi%2C%20Jawa%20Timur!5e0!3m2!1sen!2sid!4v1798265683866!5m2!1sen!2sid',
 } as const;

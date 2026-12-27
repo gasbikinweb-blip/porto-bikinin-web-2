@@ -12,7 +12,7 @@ export const model: readonly {
   max: number;
   awal: number;
 }[] = [
-  { id: 'lurus', nama: 'Lurus', contoh: 'sofa-custom-cokelat', min: 140, max: 280, awal: 210 },
+  { id: 'lurus', nama: 'Lurus', contoh: 'sofa-navy-kancing', min: 140, max: 280, awal: 210 },
   { id: 'selonjor', nama: 'Selonjor', contoh: 'sofa-selonjor-krem', min: 200, max: 320, awal: 260 },
   { id: 'sudut', nama: 'Sudut', contoh: 'sofa-sudut-bata', min: 220, max: 340, awal: 270 },
   { id: 'tunggal', nama: 'Tunggal', contoh: 'kursi-teras-single', min: 75, max: 120, awal: 95 },

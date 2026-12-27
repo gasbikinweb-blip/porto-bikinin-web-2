@@ -13,7 +13,7 @@ import { WhatsAppIcon } from './icons';
 
 const JEDA = 7000;
 const slides = [
-  { slug: 'sofa-sudut-bata', awal: 'Furniture seukuran', tebal: 'rumah Anda', posisi: '50% 45%' },
+  { slug: 'sofa-hijau-bludru', awal: 'Furniture seukuran', tebal: 'rumah Anda', posisi: '50% 30%' },
   {
     slug: 'bufet-retro-rotan',
     awal: 'Bufet kayu jati dengan',

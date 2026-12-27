@@ -52,7 +52,7 @@ def main():
     shutil.rmtree('public/og', ignore_errors=True)
     os.makedirs('public/og')
     tugas = [(f'public/produk/{s}.webp', n, f'{KATEGORI[c]}, Banyuwangi', f'public/og/{s}.jpg') for s, n, c in PRODUK]
-    tugas.append(('public/produk/sofa-l-zaitun-laci.webp', 'Furniture seukuran rumah Anda', 'Sofa, bufet & furniture custom, Banyuwangi', 'public/og.jpg'))
+    tugas.append(('public/produk/sofa-hijau-bludru.webp', 'Furniture seukuran rumah Anda', 'Sofa, bufet & furniture custom, Banyuwangi', 'public/og.jpg'))
     with ThreadPoolExecutor(6) as ex:
         list(ex.map(lambda t: kartu(*t, logo), tugas))
     # Ikon tab: logo di atas kotak krem, seperti latar aslinya

@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBars, faXmark } from '@fortawesome/free-solid-svg-icons';
@@ -36,15 +35,15 @@ export function MobileNav() {
       >
         <ul className="wrap py-3">
           {navLinks.map((l) => (
-            <li key={l.href} className="border-b border-line">
-              <Link
-                href={l.href}
+            <li key={l.id} className="border-b border-line">
+              <a
+                href={`/#${l.id}`}
                 onClick={() => setOpen(false)}
-                aria-current={l.href === active ? 'page' : undefined}
-                className="block py-4 font-serif text-[1.5rem] leading-tight font-semibold aria-[current=page]:text-accent-strong"
+                aria-current={l.id === active ? 'location' : undefined}
+                className="block py-4 font-serif text-[1.5rem] leading-tight font-semibold aria-[current=location]:text-accent-strong"
               >
                 {l.label}
-              </Link>
+              </a>
             </li>
           ))}
         </ul>

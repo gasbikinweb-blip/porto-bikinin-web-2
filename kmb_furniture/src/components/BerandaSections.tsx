@@ -1,69 +1,28 @@
-// Isi Beranda di bawah panggung 3D: produk pilihan, reparasi sofa, workshop, pengiriman, dan ajakan.
+// Bagian-bagian Beranda di bawah panggung 3D: katalog, servis sofa, video, cara pesan, dan pengiriman.
 import Image from 'next/image';
-import Link from 'next/link';
-import { LazyVideo } from './LazyVideo';
-import { ProductCard } from './ProductCard';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faPlus } from '@fortawesome/free-solid-svg-icons';
+import { ProductCatalog } from './ProductCatalog';
+import { ProjectStories } from './ProjectStories';
 import { SectionHeading } from './SectionHeading';
 import { WhatsAppButton } from './WhatsAppButton';
-import { categories, fotoProduk, getProduct, products } from '@/data/products';
 import { siteConfig } from '@/lib/config';
 
 const jarak = 'py-[clamp(3.5rem,8vw,7rem)]';
+const jangkar = 'scroll-mt-16 sm:scroll-mt-20';
 
-const unggulan = [
-  'sofa-l-zaitun-laci',
-  'kursi-teras-hitam',
-  'sofa-navy-kancing',
-  'meja-tamu-marmer',
-  'bufet-retro-bulat',
-  'set-sofa-krem-meja-bulat',
-  'cermin-lampu',
-  'dipan-jok-laci',
-];
-
-export function PilihanSection() {
+export function KatalogSection() {
   return (
-    <section aria-labelledby="judul-pilihan" className={jarak}>
+    <section id="katalog" aria-labelledby="judul-katalog" className={`${jangkar} ${jarak}`}>
       <div className="wrap">
         <SectionHeading
-          id="judul-pilihan"
+          id="judul-katalog"
           title="Bukan cuma sofa"
-          description={`${products.length} produk yang sudah kami kerjakan. Pilih yang mendekati, lalu ubah ukuran, kain, atau warnanya.`}
+          description="Foto asli dari toko dan rumah pembeli. Ukuran, kain, dan warnanya bisa disesuaikan."
         />
-        <ul className="mt-9 grid gap-x-4 gap-y-9 min-[360px]:grid-cols-2 sm:gap-x-6 lg:grid-cols-4">
-          {unggulan.map((s) => (
-            <li key={s} className="reveal min-w-0">
-              <ProductCard product={getProduct(s)!} />
-            </li>
-          ))}
-        </ul>
-        <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {categories.map((c) => (
-            <li key={c.slug} className="min-w-0">
-              <Link
-                href={`/katalog/?kategori=${c.slug}`}
-                className="group flex h-full min-h-20 items-center gap-4 rounded-3xl bg-surface p-3 pr-5 transition hover:bg-surface-2 max-[279px]:block"
-              >
-                <Image
-                  src={fotoProduk(products.find((p) => p.category === c.slug)!.slug, 0, true)}
-                  alt=""
-                  width={80}
-                  height={80}
-                  className="size-18 shrink-0 rounded-2xl object-cover"
-                />
-                <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
-                  <span className="block font-serif text-[1.15rem] leading-snug font-bold">
-                    {c.name}
-                  </span>
-                  <span className="block text-[0.95rem] leading-snug text-muted">{c.text}</span>
-                </span>
-                <span className="text-lg font-semibold text-accent-strong tabular-nums">
-                  {products.filter((p) => p.category === c.slug).length}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-8">
+          <ProductCatalog />
+        </div>
       </div>
     </section>
   );
@@ -71,9 +30,7 @@ export function PilihanSection() {
 
 const reparasi = [
   { id: 'a', isi: 'Kain garis cokelat jadi abu dua warna.' },
-  { id: 'b', isi: 'Motif bunga jadi cokelat tua polos.' },
   { id: 'd', isi: 'Set 3-2-1 dari hitam jadi krem.' },
-  { id: 'e', isi: 'Kursi ukir dapat jok dan kain baru.' },
 ];
 
 export function ReparasiSection() {
@@ -122,33 +79,91 @@ export function ReparasiSection() {
   );
 }
 
-const kerja = [
-  { video: 'proses-101', judul: 'Rangka dibenahi', isi: 'Dibuka sampai kayunya terlihat.' },
-  { video: 'proses-316', judul: 'Kayu dirapikan', isi: 'Permukaannya dihaluskan dan dilapisi.' },
-  { video: 'proses-321', judul: 'Disemprot', isi: 'Bufet mendapat warna akhirnya.' },
-  { video: 'kirim-227', judul: 'Diantar', isi: 'Dibungkus, lalu naik mobil bak.' },
-];
-
-export function BengkelSection() {
+export function VideoSection() {
   return (
-    <section aria-labelledby="judul-bengkel" className={jarak}>
+    <section id="video" aria-labelledby="judul-video" className={`${jangkar} ${jarak}`}>
       <div className="wrap">
         <SectionHeading
-          id="judul-bengkel"
+          id="judul-video"
           title="Dikerjakan di tempat kami"
-          description="Rekaman asli dari Banyuwangi. Tekan tombol suara untuk mendengarnya."
+          description="Rekaman asli dari toko dan workshop. Tekan video untuk layar penuh, atau tombol suara untuk mendengarnya."
         />
-        <ol className="mt-9 grid grid-cols-2 gap-x-3 gap-y-8 max-[259px]:grid-cols-1 sm:gap-x-6 lg:grid-cols-4">
-          {kerja.map((b) => (
-            <li key={b.video} className="reveal min-w-0">
-              <LazyVideo slug={b.video} judul={b.judul} />
-              <h3 className="mt-3 font-serif text-xl font-bold [overflow-wrap:anywhere]">
-                {b.judul}
+        <ProjectStories />
+      </div>
+    </section>
+  );
+}
+
+const langkah = [
+  {
+    judul: 'Ceritakan kebutuhannya',
+    isi: 'Kirim foto contoh, ukuran ruangan, atau hasil rancangan 3D lewat WhatsApp.',
+  },
+  {
+    judul: 'Sepakati detailnya',
+    isi: 'Ukuran, kain, harga, lama pengerjaan, dan ongkos kirim dibahas di chat sebelum mulai.',
+  },
+  {
+    judul: 'Dikerjakan lalu diantar',
+    isi: 'Barang yang ready di toko bisa langsung dibawa.',
+  },
+];
+
+const tanya = [
+  {
+    q: 'Bisa pesan dengan ukuran sendiri?',
+    a: 'Bisa. Kirim ukuran ruangan atau foto yang Anda mau, nanti kami sesuaikan.',
+  },
+  {
+    q: 'Ada barang yang siap beli?',
+    a: 'Ada beberapa yang ready di toko. Stoknya berubah-ubah, jadi tanyakan dulu lewat WhatsApp.',
+  },
+  {
+    q: 'Dipan tersedia ukuran berapa saja?',
+    a: 'Lebar 90, 120, 160, dan 180 cm. Kirim ukuran kasur Anda kalau berbeda.',
+  },
+  {
+    q: 'Bisa bayar pakai QRIS?',
+    a: 'Bisa. Kode QRIS diberikan oleh toko saat pembayaran.',
+  },
+];
+
+export function PesanSection() {
+  return (
+    <section id="pesan" aria-labelledby="judul-pesan" className={`bg-surface ${jangkar} ${jarak}`}>
+      <div className="wrap">
+        <SectionHeading
+          id="judul-pesan"
+          title="Mulai dari foto atau ukuran"
+          description="Pemesanan lewat WhatsApp, langsung dengan toko."
+        />
+        <ol className="mt-9 grid gap-8 border-t border-line pt-8 md:grid-cols-3 lg:gap-12">
+          {langkah.map((l, i) => (
+            <li key={l.judul} className="reveal min-w-0">
+              <span className="grid size-11 place-items-center rounded-full bg-emas font-serif text-xl font-bold text-[#14301f]">
+                {i + 1}
+              </span>
+              <h3 className="mt-4 font-serif text-[1.35rem] leading-snug font-semibold [overflow-wrap:anywhere]">
+                {l.judul}
               </h3>
-              <p className="mt-1 leading-relaxed text-muted">{b.isi}</p>
+              <p className="mt-2 max-w-[44ch] leading-relaxed text-muted">{l.isi}</p>
             </li>
           ))}
         </ol>
+        <div className="mt-10 grid gap-x-12 border-t border-line [overflow-wrap:anywhere] lg:grid-cols-2">
+          {tanya.map((t) => (
+            <details key={t.q} className="group border-b border-line">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-[1.1rem] leading-snug font-semibold [&::-webkit-details-marker]:hidden">
+                {t.q}
+                <FontAwesomeIcon
+                  icon={faPlus}
+                  className="size-4 shrink-0 text-accent transition-transform duration-300 group-open:rotate-45"
+                />
+              </summary>
+              <p className="max-w-[66ch] pb-5 leading-relaxed text-muted">{t.a}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -159,13 +174,9 @@ const tujuan = [
   'Rogojampi',
   'Genteng',
   'Muncar',
-  'Srono',
-  'Cluring',
   'Jajag',
   'Kalibaru',
-  'Licin',
   'Kalipuro',
-  'Wongsorejo',
   'Jembrana, Bali',
   'Pulau Sepeken',
 ];
@@ -199,42 +210,6 @@ export function KirimSection() {
               </li>
             ))}
           </ul>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function AjakanSection() {
-  return (
-    <section aria-labelledby="judul-ajakan" className="theme-dark relative isolate overflow-hidden">
-      <Image
-        src={fotoProduk('sofa-hana-selonjor')}
-        alt=""
-        fill
-        sizes="100vw"
-        className="-z-20 object-cover object-[50%_70%]"
-      />
-      <div className="absolute inset-0 -z-10 bg-linear-to-r from-[#0c271e] via-[#0c271e]/88 to-[#0c271e]/35 max-sm:bg-[#0c271e]/82" />
-      <div className="wrap py-[clamp(4rem,10vw,8rem)]">
-        <h2
-          id="judul-ajakan"
-          className="reveal max-w-[16ch] font-serif text-[clamp(1.7rem,1rem+4vw,4rem)] leading-[1.02] font-bold tracking-[-0.02em] text-balance [overflow-wrap:anywhere]"
-        >
-          Punya foto contoh? Kirim saja
-        </h2>
-        <p className="reveal mt-4 max-w-[48ch] text-[1.08rem] leading-relaxed">
-          Kami bantu cocokkan ukurannya dengan ruangan Anda, lalu sebutkan harga dan lama
-          pengerjaannya.
-        </p>
-        <div className="reveal mt-7 flex flex-wrap gap-3">
-          <WhatsAppButton>Chat KMB Furniture</WhatsAppButton>
-          <Link
-            href="/pesan/"
-            className="inline-flex min-h-12 items-center rounded-xl border border-foreground/50 px-6 font-semibold transition hover:border-foreground hover:bg-foreground hover:text-background"
-          >
-            Lihat cara pesan
-          </Link>
         </div>
       </div>
     </section>

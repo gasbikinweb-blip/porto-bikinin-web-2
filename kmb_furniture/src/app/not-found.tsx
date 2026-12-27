@@ -21,7 +21,7 @@ export default function NotFound() {
           Ke Beranda
         </Link>
         <Link
-          href="/katalog/"
+          href="/#katalog"
           className="inline-flex min-h-12 items-center rounded-xl border border-line px-6 font-semibold hover:border-foreground"
         >
           Lihat katalog

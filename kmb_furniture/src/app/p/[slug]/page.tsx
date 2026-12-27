@@ -1,5 +1,5 @@
 // Halaman share per produk: /p/<slug>/. Isinya meta Open Graph supaya link di WhatsApp tampil sebagai kartu bergambar,
-// lalu pengunjung langsung diarahkan ke pop-up produknya di Katalog.
+// lalu pengunjung langsung diarahkan ke pop-up produknya di Beranda.
 import type { Metadata } from 'next';
 import { getCategory, products } from '@/data/products';
 import { siteConfig } from '@/lib/config';
@@ -39,7 +39,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 export default async function ProdukShare(props: Props) {
   const p = await cari(props);
-  const tujuan = `/katalog/#produk-${p.slug}`;
+  const tujuan = `/#produk-${p.slug}`;
   return (
     <div className="wrap grid flex-1 place-content-center py-24 text-center">
       <meta httpEquiv="refresh" content={`0;url=${tujuan}`} />
