@@ -23,7 +23,7 @@ export const siteConfig = {
   description:
     'REF Furniture membuat kitchen set, lemari, kamar set, backdrop TV, dan interior tempat usaha sesuai ukuran ruang. Melayani Jogja, Purworejo, dan sekitarnya.',
   // TODO: ganti dengan domain asli
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://porto-ref-furniture.vercel.app',
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://refinterior.web.id',
   waNumber,
   cfAnalyticsToken,
   waDisplay: '0857-2881-6703',
