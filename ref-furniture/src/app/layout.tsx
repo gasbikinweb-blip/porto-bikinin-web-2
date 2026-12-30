@@ -11,7 +11,7 @@ import './globals.css';
 const judul = Marcellus({ subsets: ['latin'], weight: '400', variable: '--font-judul' });
 const teks = Albert_Sans({ subsets: ['latin'], variable: '--font-teks' });
 
-const title = 'REF Furniture | Kitchen Set & Interior Custom Jogja, Purworejo';
+const title = 'Kitchen Set & Interior Custom Purworejo, Jogja | REF Furniture';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),

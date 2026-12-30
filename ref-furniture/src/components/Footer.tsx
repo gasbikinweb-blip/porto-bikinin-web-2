@@ -6,7 +6,9 @@ import Link from 'next/link';
 import { ArrowIcon, InstagramIcon, ThreadsIcon, WhatsAppIcon } from './icons';
 import { Logo } from './Logo';
 import { TepiUkir } from './TepiUkir';
-import { categories, site, type Category } from '@/data/ref';
+import { areas, hrefArea } from '@/data/area';
+import { hrefLayanan, layanan } from '@/data/layanan';
+import { site, type Category } from '@/data/ref';
 import { siteConfig } from '@/lib/config';
 import { buildWhatsAppLink, generalMessage } from '@/lib/whatsapp';
 
@@ -73,17 +75,21 @@ export function Footer() {
         <nav aria-label="Yang kami buat">
           <p className={head}>Yang kami buat</p>
           <ul className="mt-4">
-            {categories.map((c) =>
-              c.id === 'semua' ? null : (
-                // <a> biasa: Link tidak memicu hashchange saat sudah di halaman Proyek
-                <li key={c.id}>
-                  <a href={`/proyek#kategori-${c.id}`} className={link}>
-                    <FontAwesomeIcon icon={ikonLayanan[c.id]} className={ikon} />
-                    <span className="min-w-0">{c.label}</span>
-                  </a>
-                </li>
-              ),
-            )}
+            {layanan.map((l) => (
+              <li key={l.slug}>
+                <Link href={hrefLayanan(l.slug)} className={link}>
+                  <FontAwesomeIcon icon={ikonLayanan[l.kat]} className={ikon} />
+                  <span className="min-w-0">{l.nama}</span>
+                </Link>
+              </li>
+            ))}
+            <li>
+              {/* <a> biasa: Link tidak memicu hashchange saat sudah di halaman Proyek */}
+              <a href="/proyek#kategori-lainnya" className={link}>
+                <FontAwesomeIcon icon={ikonLayanan.lainnya} className={ikon} />
+                <span className="min-w-0">Mihrab, panel & lainnya</span>
+              </a>
+            </li>
           </ul>
         </nav>
 
@@ -115,6 +121,19 @@ export function Footer() {
           </ul>
         </div>
       </div>
+
+      <nav aria-label="Area layanan" className="border-t border-[#f3ebe0]/15">
+        <div className="wrap flex flex-wrap items-center gap-x-6 py-3">
+          <p className="font-display text-[1.15rem]">Proyek per daerah</p>
+          <ul className="flex flex-wrap gap-x-6">
+            {areas.map((a) => (
+              <li key={a.slug}>
+                <Link href={hrefArea(a.slug)} className="inline-flex min-h-11 items-center text-[#f3ebe0]/80 transition-colors hover:text-white">{a.nama}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
 
       <div className="border-t border-[#f3ebe0]/15">
         <div className="wrap flex flex-col gap-2 py-5 text-[#f3ebe0]/70 sm:flex-row sm:items-center sm:justify-between">

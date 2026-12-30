@@ -5,6 +5,7 @@ import { ProsesSection } from '@/components/ProsesSection';
 import { Remah } from '@/components/Remah';
 import { faqs } from '@/data/ref';
 import { metaHalaman } from '@/lib/meta';
+import { faqLd } from '@/lib/skema';
 
 export const metadata = metaHalaman({
   title: 'Cara Pesan, Kontak & Lokasi Workshop | REF Furniture',
@@ -16,13 +17,7 @@ export default function Kontak() {
   return (
     <>
       <Remah jejak={[{ nama: 'Cara pesan & kontak', href: '/kontak' }]} />
-      <JsonLd
-        data={{
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-        }}
-      />
+      <JsonLd data={faqLd(faqs)} />
       <KontakSection />
       <ProsesSection />
       <FaqSection />

@@ -11,7 +11,7 @@ const pilihan = [...perKategori, ...products.filter((p) => !perKategori.includes
 
 export function ProyekPilihan() {
   return (
-    <section aria-labelledby="proyek-judul" className="wrap pb-20 sm:pb-28">
+    <section aria-labelledby="proyek-judul" className="wrap py-20 sm:py-28">
       <div className="reveal">
         <p className="eyebrow">Proyek</p>
         <h2 id="proyek-judul" className="h-section mt-4 max-w-3xl">
