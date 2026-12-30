@@ -307,3 +307,13 @@ details summary::-webkit-details-marker {
   --accent: #d8b07a;
   --accent-ink: #17201b;
 }
+
+/* Watermark contoh (components/Watermark.tsx) */
+.watermark {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background: url('/watermark.webp') center / max(20rem, 26vw) auto;
+  opacity: 0.3;
+}

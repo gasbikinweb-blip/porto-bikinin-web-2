@@ -6,6 +6,7 @@ import { faPlay } from '@fortawesome/free-solid-svg-icons';
 // Satu area scroll saja, tombol tutup selalu terlihat, Esc / klik latar menutup, panah kiri-kanan ganti foto.
 import Image from 'next/image';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Watermark } from './Watermark';
 
 export type ModalImage = {
   src: string;
@@ -68,6 +69,8 @@ export function DetailModal({
     >
       {open && img && (
         <>
+          {/* Pop-up berada di atas seluruh halaman, jadi perlu watermark sendiri */}
+          <Watermark />
           {/* Tombol tutup menempel di pojok kanan atas selama di-scroll */}
           <div className="pointer-events-none sticky top-0 z-20 flex h-0 justify-end">
             <button

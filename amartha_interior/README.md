@@ -26,6 +26,11 @@ npm run og         # gambar share WhatsApp (jalankan ulang bila daftar proyek be
 - `/p/<slug>/` halaman share tiap pekerjaan, langsung membuka pop-up di `/proyek/`.
 - Link pilihan 3D: `/#ruang=dapur.putih.oak` (ruang, warna 1, warna 2).
 
+## Watermark Kenalin Web
+
+Tampil di seluruh layar selama situs masih contoh. Matikan: ubah `WATERMARK` di `src/lib/config.ts` menjadi `false`, lalu push.
+Gambarnya dibuat oleh `scripts/watermark/build.py`.
+
 ## Catatan konten
 
 - Pekerjaan bagian adalah detail dari proyek asli dengan fotonya sendiri, bukan proyek terpisah; pop-up-nya menunjuk proyek induk.

@@ -21,7 +21,12 @@ if (rawWa && !waNumber) {
 /** 6281234567890 -> 0812 3456 7890 */
 const display = (n: string) => `0${n.slice(2)}`.replace(/^(\d{4})(\d{4})(\d+)$/, '$1 $2 $3');
 
+// ===== WATERMARK KENALIN WEB =====
+// true = tampil di seluruh layar, false = hilang. Setelah diubah: commit lalu push.
+const WATERMARK: boolean = true;
+
 export const siteConfig = {
+  watermark: WATERMARK,
   name: process.env.NEXT_PUBLIC_SITE_NAME ?? 'Amartha Interior',
   description:
     'Amartha Interior membuat kitchen set, wardrobe, backdrop TV, dan interior cafe custom di workshop sendiri di Jombang. Melayani Surabaya, Malang, Kediri, dan Jawa Timur.',
