@@ -23,7 +23,7 @@ const display = (n: string) => `0${n.slice(2)}`.replace(/^(\d{4})(\d{4})(\d+)$/,
 
 // ===== WATERMARK KENALIN WEB =====
 // true = tampil di seluruh layar, false = hilang. Setelah diubah: commit lalu push.
-const WATERMARK: boolean = true;
+const WATERMARK: boolean = false;
 
 export const siteConfig = {
   watermark: WATERMARK,
