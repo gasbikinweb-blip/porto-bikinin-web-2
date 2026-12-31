@@ -324,7 +324,7 @@ export const usaha = [
 export const steps = [
   {
     title: 'Pilih atau susun',
-    text: 'Ambil model dari koleksi, atau susun kabinet sendiri di Beranda.',
+    text: 'Ambil model dari koleksi, atau coba dulu ukurannya di ruangan 3D.',
   },
   { title: 'Konsultasi', text: 'Bahas ukuran, warna finishing, dan jok lewat WhatsApp.' },
   { title: 'Digambar', text: 'Untuk pesanan custom, bentuk dan ukurannya digambar dulu.' },
@@ -346,8 +346,8 @@ export const faqs = [
     a: 'Kebanyakan kayu jati solid. Sesuai modelnya, dipadukan dengan marmer, sintered stone, rotan, besi, atau jok kain dan kulit.',
   },
   {
-    q: 'Apakah hasilnya sama persis dengan studio 3D?',
-    a: 'Studio 3D membantu menentukan ukuran, susunan kolom, dan warnanya. Detail akhirnya dibahas lagi lewat WhatsApp dan bisa dibuatkan gambar kerja.',
+    q: 'Apakah hasilnya sama persis dengan ruangan 3D?',
+    a: 'Tidak. Ruangan 3D hanya gambaran ukuran, tata letak, dan warna kayunya. Bentuk akhirnya mengikuti model yang Anda pilih, dan pesanan custom bisa dibuatkan gambar kerja.',
   },
   {
     q: 'Bisa pesan untuk kafe, vila, atau kost?',

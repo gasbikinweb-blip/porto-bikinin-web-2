@@ -19,7 +19,7 @@ if (!waNumber) {
 export const siteConfig = {
   name: process.env.NEXT_PUBLIC_SITE_NAME ?? 'Wooden Furniture',
   description:
-    'Furniture jati custom buatan perajin Jepara. Susun sendiri meja TV, bufet, nakas, atau lemari dalam 3D, lihat 100 model lain, lalu konsultasi lewat WhatsApp.',
+    'Furniture jati custom buatan perajin Jepara. Coba ukurannya di ruangan 3D, lihat 100 model set makan, dipan, sofa, dan kabinet, lalu konsultasi lewat WhatsApp.',
   // TODO: ganti dengan domain asli
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://porto-wooden-furni.vercel.app',
   waNumber,

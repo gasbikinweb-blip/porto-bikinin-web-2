@@ -4,7 +4,6 @@ import {
   faArrowUp,
   faBed,
   faBorderAll,
-  faRulerCombined,
   faCircleQuestion,
   faHouse,
   faCube,
@@ -27,8 +26,7 @@ import { buildWhatsAppLink, generalMessage } from '@/lib/whatsapp';
 
 // Ikon di kiri setiap tautan footer
 const menu: { href: string; label: string; icon: IconDefinition }[] = [
-  { href: '/', label: 'Studio kabinet 3D', icon: faCube },
-  { href: '/#dinding', label: 'Cek muat dinding', icon: faRulerCombined },
+  { href: '/', label: 'Coba di ruangan 3D', icon: faCube },
   { href: '/koleksi/', label: 'Koleksi', icon: faBorderAll },
   { href: '/pesan/', label: 'Cara pesan', icon: faListOl },
   { href: '/pesan/#proses', label: 'Workshop', icon: faIndustry },

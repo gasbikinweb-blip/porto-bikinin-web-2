@@ -1,10 +1,8 @@
 import { ContohSection } from '@/components/ContohSection';
-import { DindingSection } from '@/components/DindingSection';
 import { JsonLd } from '@/components/JsonLd';
 import { KontakSection } from '@/components/PesanSections';
 import { KoleksiModal } from '@/components/ProdukSection';
-import { Rancang } from '@/components/Rancang';
-import { StudioKabinet } from '@/components/StudioKabinet';
+import { RancangRuang } from '@/components/RancangRuang';
 import { TentangSection } from '@/components/TentangSection';
 import { WorkshopSection } from '@/components/WorkshopSection';
 import { foto, site } from '@/data/katalog';
@@ -32,10 +30,7 @@ export default function Home() {
           sameAs: [site.instagram, site.threads],
         }}
       />
-      <Rancang>
-        <StudioKabinet cadangan={foto('laci-rotan-marmer').src} />
-        <DindingSection />
-      </Rancang>
+      <RancangRuang cadangan={foto('set-radja').src} />
       <ContohSection />
       <TentangSection />
       <WorkshopSection />

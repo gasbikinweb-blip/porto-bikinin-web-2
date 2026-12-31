@@ -6,9 +6,9 @@ import Image from 'next/image';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { DetailModal } from './DetailModal';
 import { WaComposer } from './WaComposer';
-import { contohStudio } from '@/data/contoh';
 import { categories, products, type Category, type ProductFull } from '@/data/katalog';
 import { siteConfig } from '@/lib/config';
+import { dariProduk } from '@/lib/ruang';
 import { ubahSimpanan, useSimpanan } from '@/lib/simpan';
 import { buildWhatsAppLink, kontak, produkUrl } from '@/lib/whatsapp';
 import { ContactIcon } from './icons';
@@ -119,13 +119,13 @@ function ProdukModal({ p, onClose }: { p: ProductFull | null; onClose: () => voi
               </div>
             ))}
           </dl>
-          {contohStudio[p.slug] && (
+          {dariProduk(p) && (
             <a
-              href={`/#kabinet=${contohStudio[p.slug]}`}
+              href={`/#coba=${p.slug}`}
               className="mt-5 flex min-h-12 items-center justify-center gap-2.5 rounded-lg border border-foreground px-4 text-center font-semibold transition hover:bg-foreground hover:text-background"
             >
               <FontAwesomeIcon icon={faCube} className="size-4 shrink-0" />
-              Ubah model ini dalam 3D
+              Coba di ruangan 3D
             </a>
           )}
           <div className="mt-3 flex flex-wrap gap-x-6">
@@ -243,8 +243,8 @@ export function ProdukSection() {
           </h1>
         </div>
         <p className="leading-relaxed text-muted">
-          Tekan model untuk melihat semua foto dan detailnya. Kabinet, meja TV, dan nakas juga bisa
-          Anda ubah sendiri dalam 3D.
+          Tekan model untuk melihat semua foto dan detailnya. Yang bertanda 3D bisa dicoba dulu di
+          ukuran ruangan Anda.
         </p>
       </div>
 
@@ -389,7 +389,7 @@ export function ProdukSection() {
                   />
                 )}
                 <span className="absolute top-3 right-14 left-3 flex flex-wrap gap-1.5 text-[0.8rem] font-medium text-white">
-                  {contohStudio[p.slug] && (
+                  {dariProduk(p) && (
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-black/65 px-2.5 py-1">
                       <FontAwesomeIcon icon={faCube} className="size-3" />
                       3D

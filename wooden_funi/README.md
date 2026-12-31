@@ -5,14 +5,15 @@ Website statis untuk **Wooden Furniture**, furniture jati custom dari Jepara, Ja
 
 Paket Bulan: 3 halaman utama (Beranda, Koleksi, Cara pesan & kontak), 100 produk, dan 100 halaman share `/p/<slug>/`.
 
-## Studio kabinet 3D
+## Ruangan 3D
 
-Pengunjung menyusun meja TV, bufet, nakas, atau lemari: ukuran, jumlah dan isi kolom, warna, kaki, dan ukuran TV. Pintu dan laci
-bisa ditekan untuk dibuka. Hasilnya jadi pesan WhatsApp dan link `/#kabinet=...`.
+Pengunjung memilih jenis ruang, mengisi ukurannya, lalu menaruh barang bentuk maket (10 jenis) dan menggesernya. Website memberi tahu
+kalau ada yang bertumpuk atau ruang geraknya kurang. Ini gambaran ukuran, bukan tiruan tiap produk.
 
-- `src/lib/kabinet.ts`: pilihan, batas ukuran, dan kode link. `src/lib/studio.ts`: gambar 3D (three.js).
-- `src/data/contoh.ts`: produk asli yang bisa dibuka di studio.
-- Tanpa WebGL, studio diganti foto dan pengaturannya tetap bisa dipakai.
+- `src/lib/ruang.ts`: ukuran, cek muat, dan kode link `/#ruang=...` (tanpa 3D; diuji dengan `npm run uji`).
+- `src/lib/maket.ts`: bentuk tiap jenis barang. `src/lib/denah.ts`: gambar dan kamera (three.js).
+- `/#coba=<slug>` menaruh satu model dari Koleksi. Hanya model yang ukurannya tertulis dan jenisnya cocok (84 dari 100).
+- Tanpa WebGL, gambarnya diganti foto dan pengaturannya tetap bisa dipakai.
 
 ## Stack
 

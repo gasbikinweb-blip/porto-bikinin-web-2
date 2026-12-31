@@ -14,6 +14,7 @@
     "format": "prettier --write .",
     "audit": "npm audit",
     "assets": "python scripts/aset/build.py",
+    "uji": "npx --yes tsx@4 scripts/uji/ruang.ts",
     "og": "python scripts/aset/og.py"
   },
   "dependencies": {
