@@ -91,40 +91,68 @@ function hitungGaris(d: Denah, r: Ruang, pilih: number): Garis[] {
   return hasil;
 }
 
+/** Semua barang boleh di ruang mana pun; yang lazim di ruang itu ditaruh di depan */
+const urutBarang = (j: JenisRuang) => [
+  ...new Set([...infoRuang[j].pilihan, ...(Object.keys(infoBarang) as Jenis[])]),
+];
+
 const pil =
   'inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-lg border border-line bg-surface px-3 text-[0.92rem] leading-tight font-medium transition hover:border-foreground disabled:opacity-40 aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background max-[279px]:px-2 max-[279px]:text-[0.8rem]';
 const kecil = 'inline-flex min-h-11 items-center gap-2 hover:underline';
 
+/** Penggeser dengan angka yang juga bisa diketik. Nilai selalu dalam cm; ruang ditampilkan dalam meter */
 function Geser({
   label,
   nilai,
   batas,
-  langkah = 5,
-  teks,
+  satuan = 'cm',
   ubah,
 }: {
   label: string;
   nilai: number;
   batas: readonly [number, number];
-  langkah?: number;
-  teks: string;
+  satuan?: 'cm' | 'm';
   ubah: (v: number) => void;
 }) {
+  const [ketik, setKetik] = useState<string | null>(null);
+  const tampil = satuan === 'm' ? meter(nilai) : String(nilai);
+  const pakai = () => {
+    const v = parseFloat((ketik ?? '').replace(',', '.'));
+    setKetik(null);
+    if (!Number.isFinite(v)) return;
+    // "325" di kolom meter jelas maksudnya sentimeter
+    const cm = Math.round(satuan === 'm' && v < 20 ? v * 100 : v);
+    ubah(Math.min(batas[1], Math.max(batas[0], cm)));
+  };
   return (
-    <label className="grid grid-cols-[4.6rem_minmax(0,1fr)_4.3rem] items-center gap-2 text-[0.95rem] max-[279px]:grid-cols-[minmax(0,1fr)_auto]">
+    <div className="grid grid-cols-[4.6rem_minmax(0,1fr)_5rem] items-center gap-2 text-[0.95rem] max-[279px]:grid-cols-[minmax(0,1fr)_auto]">
       <span className="text-muted">{label}</span>
       <input
         type="range"
+        aria-label={label}
         min={batas[0]}
         max={batas[1]}
-        step={langkah}
+        step={5}
         value={nilai}
-        aria-valuetext={teks}
+        aria-valuetext={`${tampil} ${satuan}`}
         onChange={(e) => ubah(Number(e.target.value))}
         className="h-10 w-full min-w-0 accent-[var(--accent-text)] max-[279px]:order-3 max-[279px]:col-span-2"
       />
-      <span className="text-right font-semibold tabular-nums">{teks}</span>
-    </label>
+      <span className="flex items-center gap-1 font-semibold">
+        <input
+          type="text"
+          inputMode="decimal"
+          aria-label={`${label}, ketik angka dalam ${satuan === 'm' ? 'meter' : 'sentimeter'}`}
+          value={ketik ?? tampil}
+          onFocus={(e) => e.target.select()}
+          onChange={(e) => setKetik(e.target.value)}
+          onBlur={pakai}
+          onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
+          className="h-9 w-[3.3rem] min-w-0 rounded-md border border-line bg-surface px-1.5 text-right text-[1rem] tabular-nums transition hover:border-foreground"
+        />
+        {satuan}
+      </span>
+    </div>
   );
 }
 
@@ -261,7 +289,10 @@ export function RancangRuang({ cadangan }: { cadangan: string }) {
     : (m ??
       (r.barang.length
         ? { judul: 'Muat', teks: 'Tidak ada yang bertumpuk, dan ruang geraknya cukup.' }
-        : { judul: 'Ruangnya masih kosong', teks: 'Tambahkan barang dari tab Barang.' }));
+        : {
+            judul: 'Ruangnya masih kosong',
+            teks: 'Tambahkan barang yang Anda mau dari tab Barang.',
+          }));
   const aman = !penuh && !m && r.barang.length > 0;
 
   return (
@@ -279,7 +310,8 @@ export function RancangRuang({ cadangan }: { cadangan: string }) {
             Coba dulu di ruangan Anda
           </h1>
           <p className="mt-3 max-w-[36rem] text-[1rem] leading-relaxed text-muted sm:text-[1.08rem] rebah:hidden">
-            Isi ukuran ruangnya, taruh barangnya, lalu geser. Langsung kelihatan muat atau tidak.
+            Isi ukuran ruangnya, pilih sendiri barangnya, lalu geser. Langsung kelihatan muat atau
+            tidak.
           </p>
         </div>
 
@@ -481,8 +513,7 @@ export function RancangRuang({ cadangan }: { cadangan: string }) {
                       label={s === 'p' ? 'Lebar' : 'Panjang'}
                       nilai={r[s]}
                       batas={batasRuang}
-                      langkah={10}
-                      teks={`${meter(r[s])} m`}
+                      satuan="m"
                       ubah={(v) => ubah((q) => ubahUkuran(q, { [s]: v }))}
                     />
                   ))}
@@ -547,7 +578,6 @@ export function RancangRuang({ cadangan }: { cadangan: string }) {
                           label={dipilih.bulat && s === 'p' ? 'Diameter' : info.sisi[i]!}
                           nilai={dipilih[s]}
                           batas={batasSisi(dipilih, s)}
-                          teks={`${dipilih[s]} cm`}
                           ubah={(v) => ubahDipilih({ [s]: v })}
                         />
                       ),
@@ -655,7 +685,7 @@ export function RancangRuang({ cadangan }: { cadangan: string }) {
                   </button>
                 ) : (
                   <div role="group" aria-label="Tambah barang" className="flex flex-wrap gap-1.5">
-                    {infoRuang[jenis].pilihan.map((j: Jenis) => (
+                    {urutBarang(jenis).map((j) => (
                       <button
                         key={j}
                         type="button"
@@ -704,6 +734,20 @@ export function RancangRuang({ cadangan }: { cadangan: string }) {
                 className="size-3.5 text-accent-text"
               />
               <span aria-live="polite">{disalin ? 'Tersalin' : 'Salin link'}</span>
+            </button>
+            <button
+              type="button"
+              disabled={!r.barang.length}
+              onClick={() => {
+                ubah((q) => ({ ...q, barang: [] }));
+                setAsal(null);
+                setPilih(0);
+                setTab('barang');
+              }}
+              className={`${kecil} disabled:opacity-40`}
+            >
+              <FontAwesomeIcon icon={faTrashCan} className="size-3.5 text-accent-text" />
+              Kosongkan
             </button>
             <button
               type="button"

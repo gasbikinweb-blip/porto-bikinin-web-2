@@ -7,6 +7,7 @@ import {
   celah,
   dariKode,
   dariProduk,
+  infoBarang,
   keKode,
   periksa,
   ruangAwal,
@@ -42,6 +43,12 @@ const sempit = ubahUkuran({ ...ruangAwal.kamar }, { p: 200, l: 200 });
 assert.ok(periksa(sempit).some((m) => m.berat));
 // Ruang penuh: tidak dipaksakan
 assert.equal(tambah({ ...r, p: 200, l: 200, barang: [] }, barangBaru('sofa', { p: 300 })), null);
+// Tiap jenis barang bisa ditaruh di ruang kosong mana pun
+for (const q of Object.values(ruangAwal))
+  for (const j of Object.keys(infoBarang) as (keyof typeof infoBarang)[]) {
+    const h = tambah({ ...q, barang: [] }, barangBaru(j));
+    assert.ok(h && !periksa(h.ruang).length, `${q.jenis} ${j}`);
+  }
 // Kode rusak ditolak
 for (const k of ['', 'x,1.2.3', 'makan,400.350.9', 'makan,400.350.2,sofa.1.2', 'toString,1.1.1'])
   assert.equal(dariKode(k), null, k);
