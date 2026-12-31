@@ -164,6 +164,7 @@ export function RancangRuang({ cadangan }: { cadangan: string }) {
   const [keadaan, setKeadaan] = useState<'muat' | 'siap' | 'gagal'>('muat');
   const [garis, setGaris] = useState<Garis[]>([]);
   const [skala, setSkala] = useState(1); // tulisan ukuran ikut membesar di layar besar
+  const [zoom, setZoom] = useState(1);
   const [atas, setAtas] = useState(false);
   const [asal, setAsal] = useState<Asal | null>(null);
   const [penuh, setPenuh] = useState(false);
@@ -174,6 +175,17 @@ export function RancangRuang({ cadangan }: { cadangan: string }) {
   const tarik = useRef<{ id: number; dx: number; dz: number; x: number; y: number; jauh: number }>(
     null,
   );
+
+  const jari = useRef(new Map<number, { x: number; y: number }>());
+  const ubahZoom = (kali: number) => setZoom(denah.current?.zoom(kali) ?? 1);
+  const jarakJari = () => {
+    const [a, b] = [...jari.current.values()];
+    return a && b ? Math.hypot(a.x - b.x, a.y - b.y) : 0;
+  };
+  const angkatJari = (id: number) => {
+    jari.current.delete(id);
+    if (!jari.current.size) denah.current?.tahanFokus(false);
+  };
 
   const r = semua[jenis];
   const masalah = useMemo(() => periksa(r), [r]);
@@ -226,13 +238,22 @@ export function RancangRuang({ cadangan }: { cadangan: string }) {
     let batal = false;
     let ro: ResizeObserver | undefined;
     const c = kanvas.current!;
-    // Jari di atas barang = menggeser barang; di luar barang halaman tetap bisa digulir
+    // Satu jari di atas barang = menggeser barang, dua jari = zoom; selain itu halaman tetap bisa digulir
     const tahan = (e: TouchEvent) => {
       const b = c.getBoundingClientRect();
       const t = e.touches[0]!;
-      if (denah.current?.kena(t.clientX - b.left, t.clientY - b.top)) e.preventDefault();
+      if (e.touches.length > 1 || denah.current?.kena(t.clientX - b.left, t.clientY - b.top))
+        e.preventDefault();
     };
     c.addEventListener('touchstart', tahan, { passive: false });
+    // Ctrl + scroll, atau cubit di touchpad. Scroll biasa tetap menggulir halaman
+    const roda = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      const d = Math.min(60, Math.max(-60, e.deltaY));
+      setZoom(denah.current?.zoom(Math.exp(-d * 0.006)) ?? 1);
+    };
+    c.addEventListener('wheel', roda, { passive: false });
     import('@/lib/denah')
       .then(({ Denah }) => {
         const el = kotak.current;
@@ -260,6 +281,7 @@ export function RancangRuang({ cadangan }: { cadangan: string }) {
       batal = true;
       ro?.disconnect();
       c.removeEventListener('touchstart', tahan);
+      c.removeEventListener('wheel', roda);
       denah.current?.buang();
       denah.current = null;
     };
@@ -326,6 +348,12 @@ export function RancangRuang({ cadangan }: { cadangan: string }) {
             aria-label={`Gambar 3D ${infoRuang[jenis].label.toLowerCase()} ${meter(r.p)} x ${meter(r.l)} meter berisi ${r.barang.map(barangTeks).join('; ') || 'ruang kosong'}. ${dipilih ? 'Geser barang yang dipilih dengan tombol panah.' : 'Putar dengan panah kiri dan kanan.'}`}
             onPointerDown={(e) => {
               e.currentTarget.setPointerCapture(e.pointerId);
+              jari.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+              denah.current?.tahanFokus(jari.current.size === 1);
+              if (jari.current.size > 1) {
+                tarik.current = null;
+                return;
+              }
               const [x, y] = diKanvas(e);
               const id = denah.current?.kena(x, y) ?? 0;
               const b = r.barang.find((q) => q.id === id);
@@ -341,6 +369,12 @@ export function RancangRuang({ cadangan }: { cadangan: string }) {
               };
             }}
             onPointerMove={(e) => {
+              if (jari.current.size > 1 && jari.current.has(e.pointerId)) {
+                const lama = jarakJari();
+                jari.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+                if (lama > 10) ubahZoom(jarakJari() / lama);
+                return;
+              }
               const d = tarik.current;
               if (!d) return;
               const [gx, gy] = [e.clientX - d.x, e.clientY - d.y];
@@ -357,14 +391,18 @@ export function RancangRuang({ cadangan }: { cadangan: string }) {
               const [x, z] = [t[0] + d.dx, t[1] + d.dz].map((v) => Math.round(v / 5) * 5);
               ubah((q) => ubahBarang(q, d.id, { x, z }, 12));
             }}
-            onPointerUp={() => {
+            onPointerUp={(e) => {
+              angkatJari(e.pointerId);
               const d = tarik.current;
               tarik.current = null;
               if (!d || d.jauh >= 6) return;
               if (d.id) denah.current?.buka(d.id);
               else setPilih(0);
             }}
-            onPointerCancel={() => (tarik.current = null)}
+            onPointerCancel={(e) => {
+              angkatJari(e.pointerId);
+              tarik.current = null;
+            }}
             onKeyDown={(e) => {
               const a = {
                 ArrowLeft: [-5, 0],
@@ -375,6 +413,8 @@ export function RancangRuang({ cadangan }: { cadangan: string }) {
               if (a && dipilih) ubahDipilih({ x: dipilih.x + a[0]!, z: dipilih.z + a[1]! });
               else if (a?.[0]) denah.current?.putar(-a[0] * 0.05);
               else if (e.key === 'Enter' && dipilih) denah.current?.buka(pilih);
+              else if (e.key === '+' || e.key === '=') ubahZoom(1.35);
+              else if (e.key === '-') ubahZoom(1 / 1.35);
               else if (e.key === 'Escape') setPilih(0);
               else return;
               e.preventDefault();
@@ -422,6 +462,32 @@ export function RancangRuang({ cadangan }: { cadangan: string }) {
                 );
               })}
             </svg>
+          )}
+          {keadaan === 'siap' && (
+            <div
+              role="group"
+              aria-label="Zoom"
+              className="absolute top-2 right-[clamp(1rem,4vw,3rem)] grid overflow-hidden rounded-lg border border-line bg-surface lg:right-0"
+            >
+              {(
+                [
+                  [1.35, 'Perbesar', faPlus, zoom >= 3],
+                  [1 / 1.35, 'Perkecil', faMinus, zoom <= 1],
+                ] as const
+              ).map(([kali, nama, ikon, mentok]) => (
+                <button
+                  key={nama}
+                  type="button"
+                  title={nama}
+                  disabled={mentok}
+                  onClick={() => ubahZoom(kali)}
+                  className="grid size-11 place-items-center transition first:border-b first:border-line hover:bg-foreground hover:text-background disabled:pointer-events-none disabled:opacity-35"
+                >
+                  <FontAwesomeIcon icon={ikon} className="size-4" />
+                  <span className="sr-only">{nama}</span>
+                </button>
+              ))}
+            </div>
           )}
           {keadaan === 'gagal' && (
             <Image

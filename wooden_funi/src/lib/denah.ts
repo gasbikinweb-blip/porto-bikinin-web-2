@@ -25,6 +25,7 @@ import { bingkai, warnaKayu, type Barang, type Ruang } from './ruang';
 
 export type Titik = { x: number; y: number };
 const TINGGI = 235;
+const ZOOM_MAKS = 3;
 const punyaPintu = (b: Barang) => ['lemari', 'bufet', 'tv', 'nakas'].includes(b.jenis);
 
 type Isi = Maket & { tanda: string; buka: number; nilai: number };
@@ -49,8 +50,9 @@ export class Denah {
   private lalu = 0;
   private lambat = 0;
   private diam: boolean;
-  private kini = { az: 1.15, el: 0.95, jauh: 0, y: 0 };
-  private tuju = { az: 0.62, el: 0.62 };
+  private kini = { az: 1.15, el: 0.95, jauh: 0, y: 0, zoom: 1, fx: 0, fy: 0, fz: 0 };
+  private tuju = { az: 0.62, el: 0.62, zoom: 1, fx: 0, fy: 0, fz: 0 };
+  private tahan = false;
 
   constructor(
     canvas: HTMLCanvasElement,
@@ -203,6 +205,28 @@ export class Denah {
     this.tuju.el = Math.min(1.5, Math.max(0.28, this.tuju.el + el));
     this.jalan();
   }
+  /** Perbesar atau perkecil; mengembalikan perbesaran yang dipakai */
+  zoom(kali: number) {
+    this.tuju.zoom = Math.min(ZOOM_MAKS, Math.max(1, this.tuju.zoom * kali));
+    if (this.tuju.zoom < 1.02) this.tuju.zoom = 1;
+    this.jalan();
+    return this.tuju.zoom;
+  }
+  /** Selama barang digeser, kamera diam supaya barangnya tidak lari dari jari */
+  tahanFokus(ya: boolean) {
+    this.tahan = ya;
+    if (!ya) this.jalan();
+  }
+  /** Saat diperbesar, kamera mengarah ke barang yang dipilih, atau ke tengah ruang */
+  private aturFokus(y: number) {
+    if (this.tahan) return;
+    const { p, l, barang } = this.ruang!;
+    const b = barang.find((q) => q.id === this.terpilih);
+    const k = Math.min(1, (this.tuju.zoom - 1) / 0.6);
+    this.tuju.fx = b ? (b.x - p / 2) * k : 0;
+    this.tuju.fz = b ? (b.z - l / 2) * k : 0;
+    this.tuju.fy = ((b ? b.t / 2 : 45) - y) * k;
+  }
   dariAtas(ya: boolean) {
     if (ya) {
       // Lurus dengan dinding, supaya terbaca seperti denah
@@ -306,12 +330,16 @@ export class Denah {
       this.lalu = now;
       const k = this.kini;
       const u = this.pandang();
+      this.aturFokus(u.y);
       if (!k.jauh || this.diam) [k.jauh, k.y] = [u.jauh, u.y];
       k.az += (this.tuju.az - k.az) * d;
       k.el += (this.tuju.el - k.el) * d;
       k.jauh += (u.jauh - k.jauh) * d;
       k.y += (u.y - k.y) * d;
+      for (const s of ['zoom', 'fx', 'fy', 'fz'] as const) k[s] += (this.tuju[s] - k[s]) * d;
       let sibuk =
+        Math.abs(this.tuju.zoom - k.zoom) > 0.002 ||
+        Math.hypot(this.tuju.fx - k.fx, this.tuju.fy - k.fy, this.tuju.fz - k.fz) > 0.4 ||
         Math.abs(this.tuju.az - k.az) > 0.001 ||
         Math.abs(this.tuju.el - k.el) > 0.001 ||
         Math.abs(u.jauh - k.jauh) > 0.4;
@@ -335,15 +363,18 @@ export class Denah {
         else g.g.position.z = g.z + g.maju * m.nilai;
       }
     const { p, l } = this.ruang;
-    const { az, el, jauh, y } = this.kini;
+    const { az, el, fx, fz } = this.kini;
+    const jauh = this.kini.jauh / this.kini.zoom;
+    const y = this.kini.y + this.kini.fy;
+    const [tx, tz] = [p / 2 + fx, l / 2 + fz];
     const c = this.cam;
     c.aspect = this.w / this.h;
     c.position.set(
-      p / 2 + Math.sin(az) * Math.cos(el) * jauh,
+      tx + Math.sin(az) * Math.cos(el) * jauh,
       y + Math.sin(el) * jauh,
-      l / 2 + Math.cos(az) * Math.cos(el) * jauh,
+      tz + Math.cos(az) * Math.cos(el) * jauh,
     );
-    c.lookAt(p / 2, y, l / 2);
+    c.lookAt(tx, y, tz);
     c.updateProjectionMatrix();
     c.updateMatrixWorld();
     this.r.render(this.scene, c);
