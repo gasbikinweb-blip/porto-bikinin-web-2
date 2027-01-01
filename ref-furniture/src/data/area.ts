@@ -1,6 +1,6 @@
 // Isi halaman /area/<slug>. Proyek dipilih dari lokasi yang tertulis di caption Instagram (lihat ref.ts).
 // Tambah daerah baru hanya kalau proyeknya sudah cukup (minimal 3) supaya halamannya tidak kosong.
-import type { Faq, FotoRef } from './layanan';
+import type { Faq, FotoRef, Layanan } from './layanan';
 import { products, type ProductFull } from './ref';
 
 export type Area = {
@@ -14,6 +14,8 @@ export type Area = {
   /** Kata pada lokasi proyek yang termasuk daerah ini; urutannya menentukan urutan proyek */
   lokasi: string[];
   catatan: { judul: string; isi: { nama: string; teks: string }[] };
+  /** Penjelasan beberapa proyek di daerah ini; hanya diisi kalau ceritanya cukup */
+  contoh?: Layanan['pilihan'];
   faqs: Faq[];
 };
 
@@ -67,11 +69,11 @@ export const areas: Area[] = [
   {
     slug: 'purworejo',
     nama: 'Purworejo',
-    title: 'Kitchen Set & Interior Purworejo | REF Furniture, Bagelen',
+    title: 'Kitchen Set Purworejo & Interior Custom | REF Furniture',
     description: `Kitchen set, lemari, kamar set, dan backdrop TV di Purworejo, dibuat di workshop sendiri di Bagelen. Lihat ${n(pwr)} proyek kami di Cangkrep, Bagelen, dan Grabag.`,
     h1: 'Kitchen set & interior custom di Purworejo',
     pembuka: [
-      'Workshop REF Furniture ada di Purworejo, tepatnya di Dadirejo, Kecamatan Bagelen. Di sanalah kabinet, lemari, dan panel dirakit.',
+      'REF Furniture adalah jasa pembuatan kitchen set dan interior custom di Purworejo. Workshop kami ada di Dadirejo, Kecamatan Bagelen. Di sanalah kabinet, lemari, dan panel dirakit.',
       'Di Cangkrep saja kami sudah mengerjakan dapur japandi dengan mini bar, lemari pintu geser, dan meja rias berlampu. Selain rumah, ada juga meja pelayanan untuk kantor desa di Sokoagung dan Grabag.',
     ],
     foto: [{ slug: 'dapur-japandi-cangkrep', n: 2 }, { slug: 'kantor-desa-sokoagung', n: 1 }],
@@ -84,7 +86,19 @@ export const areas: Area[] = [
         { nama: 'Rumah, toko, sampai kantor desa', teks: 'Dari satu meja rias sampai backdrop dan meja pelayanan, semuanya dibuat sesuai ukuran ruang.' },
       ],
     },
+    contoh: {
+      judul: 'Contoh pekerjaan kami di Purworejo',
+      isi: [
+        { slug: 'dapur-bagelen', n: 1, nama: 'Kitchen set di Bagelen', teks: 'Dapur letter L dengan kabinet bawah cokelat dan meja hitam. Isinya laci besar, rak botol tarik, dan lemari sudut supaya pojok dapur tetap terpakai.' },
+        { slug: 'lemari-geser-cangkrep', n: 1, nama: 'Lemari geser di Cangkrep', teks: 'Ukurannya 3,3 x 2,4 m, selebar dinding. Pintunya digeser, jadi tidak butuh ruang kosong di depan lemari.' },
+        { slug: 'backdrop-purworejo', n: 1, nama: 'Backdrop TV', teks: 'Panel motif marmer dipadukan dengan kisi kayu. Di sisi kanan ada rak berlampu setinggi dinding untuk pajangan.' },
+        { slug: 'rak-toko-parfum', n: 1, nama: 'Interior toko parfum', teks: 'Rak pajangannya berlampu, dan kabinet tertutup di bagian bawah dipakai untuk menyimpan stok.' },
+      ],
+    },
     faqs: [
+      { q: 'Di mana pesan kitchen set di Purworejo?', a: 'Bisa di REF Furniture. Workshop kami di Dadirejo, Kecamatan Bagelen, Purworejo. Kirim foto dan ukuran dapur lewat WhatsApp 0857-2881-6703, lalu kami bantu survei dan desain 3D secara gratis.' },
+      { q: 'Berapa harga kitchen set di Purworejo?', a: 'Tergantung panjang dapur, bahan, dan isi kabinetnya. Kirim ukuran dan foto dapur lewat WhatsApp untuk minta perkiraan.' },
+      { q: 'Bahan kitchen set-nya apa?', a: 'Antara lain multiplek dan PVC board dengan lapisan HPL. PVC board tahan air, jadi cocok untuk kabinet bawah dan area wastafel.' },
       { q: 'Alamat workshop REF Furniture di Purworejo di mana?', a: 'Jl. Pletuk, Dusun I, Dadirejo, Kecamatan Bagelen, Kabupaten Purworejo 54174, di sebelah barat bandara YIA. Petunjuk arahnya ada di halaman Kontak.' },
       { q: 'Kecamatan mana saja yang dilayani?', a: 'Seluruh Purworejo bisa ditanyakan. Proyek kami yang lokasinya tercatat ada di Cangkrep, Bagelen, dan Grabag.' },
       { q: 'Apakah melayani kantor desa dan instansi di Purworejo?', a: 'Ya. Kami membuat backdrop dan meja pelayanan Kantor Desa Sokoagung, serta meja resepsionis kantor desa di Grabag.' },
@@ -119,7 +133,7 @@ export const areas: Area[] = [
   {
     slug: 'kulon-progo',
     nama: 'Kulon Progo',
-    title: 'Kitchen Set & Interior Kulon Progo, Wates | REF Furniture',
+    title: 'Kitchen Set Kulon Progo & Wates, Custom | REF Furniture',
     description: `Kitchen set dan interior custom di Kulon Progo. Workshop kami di sebelah barat bandara YIA. Lihat ${n(['Kulon Progo'])} proyek di Wates, Panjatan, dan sekitarnya. Survei gratis.`,
     h1: 'Kitchen set & interior custom di Kulon Progo',
     pembuka: [
@@ -136,7 +150,18 @@ export const areas: Area[] = [
         { nama: 'Dapur dengan warna berani', teks: 'Biru tua dan hijau tua tetap nyaman dilihat kalau diimbangi meja terang dan lampu di bawah kabinet.' },
       ],
     },
+    contoh: {
+      judul: 'Contoh pekerjaan kami di Kulon Progo',
+      isi: [
+        { slug: 'dapur-biru-wates', n: 1, nama: 'Kitchen set di Wates', teks: 'Kabinetnya biru tua dan putih, dengan lampu di bawah kabinet atas supaya meja kerja terang. Rak piringnya memakai pintu kaca.' },
+        { slug: 'dapur-panjatan', n: 1, nama: 'Kitchen set di Panjatan', teks: 'Dapur putih yang mengutamakan tempat simpan: laci bertingkat, rak piring tarik, dan rak khusus penanak nasi.' },
+        { slug: 'barbershop-kulon-progo', n: 1, nama: 'Interior barbershop', teks: 'Cermin lengkung berlampu, meja kasir motif marmer, dan lantai kotak hitam putih dalam satu tema.' },
+        { slug: 'meja-kafe-kulon-progo', n: 1, nama: 'Meja kasir kafe', teks: 'Meja kasir dan etalase bersudut lengkung, dibuat untuk kafe yang memakai bangunan joglo.' },
+      ],
+    },
     faqs: [
+      { q: 'Di mana pesan kitchen set di Kulon Progo?', a: 'Bisa di REF Furniture. Workshop kami di sebelah barat bandara YIA, dan kami sudah mengerjakan dapur di Wates dan Panjatan. Konsultasi, survei, dan desain 3D gratis lewat WhatsApp 0857-2881-6703.' },
+      { q: 'Berapa harga kitchen set di Kulon Progo?', a: 'Tergantung panjang dapur, bahan, dan isi kabinetnya. Kirim ukuran dan foto dapur lewat WhatsApp untuk minta perkiraan.' },
       { q: 'Apakah workshop-nya di Kulon Progo?', a: 'Tepatnya di Dadirejo, Bagelen, Purworejo, berbatasan dengan Kulon Progo di sebelah barat bandara YIA.' },
       { q: 'Apakah pernah mengerjakan kafe di Kulon Progo?', a: 'Pernah. Kami membuat meja kasir dan etalase bersudut lengkung untuk kafe di pendopo joglo.' },
       { q: 'Rak piring dan penanak nasi bisa dimasukkan ke kabinet?', a: 'Bisa. Dapur di Panjatan punya rak piring tarik dan rak khusus penanak nasi.' },

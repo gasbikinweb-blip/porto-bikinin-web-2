@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Ajakan } from '@/components/Ajakan';
-import { CatatanSection, KepalaHalaman, TautanLain } from '@/components/BagianHalaman';
+import { CatatanSection, KepalaHalaman, PilihanSection, TautanLain } from '@/components/BagianHalaman';
 import { FaqSection } from '@/components/FaqSection';
 import { GridProyek } from '@/components/GridProyek';
 import { JsonLd } from '@/components/JsonLd';
@@ -62,6 +62,7 @@ export default async function HalamanArea(props: Props) {
           Lihat peta & cara pesan
         </Link>
       </CatatanSection>
+      {a.contoh && <PilihanSection {...a.contoh} />}
       <div className="pt-20 sm:pt-28">
         <FaqSection judul={`Pertanyaan dari ${a.nama}`} isi={a.faqs} />
       </div>
