@@ -4,42 +4,42 @@
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 /*
- * Palet Sigma Living: merah dan emas dari logonya, di atas warna plester dan granit dari foto proyeknya.
+ * Palet Sigma Living: merah dan emas dari logonya, di atas putih netral dan abu arang supaya fotonya yang menonjol.
  */
 :root {
   color-scheme: light;
-  --background: #f3f1ee;
-  --surface: #fdfcfb;
-  --surface-2: #e4dfd9;
-  --foreground: #1c1416;
-  --muted: #5d5250;
+  --background: #f7f6f4;
+  --surface: #ffffff;
+  --surface-2: #e9e6e2;
+  --foreground: #1b1819;
+  --muted: #565052;
   --line: rgb(28 20 22 / 0.17);
   --accent-dasar: #a5122a;
   --accent-ink-dasar: #ffffff;
   --accent-text: #9a1027;
   --accent-soft: #f2dcdc;
   --gold: #e8be70;
-  --ink: #3d0a15;
-  --ink-2: #55121f;
+  --ink: #1e1b1c;
+  --ink-2: #302b2d;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --background: #150c0e;
-  --surface: #211417;
-  --surface-2: #301e22;
+  --background: #131112;
+  --surface: #1f1c1d;
+  --surface-2: #2e2a2b;
   --foreground: #f8efe9;
-  --muted: #bfaeab;
+  --muted: #bdb4b1;
   --line: rgb(248 239 233 / 0.17);
   --accent-dasar: #c21a36;
   --accent-ink-dasar: #ffffff;
   --accent-text: #e8be70;
-  --accent-soft: #43161f;
+  --accent-soft: #3d1a21;
   --gold: #e8be70;
-  --ink: #33070f;
-  --ink-2: #4a0f1b;
+  --ink: #1f1b1c;
+  --ink-2: #322c2e;
 }
-/* Di bidang merah tua tombol utamanya emas; kartu terang di dalamnya kembali merah */
+/* Di bidang arang tombol utamanya emas; kartu terang di dalamnya kembali merah */
 :root,
 .bg-background {
   --accent: var(--accent-dasar);
@@ -68,17 +68,19 @@
   --color-ink-2: var(--ink-2);
   --color-gold: var(--gold);
   --color-wa: #1f7a45;
-  /* Sudut nyaris siku, mengikuti potongan tegas di lambang Sigma */
-  --radius-md: 2px;
-  --radius-lg: 3px;
-  --radius-xl: 4px;
+  --radius-md: 7px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  /* Tulisan terkecil tetap mudah dibaca */
+  --text-xs: 0.88rem;
+  --text-sm: 0.97rem;
   --font-sans: var(--font-isi);
   --font-display: var(--font-judul);
 }
 
 html {
-  /* Dasar 17px: lebih nyaman dibaca, terutama untuk pengunjung yang lebih senior */
-  font-size: 109.4%;
+  /* Dasar 18px: lebih nyaman dibaca, terutama untuk pengunjung yang lebih senior */
+  font-size: 112.5%;
   scroll-behavior: smooth;
   scroll-padding-top: 4.5rem;
   -webkit-text-size-adjust: 100%;
@@ -157,6 +159,41 @@ body {
   width: 100%;
   max-width: 90rem;
   padding-inline: clamp(1rem, 4vw, 3rem);
+}
+
+/* Penggeser ukuran ruang: pegangannya besar supaya mudah ditarik jari */
+.geser {
+  appearance: none;
+  height: 2.75rem;
+  background: transparent;
+  cursor: pointer;
+}
+.geser::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 6px;
+  background: var(--surface-2);
+}
+.geser::-moz-range-track {
+  height: 6px;
+  border-radius: 6px;
+  background: var(--surface-2);
+}
+.geser::-webkit-slider-thumb {
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  margin-top: -10px;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  background: var(--accent-dasar);
+  box-shadow: 0 1px 5px rgb(0 0 0 / 0.35);
+}
+.geser::-moz-range-thumb {
+  width: 21px;
+  height: 21px;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  background: var(--accent-dasar);
 }
 
 /* Judul section yang ikut membesar mulus dari HP kecil sampai layar besar */

@@ -8,6 +8,7 @@ import { DetailModal } from './DetailModal';
 import { WaComposer } from './WaComposer';
 import { categories, labelStatus, proyek, type Category, type Proyek } from '@/data/katalog';
 import { siteConfig } from '@/lib/config';
+import { rakitProyek } from '@/lib/rakit';
 import { ubahSimpanan, useSimpanan } from '@/lib/simpan';
 import { buildWhatsAppLink, kontak, proyekUrl } from '@/lib/whatsapp';
 import { ContactIcon } from './icons';
@@ -16,6 +17,7 @@ import {
   faArrowUpRightFromSquare,
   faBookmark,
   faCircleCheck,
+  faCube,
   faMagnifyingGlass,
   faXmark,
 } from '@fortawesome/free-solid-svg-icons';
@@ -116,6 +118,20 @@ function ProyekModal({ p, onClose }: { p: Proyek | null; onClose: () => void }) 
               <span className="sr-only"> (tab baru)</span>
             </a>
           </div>
+          {rakitProyek[p.slug] && (
+            <a
+              href={`/#rakit=${rakitProyek[p.slug]}`}
+              className="mt-3 mb-5 flex min-h-14 items-center gap-4 rounded-lg border border-line bg-surface px-4 py-3 transition hover:border-foreground"
+            >
+              <FontAwesomeIcon icon={faCube} className="size-5 shrink-0 text-accent-text" />
+              <span className="min-w-0 leading-snug">
+                <span className="block font-semibold">Coba di ruang 3D</span>
+                <span className="block text-muted">
+                  Atur ukuran dan warnanya seperti ruang Anda.
+                </span>
+              </span>
+            </a>
+          )}
           <WaComposer
             intro={`saya melihat "${p.name}" di website.`}
             topics={topics}

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Logo } from './Logo';
+import { ContactIcon } from './icons';
 import { ThemeToggle } from './ThemeToggle';
 import { navLinks } from '@/data/katalog';
 import { buildWhatsAppLink, generalMessage, kontak } from '@/lib/whatsapp';
@@ -44,7 +45,7 @@ export function SiteHeader() {
                 <Link
                   href={l.href}
                   aria-current={active === l.href ? 'page' : undefined}
-                  className="relative flex min-h-11 items-center px-3 text-[0.95rem] font-medium text-muted transition-colors after:absolute after:inset-x-3 after:bottom-1.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-lg after:bg-accent after:transition-transform after:duration-300 hover:text-foreground hover:after:scale-x-100 aria-[current=page]:font-semibold aria-[current=page]:text-foreground aria-[current=page]:after:scale-x-100"
+                  className="relative flex min-h-11 items-center px-3 text-[1rem] font-medium text-muted transition-colors after:absolute after:inset-x-3 after:bottom-1.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-lg after:bg-accent after:transition-transform after:duration-300 hover:text-foreground hover:after:scale-x-100 aria-[current=page]:font-semibold aria-[current=page]:text-foreground aria-[current=page]:after:scale-x-100"
                 >
                   {l.label}
                 </Link>
@@ -60,10 +61,11 @@ export function SiteHeader() {
             href={buildWhatsAppLink(generalMessage)}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden min-h-11 items-center rounded-lg bg-accent px-6 text-sm font-semibold text-accent-ink transition hover:brightness-105 sm:inline-flex"
+            className="hidden min-h-11 items-center gap-2.5 rounded-lg bg-accent px-5 text-[1rem] font-semibold text-accent-ink transition hover:brightness-105 sm:inline-flex"
           >
-            Konsultasi
-            <span className="sr-only"> lewat {kontak.name} (tab baru)</span>
+            <ContactIcon className="size-5 shrink-0" />
+            Chat {kontak.name}
+            <span className="sr-only"> (tab baru)</span>
           </a>
           <button
             type="button"
@@ -94,7 +96,7 @@ export function SiteHeader() {
         className="border-t border-line lg:hidden"
       >
         <ul className="wrap py-2">
-          {navLinks.map((l, i) => (
+          {navLinks.map((l) => (
             <li key={l.href}>
               <Link
                 href={l.href}
@@ -102,7 +104,6 @@ export function SiteHeader() {
                 aria-current={active === l.href ? 'page' : undefined}
                 className="flex min-h-13 items-center gap-4 border-b border-line font-display text-lg font-semibold aria-[current=page]:text-accent-text"
               >
-                <span className="w-6 text-xs font-medium text-muted">0{i + 1}</span>
                 {l.label}
               </Link>
             </li>

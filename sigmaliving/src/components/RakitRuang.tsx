@@ -9,9 +9,12 @@ import { faCheck, faRotateLeft } from '@fortawesome/free-solid-svg-icons';
 import { siteConfig } from '@/lib/config';
 import type { Panggung } from '@/lib/panggung';
 import {
+  batasUkuran,
   dariKode,
   keKode,
+  kunciUkuran,
   lampuRakit,
+  meter,
   panelRakit,
   plafonRakit,
   ruangRakit,
@@ -44,7 +47,6 @@ export function RakitRuang({
   const [tahap, setTahap] = useState(0);
   const [jalan, setJalan] = useState(true);
   const [keadaan, setKeadaan] = useState<'muat' | 'siap' | 'gagal'>('muat');
-  const [ukuran, setUkuran] = useState('');
   const kotak = useRef<HTMLDivElement>(null);
   const kanvas = useRef<HTMLCanvasElement>(null);
   const panggung = useRef<Panggung | null>(null);
@@ -123,7 +125,11 @@ export function RakitRuang({
     `Panel: ${panelRakit[pilihan.panel]!.nama.toLowerCase()}`,
     `Plafon: ${plafonRakit[pilihan.plafon]!.replace(/^P(?!VC)/, 'p')}`,
     `Cahaya lampu: ${lampuRakit[pilihan.lampu]!.toLowerCase()}`,
-    ...(ukuran.trim() ? [`Ukuran ruang: ${ukuran.trim()}`] : []),
+    ...(kunciUkuran.some((k) => pilihan[k] !== batasUkuran[k].awal)
+      ? [
+          `Ukuran: ${meter(pilihan.lebar)} x ${meter(pilihan.panjang)} m, tinggi ${meter(pilihan.tinggi)} m`,
+        ]
+      : []),
     'Boleh atur jadwal survei dan konsultasinya?',
     '',
     new URL(`/#rakit=${keKode(jenis, pilihan)}`, siteConfig.url).href,
@@ -135,7 +141,7 @@ export function RakitRuang({
       aria-labelledby="judul-utama"
       className="flex flex-col pt-[4.5rem] lg:grid lg:min-h-[max(100svh,44rem)] lg:grid-cols-[minmax(0,1fr)_auto] lg:px-[max(clamp(1rem,4vw,3rem),calc((100vw-90rem)/2+3rem))]"
     >
-      <div className="flex min-w-0 flex-col">
+      <div className="flex min-w-0 flex-col lg:sticky lg:top-[4.5rem] lg:h-[max(calc(100svh-4.5rem),35rem)] lg:self-start">
         <div className="px-[clamp(1rem,4vw,3rem)] pt-6 pb-4 sm:pt-9 lg:px-0 lg:pt-[clamp(1.25rem,4.5svh,3.25rem)]">
           <h1
             id="judul-utama"
@@ -151,7 +157,7 @@ export function RakitRuang({
 
         <div
           ref={kotak}
-          className="relative h-[clamp(13rem,68vw,38rem)] shrink-0 lg:h-auto lg:min-h-[24rem] lg:flex-1 rebah:h-[86svh]"
+          className="relative h-[clamp(13rem,68vw,38rem)] shrink-0 lg:h-auto lg:min-h-0 lg:flex-1 rebah:h-[86svh]"
         >
           <canvas
             ref={kanvas}
@@ -239,8 +245,8 @@ export function RakitRuang({
       </div>
 
       {/* Pilihan bahan: di bawah gambar pada HP, di kanan pada layar lebar */}
-      <div className="px-[clamp(1rem,4vw,3rem)] pb-12 lg:flex lg:w-[25rem] lg:items-center lg:py-6 lg:pr-0 lg:pl-9">
-        <div className="grid w-full gap-5">
+      <div className="px-[clamp(1rem,4vw,3rem)] pb-12 lg:flex lg:w-[25rem] lg:items-center lg:py-4 lg:pr-0 lg:pl-9">
+        <div className="grid w-full gap-5 lg:gap-4">
           <div>
             <p className="mb-2 font-semibold" id="label-ruang">
               Ruang
@@ -326,16 +332,36 @@ export function RakitRuang({
           ))}
 
           <div className="grid gap-2">
-            <label className="grid gap-2">
-              <span className="font-semibold">Ukuran ruang, kalau sudah tahu</span>
-              <input
-                value={ukuran}
-                onChange={(e) => setUkuran(e.target.value)}
-                maxLength={60}
-                placeholder="3 x 4 meter"
-                className="min-h-12 w-full min-w-0 rounded-lg border border-line bg-surface px-4 text-[1rem] placeholder:text-muted"
-              />
-            </label>
+            <p className="flex items-baseline justify-between gap-3">
+              <span className="font-semibold" id="label-ukuran">
+                Ukuran ruang
+              </span>
+              <span className="text-muted tabular-nums">
+                {((pilihan.lebar * pilihan.panjang) / 100).toFixed(1).replace('.', ',')} m²
+              </span>
+            </p>
+            <div role="group" aria-labelledby="label-ukuran">
+              {kunciUkuran.map((k) => (
+                <label
+                  key={k}
+                  className="grid min-h-11 grid-cols-[4.4rem_minmax(0,1fr)_3.9rem] items-center gap-3 max-[239px]:grid-cols-[minmax(0,1fr)_auto]"
+                >
+                  <span>{batasUkuran[k].label}</span>
+                  <input
+                    type="range"
+                    min={batasUkuran[k].min}
+                    max={batasUkuran[k].max}
+                    value={pilihan[k]}
+                    aria-valuetext={`${meter(pilihan[k])} meter`}
+                    onChange={(e) => pilih({ [k]: Number(e.target.value) })}
+                    className="geser w-full min-w-0 max-[239px]:order-last max-[239px]:col-span-2"
+                  />
+                  <span className="text-right font-semibold tabular-nums">
+                    {meter(pilihan[k])} m
+                  </span>
+                </label>
+              ))}
+            </div>
             <a
               href={buildWhatsAppLink(pesan)}
               target="_blank"
