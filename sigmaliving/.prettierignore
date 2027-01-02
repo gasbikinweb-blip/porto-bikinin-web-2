@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+package-lock.json
+Gambar
+*.jpeg
+assets-src
+assets sigmaliving
+src/data/media.generated.ts
